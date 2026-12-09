@@ -15,7 +15,7 @@ import time
 from . import config
 from .copywriter import full_caption, plan_article
 from .creatives import preview, render_post, render_reel_layers, render_story
-from .feed import fetch_articles, og_image
+from .feed import fetch_articles, fetch_by_url, og_image
 from .reel import build_reel, mood_for
 
 
@@ -113,25 +113,16 @@ def main():
 
     if args.url:  # forced: publish this article even if it was seen before
         todo = [a for a in articles if a.url.rstrip("/") == args.url.rstrip("/")]
-        if not todo:
-            sys.exit("That URL is not in the feed.")
+        if not todo:  # older than the feed's 10 newest: load it straight from WordPress
+            a = fetch_by_url(args.url, config.SITE_URL)
+            if not a:
+                sys.exit("Could not find that article on the website. Check the URL.")
+            print(f"Loaded from the website (not in the feed): {a.title}")
+            todo = [a]
     else:
         todo = [a for a in articles if a.id not in state["posted"]]
         todo = list(reversed(todo))[: config.MAX_PER_RUN]  # oldest first
 
-    if not todo:
-            sys.exit("That URL is not in the feed.")
-    else:
-        if state is None:
-            # First run: don't flood the new account with the whole archive.
-            state = {"posted": {}}
-            for a in articles[config.BACKFILL:]:
-                state["posted"][a.id] = {"skipped": "existed before automation started"}
-            if not config.DRY_RUN:
-                save_state(state)
-            print(f"First run: marked {len(articles) - config.BACKFILL} existing articles as seen.")
-        todo = [a for a in articles if a.id not in state["posted"]]
-        todo = list(reversed(todo))[: config.MAX_PER_RUN]  # oldest first
     state = state or {"posted": {}}
 
     if not todo:

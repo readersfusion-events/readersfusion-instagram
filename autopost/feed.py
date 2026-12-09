@@ -47,6 +47,9 @@ def strip_html(s: str) -> str:
     return BOILERPLATE.sub("", s).strip()
 
 
+SEE_LINK = re.compile(r"(?<=[.!?])\s+(See|Read|Check out|Find out)\b[^.!?]{0,90}[.!?]?$")
+
+
 def quick_answers(raw_html: str) -> list[tuple[str, str]]:
     """Bullets like <li><strong>Born:</strong> Feb 19, 2004 ...</li> from the Quick Answers/Facts section."""
     m = re.search(r"(?is)<h2[^>]*>(?:(?!</h2>).)*Quick (?:Answers?|Facts)(?:(?!</h2>).)*</h2>(.*?)(?=<h2|$)", raw_html or "")
@@ -55,6 +58,7 @@ def quick_answers(raw_html: str) -> list[tuple[str, str]]:
         lm = re.match(r"(?is)\s*<(strong|b)>(.*?)</\1>(.*)", li)
         if lm:
             label, fact = strip_html(lm.group(2)).rstrip(":").strip(), strip_html(lm.group(3)).lstrip(":").strip()
+            fact = SEE_LINK.sub("", fact).strip()  # "… See the new billboard." is a jump link, not a fact
             if label and len(fact) >= 3:
                 out.append((label, fact[0].upper() + fact[1:]))
     return out
@@ -151,7 +155,7 @@ def parse_feed(xml_bytes: bytes) -> list[Article]:
             el = it.find("atom:link[@rel='alternate']", NS) or it.find("atom:link", NS)
             link = el.get("href") if el is not None else ""
         title = strip_html(t("title") or t("atom:title"))
-        raw_body = main_content(t("content:encoded") or t("atom:content") or t("description") or t("atom:summary"))
+        raw_body = (t("content:encoded") or t("atom:content") or t("description") or t("atom:summary"))
         summary = strip_html(t("description") or t("atom:summary"))
         guid = t("guid") or t("atom:id") or link
 
@@ -161,16 +165,39 @@ def parse_feed(xml_bytes: bytes) -> list[Article]:
             if el is not None and el.get(attr) and (path != "enclosure" or "image" in (el.get("type") or "image")):
                 img = el.get(attr)
                 break
-        img = img or _first_img(raw_body)
         cats = [strip_html(c.text or "") for c in it.findall("category")] or \
                [c.get("term", "") for c in it.findall("atom:category", NS)]
-        cats = [c for c in cats if c]
-        images = content_images(raw_body)
-        if img and img not in [u for u, _ in images]:
-            images.insert(0, (img, title))
-        out.append(Article(id=guid, url=link, title=title, summary=summary[:600],
-                           body=strip_html(raw_body)[:12000], image_url=img or (images[0][0] if images else None),
-                           category=cats[0] if cats else None, tags=cats, images=images[:12],
-                           paragraphs=prose_paragraphs(raw_body), quick=quick_answers(raw_body),
-                           faq=faq_pairs(raw_body)))
+        out.append(build_article(guid, link, title, raw_body, summary, img, [c for c in cats if c]))
     return out
+
+
+def build_article(guid, link, title, raw_body, summary, img, cats) -> Article:
+    raw_body = main_content(raw_body)
+    img = img or _first_img(raw_body)
+    images = content_images(raw_body)
+    if img and img not in [u for u, _ in images]:
+        images.insert(0, (img, title))
+    return Article(id=guid, url=link, title=title, summary=summary[:600],
+                   body=strip_html(raw_body)[:12000], image_url=img or (images[0][0] if images else None),
+                   category=cats[0] if cats else None, tags=cats, images=images[:12],
+                   paragraphs=prose_paragraphs(raw_body), quick=quick_answers(raw_body),
+                   faq=faq_pairs(raw_body))
+
+
+def fetch_by_url(url: str, site_url: str) -> Article | None:
+    """Load any published article (not just the 10 in the feed) through the WordPress REST API."""
+    slug = url.rstrip("/").rsplit("/", 1)[-1]
+    r = requests.get(f"{site_url.rstrip('/')}/wp-json/wp/v2/posts",
+                     params={"slug": slug, "_embed": "wp:featuredmedia,wp:term"}, headers=UA, timeout=30)
+    r.raise_for_status()
+    posts = r.json()
+    if not posts:
+        return None
+    p = posts[0]
+    emb = p.get("_embedded", {})
+    media = emb.get("wp:featuredmedia") or [{}]
+    terms = [t.get("name", "") for group in emb.get("wp:term", []) for t in group if isinstance(t, dict)]
+    return build_article(p.get("guid", {}).get("rendered") or p["link"], p["link"],
+                         strip_html(p["title"]["rendered"]), p["content"]["rendered"],
+                         strip_html(p.get("excerpt", {}).get("rendered", "")),
+                         media[0].get("source_url"), [strip_html(t) for t in terms if t])
