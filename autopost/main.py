@@ -101,9 +101,25 @@ def main():
     print(f"Feed: {len(articles)} articles from {config.FEED_URL}")
     state = load_state()
 
-    if args.url:
+    if state is None:
+        # First run (scheduled or forced): don't flood the new account with the whole archive.
+        state = {"posted": {}}
+        for a in articles[config.BACKFILL:]:
+            if not (args.url and a.url.rstrip("/") == args.url.rstrip("/")):
+                state["posted"][a.id] = {"skipped": "existed before automation started"}
+        if not config.DRY_RUN:
+            save_state(state)
+        print(f"First run: marked {len(state['posted'])} existing articles as seen.")
+
+    if args.url:  # forced: publish this article even if it was seen before
         todo = [a for a in articles if a.url.rstrip("/") == args.url.rstrip("/")]
         if not todo:
+            sys.exit("That URL is not in the feed.")
+    else:
+        todo = [a for a in articles if a.id not in state["posted"]]
+        todo = list(reversed(todo))[: config.MAX_PER_RUN]  # oldest first
+
+    if not todo:
             sys.exit("That URL is not in the feed.")
     else:
         if state is None:
