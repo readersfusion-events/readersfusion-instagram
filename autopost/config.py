@@ -3,7 +3,7 @@ import os
 
 
 def env(name, default=None, required=False):
-    val = os.environ.get(name, default)
+    val = os.environ.get(name) or default  # unset GitHub variables arrive as "" -> use the default
     if required and not val:
         raise SystemExit(f"Missing required setting: {name}")
     return val
