@@ -64,6 +64,16 @@ jobs:
 
       - run: pip install -q -r requirements.txt
 
+      - name: Check the website is reachable
+        continue-on-error: true
+        run: |
+          FEED="${FEED_URL:-$SITE_URL/feed}"; HOST=$(echo "$FEED" | awk -F/ '{print $3}')
+          echo "Feed: $FEED"
+          echo "--- DNS for $HOST"; getent ahostsv4 "$HOST" | head -3 || echo "no IPv4 (A) record"
+          getent ahostsv6 "$HOST" | head -3 || echo "no IPv6 (AAAA) record"
+          echo "--- IPv4 request"; curl -4 -sS -o /dev/null -m 20 -A "ReadersFusion-Autopost/1.0" -w "HTTP %{http_code} from %{remote_ip}\n" "$FEED" || true
+          echo "--- IPv6 request"; curl -6 -sS -o /dev/null -m 20 -w "HTTP %{http_code} from %{remote_ip}\n" "$FEED" || true
+
       - name: Publish new articles
         env:
           FORCE_URL: ${{ inputs.url }}

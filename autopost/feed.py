@@ -5,6 +5,10 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 
 import requests
+import urllib3.util.connection
+
+# GitHub's runners have no IPv6 route; resolve websites over IPv4 only.
+urllib3.util.connection.HAS_IPV6 = False
 
 UA = {"User-Agent": "ReadersFusion-Autopost/1.0"}
 NS = {
