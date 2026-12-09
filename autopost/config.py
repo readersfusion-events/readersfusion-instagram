@@ -20,7 +20,7 @@ BRAND_PRIMARY = env("BRAND_PRIMARY", "#C8102E")   # accent colour (bars, pills)
 BRAND_DARK = env("BRAND_DARK", "#0E1116")         # background colour
 BRAND_LIGHT = env("BRAND_LIGHT", "#FFFFFF")       # text colour
 LOGO_PATH = env("LOGO_PATH", "assets/logo.png")   # optional, transparent PNG
-MUSIC_PATH = env("MUSIC_PATH", "assets/music.mp3")  # optional, royalty-free track you own
+MUSIC_PATH = env("MUSIC_PATH", "assets/music")    # optional: a folder of tracks you own (or one .mp3)
 FONT_BOLD = env("FONT_BOLD", "")                  # optional .ttf/.otf path
 FONT_REGULAR = env("FONT_REGULAR", "")
 
@@ -31,7 +31,8 @@ IG_ACCESS_TOKEN = env("IG_ACCESS_TOKEN")
 # graph.instagram.com for an "Instagram API with Instagram Login" token (60 days, refreshable)
 IG_GRAPH_HOST = env("IG_GRAPH_HOST", "graph.facebook.com")
 IG_GRAPH_VERSION = env("IG_GRAPH_VERSION", "v23.0")
-PUBLISH_FORMATS = [f.strip() for f in env("PUBLISH_FORMATS", "post,reel,story").split(",") if f.strip()]
+# The feed item (reel OR post) is chosen per article; set PUBLISH_FORMATS=feed to skip stories.
+PUBLISH_FORMATS = [f.strip() for f in env("PUBLISH_FORMATS", "feed,story").split(",") if f.strip()]
 
 # --- Copywriting (Claude) ------------------------------------------------------
 ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY")       # optional; template copy is used without it
@@ -53,7 +54,7 @@ WP_APP_PASSWORD = env("WP_APP_PASSWORD")
 
 # --- Behaviour ---------------------------------------------------------------
 STATE_FILE = env("STATE_FILE", os.path.join(MEDIA_DIR, "state", "posted.json"))
-MAX_PER_RUN = int(env("MAX_PER_RUN", "2"))         # IG allows ~100 API posts / 24h; 3 per article
+MAX_PER_RUN = int(env("MAX_PER_RUN", "3"))         # IG allows ~100 API posts / 24h; 2 per article
 BACKFILL = int(env("BACKFILL", "0"))               # on first run, publish this many existing articles
 DRY_RUN = env("DRY_RUN", "0") == "1"               # build creatives only, publish nothing
 OUT_DIR = env("OUT_DIR", "out")

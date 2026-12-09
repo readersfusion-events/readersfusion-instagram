@@ -2,9 +2,16 @@
 
 Every 15 minutes this checks the Readers Fusion feed. For each new article it:
 
-1. **Writes the copy with Claude**: a headline hook, three key-fact slides, a caption, hashtags and alt text. It uses only facts from the article. Without an API key it falls back to template copy.
-2. **Designs the creatives**: a 4:5 feed post, a 9:16 story with a "read the full story" call to action, and a 15-second 9:16 reel. The reel has slow zooms, crossfades, three fact slides, an end card, and music if you add some.
-3. **Publishes** all three to Instagram through Meta's official Instagram Graph API.
+1. **Plans the item with Claude**: decides **reel or post** from the nature of the article, and keeps the feed mixed.
+   - Reels go to profiles, timelines, cast news and explainers.
+   - Posts go to single announcements and always to deaths or sensitive news.
+
+   Claude picks 4–6 genuinely interesting facts with labels and matches each one to the right article photo. It writes the hook, story teaser, caption, hashtags and alt text, using only facts from the article. Without a working API key, simpler template rules are used.
+2. **Designs the creatives**:
+   - **Reel**: 9:16, about 20–35 seconds. A different article photo on each slide with a slow zoom, labelled fact cards that slide in, story-style progress bars, an end card, and music from `assets/music/`.
+   - **Post**: 4:5, with photo, headline and key fact.
+   - **Story**: 9:16, with a "read the full story" call to action.
+3. **Publishes** the reel *or* the post, plus the story, through Meta's official Instagram Graph API.
 4. **Remembers** what it posted, so nothing is posted twice. On the first run it skips your existing archive.
 
 It runs free on GitHub Actions. No server, and no manual steps after setup.
@@ -37,14 +44,14 @@ It runs free on GitHub Actions. No server, and no manual steps after setup.
    | `IG_USER_ID` | the ID from step 1.6 |
    | `ANTHROPIC_API_KEY` | from <https://console.anthropic.com> (optional but recommended; without it, captions use simple templates) |
 
-   Optional **variables** (the Variables tab): `FEED_URL` (default `https://www.readersfusion.com/feed`), `BRAND_PRIMARY` (accent colour, default `#C8102E`), `BRAND_DARK`, `PUBLISH_FORMATS` (default `post,reel,story`).
+   Optional **variables** (the Variables tab): `FEED_URL` (default `https://www.readersfusion.com/feed`), `BRAND_PRIMARY` (accent colour, default `#C8102E`), `BRAND_DARK`, `PUBLISH_FORMATS` (default `feed,story`; set `feed` to skip stories).
 3. Run the workflow once: **Actions → "Website → Instagram autopost" → Run workflow**. This creates the `media` branch.
 4. **Settings → Pages → Source: Deploy from a branch → `media` / root**. Instagram downloads the images and the video from here.
    *GitHub Pages on a private repo needs a paid GitHub plan. If your site runs on WordPress, you can skip Pages: set the variable `MEDIA_HOST=wordpress` and add the secrets `WP_USER` and `WP_APP_PASSWORD` (WordPress → Users → Profile → Application Passwords).*
 
 ### 3. Brand assets (optional)
 - `assets/logo.png`: a transparent logo. It replaces the text wordmark on every creative.
-- `assets/music.mp3`: a track you have the rights to. It becomes the reel's background audio (otherwise the reel is silent).
+- `assets/music/`: one or more tracks (.mp3/.m4a) you have the rights to. Each reel gets one; otherwise reels are silent.
 
 ### 4. Test, then go live
 - **Actions → Run workflow → tick "dry run"**. This builds the creatives without posting. Download them from the run's **creatives** artifact and check them.
@@ -58,7 +65,7 @@ It runs free on GitHub Actions. No server, and no manual steps after setup.
 ## What Instagram does not allow (and how this handles it)
 - **Link stickers on stories cannot be added through Meta's API.** Instagram only allows them in the app. Each story therefore carries a large "Read the full story → readersfusion.com" call to action and "Link in bio". If you want a tappable sticker on a particular story, open the story in the app and add one; it takes about 10 seconds.
 - **Captions can't contain clickable links.** Captions point readers to the link in bio. Tools such as Linktree or a `/latest` page on your site can make the bio link list your newest stories.
-- **The publishing limit is about 100 API posts per 24 hours.** Each article uses 3 (post, reel, story), so about 33 articles a day. The script checks the quota and carries any extra articles over to the next run.
+- **The publishing limit is about 100 API posts per 24 hours.** Each article uses 2 (reel or post, plus story), so about 50 articles a day. The script checks the quota and carries any extra articles over to the next run.
 - **The API can't add trending music to reels.** Add your own licensed track as `assets/music.mp3`.
 
 ## Files

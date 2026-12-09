@@ -1,4 +1,4 @@
-"""Renders the feed post, the story and the reel slides with Pillow."""
+"""Renders the feed post, the story and the reel layers with Pillow."""
 import io
 import os
 
@@ -6,25 +6,19 @@ import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 from . import config
-from .copywriter import Copy
+from .copywriter import Plan
 from .feed import UA, Article
 
 POST_SIZE = (1080, 1350)   # 4:5 feed portrait
 TALL_SIZE = (1080, 1920)   # 9:16 story / reel
 MARGIN = 72
+RIGHT_SAFE = 150           # reel UI buttons sit on the right
+BOTTOM_SAFE = 330          # reel caption/UI sits at the bottom
 
-_BOLD_CANDIDATES = [
-    "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf",
-    "/usr/share/fonts/truetype/inter/Inter-ExtraBold.ttf",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-]
-_REG_CANDIDATES = [
-    "/usr/share/fonts/opentype/inter/Inter-Medium.otf",
-    "/usr/share/fonts/truetype/inter/Inter-Medium.ttf",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-    "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-]
+_BOLD = ["/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf", "/usr/share/fonts/truetype/inter/Inter-ExtraBold.ttf",
+         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"]
+_REG = ["/usr/share/fonts/opentype/inter/Inter-Medium.otf", "/usr/share/fonts/truetype/inter/Inter-Medium.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"]
 
 
 def _font_path(preferred, candidates):
@@ -34,8 +28,7 @@ def _font_path(preferred, candidates):
     return None
 
 
-BOLD = _font_path(config.FONT_BOLD, _BOLD_CANDIDATES)
-REG = _font_path(config.FONT_REGULAR, _REG_CANDIDATES)
+BOLD, REG = _font_path(config.FONT_BOLD, _BOLD), _font_path(config.FONT_REGULAR, _REG)
 
 
 def font(size, bold=True):
@@ -52,44 +45,52 @@ PRIMARY, DARK, LIGHT = hex2rgb(config.BRAND_PRIMARY), hex2rgb(config.BRAND_DARK)
 
 
 # ---------------------------------------------------------------- helpers
+_cache: dict[str, Image.Image] = {}
+
+
 def load_image(url: str | None) -> Image.Image:
+    if url in _cache:
+        return _cache[url]
+    img = None
     if url:
         try:
             r = requests.get(url, headers=UA, timeout=30)
             r.raise_for_status()
-            return ImageOps.exif_transpose(Image.open(io.BytesIO(r.content))).convert("RGB")
+            img = ImageOps.exif_transpose(Image.open(io.BytesIO(r.content))).convert("RGB")
         except Exception as e:
             print(f"  ! could not load image {url}: {e}")
-    # branded fallback: diagonal gradient
-    w, h = 1200, 1200
-    img = Image.new("RGB", (w, h), DARK)
-    d = ImageDraw.Draw(img)
-    for y in range(h):
-        k = y / h
-        d.line([(0, y), (w, y)], fill=tuple(int(DARK[i] * (1 - k * .6) + PRIMARY[i] * k * .6) for i in range(3)))
+    if img is None:  # branded fallback: vertical gradient
+        img = Image.new("RGB", (1200, 1200), DARK)
+        d = ImageDraw.Draw(img)
+        for y in range(1200):
+            k = y / 1200 * .6
+            d.line([(0, y), (1200, y)], fill=tuple(int(DARK[i] * (1 - k) + PRIMARY[i] * k) for i in range(3)))
+    _cache[url] = img
     return img
 
 
-def cover(img, size):
-    return ImageOps.fit(img, size, Image.LANCZOS, centering=(0.5, 0.4))
+def article_image(a: Article, idx: int) -> Image.Image:
+    urls = [u for u, _ in a.images] or [a.image_url]
+    return load_image(urls[min(idx, len(urls) - 1)])
+
+
+def cover(img, size, center_y=0.35):
+    return ImageOps.fit(img, size, Image.LANCZOS, centering=(0.5, center_y))
 
 
 def wrap(draw, text, fnt, max_w):
-    words, lines, cur = text.split(), [], ""
-    for w in words:
+    lines, cur = [], ""
+    for w in text.split():
         test = (cur + " " + w).strip()
         if draw.textlength(test, font=fnt) <= max_w or not cur:
             cur = test
         else:
             lines.append(cur)
             cur = w
-    if cur:
-        lines.append(cur)
-    return lines
+    return lines + ([cur] if cur else [])
 
 
-def fit_text(draw, text, max_w, max_h, start=110, min_size=40, bold=True, spacing=1.12):
-    """Largest font size at which `text` wraps into the box."""
+def fit_text(draw, text, max_w, max_h, start=110, min_size=40, bold=True, spacing=1.14):
     size = start
     while size >= min_size:
         f = font(size, bold)
@@ -101,160 +102,202 @@ def fit_text(draw, text, max_w, max_h, start=110, min_size=40, bold=True, spacin
     return f, wrap(draw, text, f, max_w), min_size
 
 
-def draw_lines(draw, xy, lines, fnt, size, fill, spacing=1.12, align="left", width=None):
+def draw_lines(draw, xy, lines, fnt, size, fill, spacing=1.14, shadow=False):
     x, y = xy
     for ln in lines:
-        lx = x
-        if align == "center" and width:
-            lx = x + (width - draw.textlength(ln, font=fnt)) / 2
-        draw.text((lx, y), ln, font=fnt, fill=fill)
+        if shadow:
+            draw.text((x + 2, y + 3), ln, font=fnt, fill=(0, 0, 0, 110))
+        draw.text((x, y), ln, font=fnt, fill=fill)
         y += size * spacing
     return y
 
 
-def pill(draw, xy, text, fnt, bg, fg, pad=(26, 14), radius=None):
+def text_height(lines, size, spacing=1.14):
+    return len(lines) * size * spacing
+
+
+def pill(draw, xy, text, fnt, bg, fg, pad=(24, 12)):
     x, y = xy
-    tw = draw.textlength(text, font=fnt)
-    bbox = fnt.getbbox("Ag")
+    bbox = fnt.getbbox("AgÄ")
     th = bbox[3] - bbox[1]
-    w, h = tw + pad[0] * 2, th + pad[1] * 2
-    draw.rounded_rectangle([x, y, x + w, y + h], radius=radius or h // 2, fill=bg)
+    w, h = draw.textlength(text, font=fnt) + pad[0] * 2, th + pad[1] * 2
+    draw.rounded_rectangle([x, y, x + w, y + h], radius=h // 2, fill=bg)
     draw.text((x + pad[0], y + pad[1] - bbox[1]), text, font=fnt, fill=fg)
     return w, h
 
 
-def gradient(size, top_alpha=0, bottom_alpha=235, start=0.35):
+def pill_size(text, fnt, pad=(24, 12)):
+    bbox = fnt.getbbox("AgÄ")
+    d = ImageDraw.Draw(Image.new("L", (1, 1)))
+    return d.textlength(text, font=fnt) + pad[0] * 2, bbox[3] - bbox[1] + pad[1] * 2
+
+
+def gradient(size, top_alpha=0, bottom_alpha=235, start=0.35, top_fade=0):
     w, h = size
     g = Image.new("L", (1, h))
     for y in range(h):
         k = max(0.0, (y / h - start) / (1 - start))
-        g.putpixel((0, y), int(top_alpha + (bottom_alpha - top_alpha) * min(1, k ** 1.2)))
-    g = g.resize(size)
+        a = top_alpha + (bottom_alpha - top_alpha) * min(1, k ** 1.15)
+        if top_fade and y < h * 0.18:  # darken the top a little so the brand mark reads
+            a = max(a, top_fade * (1 - y / (h * 0.18)))
+        g.putpixel((0, y), int(a))
     shade = Image.new("RGBA", size, DARK + (0,))
-    shade.putalpha(g)
+    shade.putalpha(g.resize(size))
     return shade
 
 
-def paste_logo(canvas, xy, height=70):
+def brand_mark(canvas, xy, size=38):
+    d = ImageDraw.Draw(canvas)
     if config.LOGO_PATH and os.path.exists(config.LOGO_PATH):
         logo = Image.open(config.LOGO_PATH).convert("RGBA")
-        logo = logo.resize((int(logo.width * height / logo.height), height), Image.LANCZOS)
+        h = int(size * 1.6)
+        logo = logo.resize((int(logo.width * h / logo.height), h), Image.LANCZOS)
         canvas.alpha_composite(logo, xy)
-        return True
-    return False
+        return
+    x, y = xy
+    d.rectangle([x, y + 4, x + 9, y + size + 4], fill=PRIMARY)
+    d.text((x + 22, y), config.BRAND_NAME.upper(), font=font(size), fill=LIGHT)
 
 
-def brand_mark(canvas, draw, xy, size=40):
-    if not paste_logo(canvas, xy, height=int(size * 1.6)):
-        x, y = xy
-        draw.rectangle([x, y + 4, x + 10, y + size + 4], fill=PRIMARY)
-        draw.text((x + 22, y), config.BRAND_NAME.upper(), font=font(size), fill=LIGHT)
+def progress(canvas, n, active, y=96):
+    """Story-style progress segments across the top."""
+    d = ImageDraw.Draw(canvas)
+    gap, w = 10, TALL_SIZE[0] - 2 * MARGIN
+    seg = (w - gap * (n - 1)) / n
+    for i in range(n):
+        x0 = MARGIN + i * (seg + gap)
+        d.rounded_rectangle([x0, y, x0 + seg, y + 7], radius=4,
+                            fill=LIGHT + (240,) if i <= active else LIGHT + (80,))
 
 
-# ---------------------------------------------------------------- formats
-def render_post(src: Image.Image, c: Copy, path: str):
+# ---------------------------------------------------------------- feed post
+def render_post(a: Article, p: Plan, path: str):
     W, H = POST_SIZE
     canvas = Image.new("RGBA", POST_SIZE, DARK + (255,))
-    photo_h = int(H * 0.58)
-    canvas.paste(cover(src, (W, photo_h)), (0, 0))
-    canvas.alpha_composite(gradient((W, photo_h), 0, 180, 0.55), (0, 0))
+    photo_h = int(H * 0.60)
+    canvas.paste(cover(article_image(a, p.hook_image), (W, photo_h), 0.3), (0, 0))
+    canvas.alpha_composite(gradient((W, photo_h), 0, 200, 0.6, top_fade=110), (0, 0))
+    brand_mark(canvas, (MARGIN, 54), 34)
     d = ImageDraw.Draw(canvas)
-    brand_mark(canvas, d, (MARGIN, 56), 36)
 
-    y = photo_h - 40
-    _, ph = pill(d, (MARGIN, y), c.kicker.upper(), font(34), PRIMARY, LIGHT)
-    y += ph + 34
-    footer_h = 120
-    f, lines, size = fit_text(d, c.hook, W - 2 * MARGIN, H - footer_h - y - 30, start=84, min_size=44)
-    draw_lines(d, (MARGIN, y), lines, f, size, LIGHT)
+    footer_h = 110
+    y = photo_h - 34
+    _, ph = pill(d, (MARGIN, y), p.kicker.upper(), font(32), PRIMARY, LIGHT)
+    y += ph + 26
+    fact = p.slides[0].text if p.slides else ""
+    room = H - footer_h - y - 36
+    f, lines, size = fit_text(d, p.hook, W - 2 * MARGIN, room * (0.62 if fact else 1), start=80, min_size=44)
+    y = draw_lines(d, (MARGIN, y), lines, f, size, LIGHT) + 14
+    if fact:
+        ff, flines, fsize = fit_text(d, fact, W - 2 * MARGIN, H - footer_h - y - 30, start=36, min_size=26, bold=False)
+        draw_lines(d, (MARGIN, y), flines, ff, fsize, LIGHT + (215,), spacing=1.3)
 
     d.rectangle([0, H - footer_h, W, H], fill=PRIMARY)
-    fb = font(36)
-    d.text((MARGIN, H - footer_h + 40), "FULL STORY · LINK IN BIO", font=fb, fill=LIGHT)
-    site = config.SITE_DISPLAY
-    d.text((W - MARGIN - d.textlength(site, font=font(36, False)), H - footer_h + 40), site,
-           font=font(36, False), fill=LIGHT)
+    fb, fr = font(34), font(34, False)
+    d.text((MARGIN, H - footer_h + 37), "FULL STORY · LINK IN BIO", font=fb, fill=LIGHT)
+    d.text((W - MARGIN - d.textlength(config.SITE_DISPLAY, font=fr), H - footer_h + 37), config.SITE_DISPLAY, font=fr, fill=LIGHT)
     canvas.convert("RGB").save(path, "JPEG", quality=92)
     return path
 
 
-def render_story(src: Image.Image, c: Copy, path: str):
+# ---------------------------------------------------------------- story
+def render_story(a: Article, p: Plan, path: str):
     W, H = TALL_SIZE
-    canvas = cover(src, TALL_SIZE).convert("RGBA")
-    canvas.alpha_composite(gradient(TALL_SIZE, 60, 250, 0.30))
+    canvas = cover(article_image(a, p.hook_image), TALL_SIZE, 0.3).convert("RGBA")
+    canvas.alpha_composite(gradient(TALL_SIZE, 30, 250, 0.32, top_fade=120))
+    brand_mark(canvas, (MARGIN, 130), 40)
     d = ImageDraw.Draw(canvas)
-    brand_mark(canvas, d, (MARGIN, 120), 40)
 
-    # Headline block, lower-middle third
-    y = int(H * 0.50)
-    _, ph = pill(d, (MARGIN, y), c.kicker.upper(), font(38), PRIMARY, LIGHT)
-    y += ph + 36
-    f, lines, size = fit_text(d, c.hook, W - 2 * MARGIN, 420, start=104, min_size=56)
-    y = draw_lines(d, (MARGIN, y), lines, f, size, LIGHT)
+    # bottom-anchored stack: kicker, hook, teaser, CTA
+    f, lines, size = fit_text(d, p.hook, W - 2 * MARGIN, 470, start=100, min_size=56)
+    tf, tlines, tsize = fit_text(d, p.story_teaser, W - 2 * MARGIN, 130, start=46, min_size=34, bold=False)
+    cta_top = H - 360
+    y = cta_top - 50 - text_height(tlines, tsize, 1.25) - 30 - text_height(lines, size) - 90
+    pill(d, (MARGIN, y), p.kicker.upper(), font(38), PRIMARY, LIGHT)
+    y = draw_lines(d, (MARGIN, y + 90), lines, f, size, LIGHT, shadow=True) + 30
+    draw_lines(d, (MARGIN, y), tlines, tf, tsize, LIGHT + (225,), spacing=1.25)
 
-    # CTA block (Instagram's API cannot add link stickers, so the CTA is drawn in)
-    cta_y = H - 330
-    d.text((MARGIN, cta_y), "Read the full story", font=font(44, False), fill=LIGHT)
-    fb = font(54)
-    label = f"{config.SITE_DISPLAY}  ↗"
-    pill(d, (MARGIN, cta_y + 76), label, fb, LIGHT, DARK, pad=(40, 26))
-    d.text((MARGIN, cta_y + 210), "Link in bio", font=font(36, False), fill=LIGHT + (210,))
+    d.text((MARGIN, cta_top), "Read the full story", font=font(42, False), fill=LIGHT)
+    pill(d, (MARGIN, cta_top + 70), f"{config.SITE_DISPLAY}  ↗", font(54), LIGHT, DARK, pad=(40, 26))
+    d.text((MARGIN, cta_top + 205), "Link in bio", font=font(36, False), fill=LIGHT + (210,))
     canvas.convert("RGB").save(path, "JPEG", quality=92)
     return path
 
 
-def render_reel_slides(src: Image.Image, c: Copy, out_dir: str) -> list[str]:
+# ---------------------------------------------------------------- reel layers
+def _slide_bg(a, idx, n, active, blur=False):
+    bg = cover(article_image(a, idx), TALL_SIZE, 0.3)
+    if blur:
+        bg = bg.filter(ImageFilter.GaussianBlur(30))
+    bg = bg.convert("RGBA")
+    bg.alpha_composite(gradient(TALL_SIZE, 40 if not blur else 150, 245, 0.30, top_fade=130))
+    if n:
+        progress(bg, n, active)
+    brand_mark(bg, (MARGIN, 140), 36)
+    return bg
+
+
+def _text_layer(build):
+    layer = Image.new("RGBA", TALL_SIZE, (0, 0, 0, 0))
+    build(ImageDraw.Draw(layer), layer)
+    return layer
+
+
+def render_reel_layers(a: Article, p: Plan, out_dir: str) -> list[dict]:
     W, H = TALL_SIZE
-    slides = []
+    text_w = W - MARGIN - RIGHT_SAFE
+    bottom = H - BOTTOM_SAFE
+    n = len(p.slides)
+    layers = []
 
-    # 1. Hook
-    s = cover(src, TALL_SIZE).convert("RGBA")
-    s.alpha_composite(gradient(TALL_SIZE, 40, 245, 0.35))
-    d = ImageDraw.Draw(s)
-    brand_mark(s, d, (MARGIN, 150), 40)
-    y = int(H * 0.55)
-    _, ph = pill(d, (MARGIN, y), c.kicker.upper(), font(40), PRIMARY, LIGHT)
-    f, lines, size = fit_text(d, c.hook, W - 2 * MARGIN, 480, start=110, min_size=60)
-    draw_lines(d, (MARGIN, y + ph + 40), lines, f, size, LIGHT)
-    slides.append(s)
+    # 1. hook
+    def hook(d, _):
+        f, lines, size = fit_text(d, p.hook, text_w, 560, start=104, min_size=60)
+        _, kh = pill_size(p.kicker.upper(), font(40))
+        y = bottom - text_height(lines, size) - kh - 34
+        pill(d, (MARGIN, y), p.kicker.upper(), font(40), PRIMARY, LIGHT)
+        draw_lines(d, (MARGIN, y + kh + 34), lines, f, size, LIGHT, shadow=True)
+    layers.append({"bg": _slide_bg(a, p.hook_image, n, -1), "fg": _text_layer(hook), "dur": 3.2})
 
-    # 2-4. Key facts over a blurred, darkened version of the photo
-    bg = cover(src, TALL_SIZE).filter(ImageFilter.GaussianBlur(28)).convert("RGBA")
-    bg.alpha_composite(Image.new("RGBA", TALL_SIZE, DARK + (185,)))
-    for i, beat in enumerate(c.beats[:3], 1):
-        s = bg.copy()
-        d = ImageDraw.Draw(s)
-        brand_mark(s, d, (MARGIN, 150), 40)
-        d.text((MARGIN, int(H * 0.30)), f"{i:02d}", font=font(150), fill=PRIMARY)
-        d.rectangle([MARGIN, int(H * 0.30) + 190, MARGIN + 120, int(H * 0.30) + 200], fill=LIGHT)
-        f, lines, size = fit_text(d, beat, W - 2 * MARGIN, 700, start=88, min_size=50)
-        draw_lines(d, (MARGIN, int(H * 0.30) + 250), lines, f, size, LIGHT, spacing=1.2)
-        slides.append(s)
+    # 2. facts
+    for i, s in enumerate(p.slides):
+        def fact(d, _, s=s, i=i):
+            f, lines, size = fit_text(d, s.text, text_w, 600, start=78, min_size=46)
+            lab = s.label.upper()[:28]
+            lh = pill_size(lab, font(36))[1] + 30 if lab else 0
+            y = bottom - text_height(lines, size) - lh
+            d.text((MARGIN, y - 92), f"{i + 1:02d}", font=font(64), fill=PRIMARY)
+            if lab:
+                pill(d, (MARGIN, y), lab, font(36), LIGHT, DARK)
+            draw_lines(d, (MARGIN, y + lh), lines, f, size, LIGHT, shadow=True)
+        dur = min(5.5, max(3.4, 2.4 + len(s.text) * 0.03))
+        layers.append({"bg": _slide_bg(a, s.image, n, i), "fg": _text_layer(fact), "dur": dur})
 
-    # 5. Call to action
-    s = Image.new("RGBA", TALL_SIZE, PRIMARY + (255,))
-    d = ImageDraw.Draw(s)
-    if not paste_logo(s, (MARGIN, 150), 90):
-        d.text((MARGIN, 150), config.BRAND_NAME.upper(), font=font(56), fill=LIGHT)
-    f, lines, size = fit_text(d, "Get the full story", W - 2 * MARGIN, 400, start=130, min_size=80)
-    y = draw_lines(d, (MARGIN, int(H * 0.36)), lines, f, size, LIGHT)
-    pill(d, (MARGIN, y + 50), f"{config.SITE_DISPLAY}  ↗", font(58), LIGHT, PRIMARY, pad=(44, 28))
-    d.text((MARGIN, y + 230), "Link in bio · Follow for daily news", font=font(40, False), fill=LIGHT)
-    slides.append(s)
+    # 3. call to action
+    def cta(d, _):
+        f, lines, size = fit_text(d, "Get the full story", text_w, 300, start=118, min_size=70)
+        y = int(H * 0.40)
+        y = draw_lines(d, (MARGIN, y), lines, f, size, LIGHT)
+        pill(d, (MARGIN, y + 40), f"{config.SITE_DISPLAY}  ↗", font(56), PRIMARY, LIGHT, pad=(42, 28))
+        d.text((MARGIN, y + 210), "Link in bio · Follow for more", font=font(40, False), fill=LIGHT)
+    layers.append({"bg": _slide_bg(a, p.hook_image, 0, 0, blur=True), "fg": _text_layer(cta), "dur": 3.0})
 
-    paths = []
-    for i, s in enumerate(slides):
-        p = os.path.join(out_dir, f"reel_slide_{i}.png")
-        s.convert("RGB").save(p)
-        paths.append(p)
-    return paths
+    for i, L in enumerate(layers):
+        L["bg_path"] = os.path.join(out_dir, f"reel_{i}_bg.png")
+        L["fg_path"] = os.path.join(out_dir, f"reel_{i}_fg.png")
+        L["bg"].convert("RGB").save(L["bg_path"])
+        L["fg"].save(L["fg_path"])
+    return [{"bg": L["bg_path"], "fg": L["fg_path"], "dur": L["dur"]} for L in layers]
 
 
-def render_all(a: Article, c: Copy, out_dir: str) -> dict:
-    os.makedirs(out_dir, exist_ok=True)
-    src = load_image(a.image_url)
-    return {
-        "post": render_post(src, c, os.path.join(out_dir, "post.jpg")),
-        "story": render_story(src, c, os.path.join(out_dir, "story.jpg")),
-        "reel_slides": render_reel_slides(src, c, out_dir),
-    }
+def preview(layers: list[dict], path: str):
+    """Still preview of each reel slide (for review artifacts)."""
+    frames = []
+    for L in layers:
+        f = Image.open(L["bg"]).convert("RGBA")
+        f.alpha_composite(Image.open(L["fg"]))
+        frames.append(f.convert("RGB").resize((360, 640)))
+    sheet = Image.new("RGB", (len(frames) * 370 - 10, 640), "white")
+    for i, f in enumerate(frames):
+        sheet.paste(f, (i * 370, 0))
+    sheet.save(path, quality=85)

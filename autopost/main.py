@@ -1,4 +1,4 @@
-"""Entry point: new article on the website -> Instagram post + reel + story.
+"""Entry point: new article on the website -> Instagram reel OR post (chosen per article) + story.
 
     python -m autopost.main                  # normal scheduled run
     python -m autopost.main --dry-run        # build creatives into ./out, publish nothing
@@ -13,8 +13,8 @@ import sys
 import time
 
 from . import config
-from .copywriter import full_caption, write_copy
-from .creatives import render_all
+from .copywriter import full_caption, plan_article
+from .creatives import preview, render_post, render_reel_layers, render_story
 from .feed import fetch_articles, og_image
 from .reel import build_reel
 
@@ -41,36 +41,50 @@ def process(article, ig, host, state):
     print(f"\n▶ {article.title}\n  {article.url}")
     if not article.image_url:
         article.image_url = og_image(article.url)
-    copy = write_copy(article)
-    caption = full_caption(copy)
+        if article.image_url:
+            article.images.insert(0, (article.image_url, article.title))
+    recent = state.setdefault("recent_formats", [])
+    plan = plan_article(article, recent)
+    print(f"  format: {plan.format.upper()} ({plan.format_reason})")
+    caption = full_caption(plan)
     slug = slugify(article)
     out = os.path.join(config.OUT_DIR, slug)
-    files = render_all(article, copy, out)
-    files["reel"] = build_reel(files.pop("reel_slides"), os.path.join(out, "reel.mp4"))
+    os.makedirs(out, exist_ok=True)
+
+    files = {"story": render_story(article, plan, os.path.join(out, "story.jpg"))}
+    files["post"] = render_post(article, plan, os.path.join(out, "post.jpg"))  # also the reel cover
+    if plan.format == "reel":
+        layers = render_reel_layers(article, plan, out)
+        preview(layers, os.path.join(out, "reel_preview.jpg"))
+        files["reel"] = build_reel(layers, os.path.join(out, "reel.mp4"), seed=article.id)
     with open(os.path.join(out, "caption.txt"), "w") as fh:
-        fh.write(caption)
+        fh.write(f"FORMAT: {plan.format} - {plan.format_reason}\n\n{caption}")
+    with open(os.path.join(out, "plan.json"), "w") as fh:
+        fh.write(plan.model_dump_json(indent=2))
     print(f"  creatives ready in {out}")
     if config.DRY_RUN:
+        state["recent_formats"] = (recent + [plan.format])[-10:]  # in memory only, so previews show the mix
         return {"dry_run": True}
 
-    urls = host.publish({"post": files["post"], "story": files["story"], "reel": files["reel"]}, slug)
-    result = {"url": article.url, "title": article.title, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-    # Each format is tried independently; one failure does not block the others.
-    jobs = {
-        "post": lambda: ig.post_image(urls["post"], caption, copy.alt_text),
-        "reel": lambda: ig.post_reel(urls["reel"], caption, cover_url=urls["post"]),
-        "story": lambda: ig.post_story(image_url=urls["story"]),
-    }
-    for fmt in config.PUBLISH_FORMATS:
-        if fmt not in jobs:
-            continue
+    urls = host.publish(files, slug)
+    result = {"url": article.url, "title": article.title, "format": plan.format,
+              "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    jobs = {}
+    if plan.format == "reel":
+        jobs["reel"] = lambda: ig.post_reel(urls["reel"], caption, cover_url=urls["post"])
+    else:
+        jobs["post"] = lambda: ig.post_image(urls["post"], caption, plan.alt_text)
+    if "story" in config.PUBLISH_FORMATS:
+        jobs["story"] = lambda: ig.post_story(image_url=urls["story"])
+    for fmt, job in jobs.items():  # each is tried independently
         try:
-            result[fmt] = jobs[fmt]()
+            result[fmt] = job()
             print(f"  ✓ {fmt} published: {result[fmt]}")
         except Exception as e:
             result[fmt + "_error"] = str(e)[:500]
             print(f"  ✗ {fmt} failed: {e}")
     state["posted"][article.id] = result
+    state["recent_formats"] = (recent + [plan.format])[-10:]
     save_state(state)
     return result
 
@@ -114,10 +128,11 @@ def main():
         from .instagram import Instagram
         ig, host = Instagram(), get_host()
         used, total = ig.quota()
-        need = len(todo) * len(config.PUBLISH_FORMATS)
+        per_article = 2 if "story" in config.PUBLISH_FORMATS else 1
+        need = len(todo) * per_article
         print(f"Instagram publishing quota: {used}/{total} used in last 24h")
         if used + need > total:
-            todo = todo[: max(0, (total - used) // max(1, len(config.PUBLISH_FORMATS)))]
+            todo = todo[: max(0, (total - used) // per_article)]
             print(f"Quota tight: publishing {len(todo)} article(s) this run, the rest next run.")
 
     failures = 0

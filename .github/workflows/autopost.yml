@@ -30,7 +30,7 @@ jobs:
       BRAND_NAME: ${{ vars.BRAND_NAME || 'Readers Fusion' }}
       BRAND_PRIMARY: ${{ vars.BRAND_PRIMARY }}
       BRAND_DARK: ${{ vars.BRAND_DARK }}
-      PUBLISH_FORMATS: ${{ vars.PUBLISH_FORMATS || 'post,reel,story' }}
+      PUBLISH_FORMATS: ${{ vars.PUBLISH_FORMATS || 'feed,story' }}
       MEDIA_HOST: ${{ vars.MEDIA_HOST || 'github_pages' }}
       MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
       IG_GRAPH_HOST: ${{ vars.IG_GRAPH_HOST || 'graph.facebook.com' }}
