@@ -1,0 +1,118 @@
+{
+  "cover": {
+    "kicker": "THE VOICE FINALE",
+    "hook": "16 to 61: one of these 5 wins The Voice on Monday",
+    "sub": "Ages, hometowns, coaches and the song to watch. Swipe to meet them, then pick your winner.",
+    "image": 0,
+    "collage": [
+      2,
+      1,
+      3,
+      4,
+      5
+    ]
+  },
+  "cards": [
+    {
+      "num": "1",
+      "name": "Koumba Diallo",
+      "chips": [
+        "16",
+        "Delano, California",
+        "Team Kelly"
+      ],
+      "text": "Turned ALL FOUR chairs at just 15 with Demi Lovato's \"Stone Cold\". Kelly sent her straight through to the lives.",
+      "extra_label": "Watch",
+      "extra": "Her four-chair Blind Audition",
+      "image": 2
+    },
+    {
+      "num": "2",
+      "name": "Joe Henley",
+      "chips": [
+        "19",
+        "Grand Bay, Alabama",
+        "Team Riley"
+      ],
+      "text": "Had never played a proper gig before the show. Randy Travis praised his audition, and he topped the vote on TikTok Night.",
+      "extra_label": "Song to watch",
+      "extra": "\"I Never Lie\", the night he topped the vote",
+      "image": 1
+    },
+    {
+      "num": "3",
+      "name": "Mia Knight",
+      "chips": [
+        "16 at audition",
+        "Holmdel, New Jersey",
+        "Team Queen"
+      ],
+      "text": "Queen Latifah claimed her with the brand-new First-In button on the premiere. She once opened for the Rockettes at Radio City.",
+      "extra_label": "Watch",
+      "extra": "The First-In audition",
+      "image": 3
+    },
+    {
+      "num": "4",
+      "name": "Connor Closs",
+      "chips": [
+        "23",
+        "Middletown, New Jersey",
+        "Team Adam"
+      ],
+      "text": "A Jersey Shore wedding-band singer and Adam Levine's last artist standing. He got engaged to his high-school sweetheart in October.",
+      "extra_label": "Song to watch",
+      "extra": "\"The Time of My Life\" on TikTok Night",
+      "image": 4
+    },
+    {
+      "num": "5",
+      "name": "Kyle Davis",
+      "chips": [
+        "61",
+        "Prince George, Virginia",
+        "Team Kelly"
+      ],
+      "text": "Turned all four chairs, got CUT in Cut Week, then America voted him back. He released an album in 1994 before stepping away to raise his kids.",
+      "extra_label": "Song to watch",
+      "extra": "\"In Your Eyes\", his four-chair audition",
+      "image": 5
+    }
+  ],
+  "end": {
+    "kicker": "YOUR PICK",
+    "title": "Who should win? Comment 1 to 5",
+    "sub": "Finale: Monday, December 14 on NBC. Vote in our reader poll: link in bio.",
+    "images": [
+      2,
+      1,
+      3,
+      4,
+      5
+    ],
+    "names": [
+      "Koumba",
+      "Joe",
+      "Mia",
+      "Connor",
+      "Kyle"
+    ]
+  },
+  "caption": "From a 16-year-old four-chair turn to a 61-year-old America voted back, one of these five wins The Voice on Monday 🎤\n\n1️⃣ Koumba Diallo, 16 (Team Kelly): turned all four chairs at 15\n2️⃣ Joe Henley, 19 (Team Riley): topped the vote on TikTok Night\n3️⃣ Mia Knight (Team Queen): claimed with the First-In button\n4️⃣ Connor Closs, 23 (Team Adam): Adam's last artist standing\n5️⃣ Kyle Davis, 61 (Team Kelly): cut, then voted back by America\n\nThe Season 30 finale is Monday, December 14 on NBC. Full profiles and our reader poll: link in bio.\n\nWho's taking it home? Comment the number 👇",
+  "hashtags": [
+    "TheVoice",
+    "TheVoiceFinale",
+    "TheVoiceSeason30",
+    "KoumbaDiallo",
+    "JoeHenley",
+    "MiaKnight",
+    "ConnorCloss",
+    "KyleDavis",
+    "TeamKelly",
+    "TeamRiley",
+    "TeamQueen",
+    "TeamAdam",
+    "NBC",
+    "readersfusion"
+  ]
+}
