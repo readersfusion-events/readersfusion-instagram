@@ -2,11 +2,11 @@
 
 Every 15 minutes this checks the Readers Fusion feed. For each new article it:
 
-1. **Plans the item with Claude**: decides **reel or post** from the nature of the article, and keeps the feed mixed.
-   - Reels go to profiles, timelines, cast news and explainers.
-   - Posts go to single announcements and always to deaths or sensitive news.
-
-   Claude picks 4–6 genuinely interesting facts with labels and matches each one to the right article photo. It writes the hook, story teaser, caption, hashtags and alt text, using only facts from the article. Without a working API key, simpler template rules are used.
+1. **Plans the item for free (no AI needed)**, using the article's own *Quick Answers* and *FAQ* sections.
+   - **Reel or post** is decided from the type of story. Profiles, cast news, returns and "what we know" pieces become reels. Single announcements become posts, and deaths or sensitive news always do. When a story could go either way, it alternates to keep the feed mixed.
+   - Each Quick Answers bullet ("Born: …", "Husband: …") becomes a labelled reel slide, matched to the article photo whose caption names the same person.
+   - The first short FAQ question becomes the story teaser. The caption lists the Quick Answers.
+   - *Optional:* add an `ANTHROPIC_API_KEY` secret (with credits) and Claude writes the plan instead. It falls back to the free planner automatically on any error.
 2. **Designs the creatives**:
    - **Reel**: 9:16, about 20–35 seconds. A different article photo on each slide with a slow zoom, labelled fact cards that slide in, story-style progress bars, an end card, and music from `assets/music/`.
    - **Post**: 4:5, with photo, headline and key fact.
@@ -42,7 +42,7 @@ It runs free on GitHub Actions. No server, and no manual steps after setup.
    |---|---|
    | `IG_ACCESS_TOKEN` | the System User token from step 1.5 |
    | `IG_USER_ID` | the ID from step 1.6 |
-   | `ANTHROPIC_API_KEY` | from <https://console.anthropic.com> (optional but recommended; without it, captions use simple templates) |
+   | `ANTHROPIC_API_KEY` | optional: only if you want Claude to write the copy (needs paid API credits). Leave it out to use the free planner. |
 
    Optional **variables** (the Variables tab): `FEED_URL` (default `https://www.readersfusion.com/feed`), `BRAND_PRIMARY` (accent colour, default `#C8102E`), `BRAND_DARK`, `PUBLISH_FORMATS` (default `feed,story`; set `feed` to skip stories).
 3. Run the workflow once: **Actions → "Website → Instagram autopost" → Run workflow**. This creates the `media` branch.
@@ -79,3 +79,9 @@ It runs free on GitHub Actions. No server, and no manual steps after setup.
 - `.github/workflows/refresh-token.yml`: only needed for 60-day Instagram-Login tokens (not System User tokens).
 
 Run locally: `pip install -r requirements.txt && python -m autopost.main --dry-run` (needs ffmpeg).
+
+## Writing articles that make great posts
+The free planner reads two sections that your articles already have. Keep using them:
+- **Quick Answers / Quick Facts**: a bullet list in the form **Label:** fact (e.g. **Born:** February 19, 2004…). Each bullet becomes a reel slide, so 4–6 bullets make the best reels.
+- **FAQ**: questions as subheadings, each followed by a one-paragraph answer. The first short question becomes the story teaser.
+- **Photo alt text** naming the person (e.g. "Mariah Carey") lets each fact get the right photo.

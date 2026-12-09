@@ -59,11 +59,15 @@ Writing rules:
 
 
 def plan_article(a: Article, recent_formats: list[str]) -> Plan:
+    """Optional Claude upgrade first; otherwise the free planner built on the article's own
+    Quick Answers and FAQ; plain sentence extraction as the last resort."""
     if config.ANTHROPIC_API_KEY:
         try:
             return _clean(_claude_plan(a, recent_formats), a)
         except Exception as e:  # copywriting must never block publishing
-            print(f"  ! Claude planning failed ({str(e)[:200]}); using template plan")
+            print(f"  ! Claude planning failed ({str(e)[:200]}); using the free planner")
+    if len(a.quick) >= 3:
+        return _clean(structured_plan(a, recent_formats), a)
     return _clean(template_plan(a, recent_formats), a)
 
 
@@ -166,6 +170,94 @@ def template_plan(a: Article, recent_formats: list[str]) -> Plan:
         hook=_clip(a.title, 90), hook_image=0, slides=slides, story_teaser="New on " + config.SITE_DISPLAY,
         caption=f"{a.title}\n\n{_clip(first, 600)}\n\nRead the full story: link in bio / {config.SITE_DISPLAY}",
         hashtags=[t for t in tags if t] + ["news", "readersfusion", "entertainmentnews", "tvnews"],
+        alt_text=_clip(a.images[0][1] if a.images and a.images[0][1] else f"Photo for: {a.title}", 300),
+    )
+
+
+# ---------------------------------------------------------------- free planner (no AI)
+# Words in the title that say what kind of story it is.
+REEL_WORDS = re.compile(r"\b(what we know|age|photos|timeline|career|guide|explained|everything|cast|spoilers|"
+                        r"dates|schedule|who is|returns?|reunion|back|is coming|how to watch|premiere|special|"
+                        r"movies|tv shows|ranked|list)\b", re.I)
+POST_WORDS = re.compile(r"\b(dies|died|death|leaving|exits?|renewed|cancell?ed|will sing|to host|announces?|"
+                        r"confirms?|orders|joins|cast as|casts)\b", re.I)
+
+
+def _nature(a: Article) -> tuple[int, str]:
+    """>0 leans reel, <0 leans post, 0 is a toss-up (decided by the feed mix)."""
+    r, p = len(REEL_WORDS.findall(a.title)), len(POST_WORDS.findall(a.title))
+    score = min(r, 2) - min(p, 2)  # e.g. "Age, Movies, Photos" = strong reel signal
+    if len(a.quick) >= 6:
+        score += 1
+    if len({u for u, _ in a.images}) < 2:
+        score -= 2
+    why = []
+    if r:
+        why.append("multi-part story (" + ", ".join(sorted({w.lower() for w in REEL_WORDS.findall(a.title)})[:3]) + ")")
+    if p:
+        why.append("single announcement (" + ", ".join(sorted({w.lower() for w in POST_WORDS.findall(a.title)})[:3]) + ")")
+    return score, "; ".join(why) or "neutral story type"
+
+
+def _cover_image(a: Article) -> int:
+    """The photo whose caption best matches the headline's subject (first photo on ties)."""
+    if not a.images:
+        return 0
+    subject = re.split(r"[:,]| is | will | returns| dies", a.title)[0]
+    scores = [(_overlap(subject, alt) if alt else 0, -i) for i, (_, alt) in enumerate(a.images)]
+    best = max(scores)
+    return -best[1] if best[0] > 0 else 0
+
+
+def _label(text: str) -> str:
+    return re.sub(r"\s+", " ", text).upper()[:26]
+
+
+def structured_plan(a: Article, recent_formats: list[str]) -> Plan:
+    sensitive = bool(SENSITIVE.search(a.title))
+    score, why = _nature(a)
+    last2 = recent_formats[-2:]
+    if sensitive:
+        fmt, reason = "post", "sensitive news gets a calm single post"
+    elif score == 1 and last2 == ["reel", "reel"]:
+        fmt, reason = "post", f"leans reel ({why}) but the last two were reels"
+    elif score > 0:
+        fmt, reason = "reel", why
+    elif score < 0:
+        fmt, reason = "post", why
+    else:  # toss-up: alternate with the feed
+        fmt = "post" if recent_formats[-1:] == ["reel"] else "reel"
+        reason = f"{why}; picked to keep the feed mixed"
+
+    facts = [(lab, txt) for lab, txt in a.quick if _overlap(txt, a.title) < 0.85][:6]
+    if fmt == "reel" and len(facts) < 4:  # top up with FAQ answers
+        for q, ans in a.faq:
+            if len(facts) >= 5:
+                break
+            if all(_overlap(ans, t) < 0.6 for _, t in facts):
+                facts.append((q.rstrip("?").split()[0] + "?", _clip(ans, 120)))
+    used, slides = set(), []
+    for lab, txt in facts:
+        i = _best_image(a, f"{lab} {txt}", used)
+        used.add(i)
+        slides.append(Slide(label=_label(lab), text=_clip(txt, 130), image=i))
+    if fmt == "post":  # one key line: the most informative bullet (dates/numbers first), label kept
+        pool = [(l, t) for l, t in a.quick if _overlap(t, a.title) < 0.85] or a.quick
+        lab, txt = next(((l, t) for l, t in pool if re.search(r"\d", t)), pool[0]) if pool else ("", a.summary)
+        slides = [Slide(label="", text=_clip(f"{lab}: {txt}" if lab else txt, 130),
+                        image=_best_image(a, f"{lab} {txt}", set()))]
+
+    q = next((q for q, _ in a.faq if len(q) <= 58), "")
+    kicker = "IN MEMORIAM" if sensitive else (a.category or "NEWS").upper()[:18]
+    bullets = "\n".join(f"• {lab}: {txt}" for lab, txt in a.quick[:6])
+    faq_line = f"\n\n{a.faq[0][0]} {a.faq[0][1]}" if a.faq and fmt == "reel" else ""
+    tags = [re.sub(r"[^A-Za-z0-9]", "", t) for t in a.tags][:6]
+    names = [re.sub(r"[^A-Za-z0-9]", "", alt) for _, alt in a.images if alt and len(alt.split()) <= 3][:5]
+    return Plan(
+        format=fmt, format_reason=reason, kicker=kicker, hook=_clip(a.title, 90), hook_image=_cover_image(a),
+        slides=slides, story_teaser=q or ("Read the full story" if sensitive else "New on " + config.SITE_DISPLAY),
+        caption=f"{a.title}\n\n{bullets}{faq_line}\n\nFull story: link in bio / {config.SITE_DISPLAY}",
+        hashtags=list(dict.fromkeys([t for t in tags + names if t] + ["readersfusion", "entertainmentnews", "tvnews"]))[:15],
         alt_text=_clip(a.images[0][1] if a.images and a.images[0][1] else f"Photo for: {a.title}", 300),
     )
 

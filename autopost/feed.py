@@ -31,6 +31,8 @@ class Article:
     tags: list[str] = field(default_factory=list)
     images: list[tuple[str, str]] = field(default_factory=list)  # (url, alt text) found in the article
     paragraphs: list[str] = field(default_factory=list)          # real prose paragraphs (no headings/tables)
+    quick: list[tuple[str, str]] = field(default_factory=list)    # "Quick Answers" bullets: (label, fact)
+    faq: list[tuple[str, str]] = field(default_factory=list)      # FAQ: (question, answer)
 
 
 BOILERPLATE = re.compile(r"The post .{0,300}? appeared first on .{0,120}?\.\s*$", re.S)
@@ -41,7 +43,29 @@ def strip_html(s: str) -> str:
     s = re.sub(r"(?is)<p>\s*The post .*?appeared first on .*?</p>", " ", s)  # WordPress feed footer
     s = re.sub(r"(?s)<[^>]+>", " ", s)
     s = re.sub(r"\s+", " ", html.unescape(s)).strip()
+    s = re.sub(r"\s+([,.;:!?)])", r"\1", s)  # "Stranger Things ," -> "Stranger Things,"
     return BOILERPLATE.sub("", s).strip()
+
+
+def quick_answers(raw_html: str) -> list[tuple[str, str]]:
+    """Bullets like <li><strong>Born:</strong> Feb 19, 2004 ...</li> from the Quick Answers/Facts section."""
+    m = re.search(r"(?is)<h2[^>]*>(?:(?!</h2>).)*Quick (?:Answers?|Facts)(?:(?!</h2>).)*</h2>(.*?)(?=<h2|$)", raw_html or "")
+    out = []
+    for li in re.findall(r"(?is)<li[^>]*>(.*?)</li>", m.group(1) if m else ""):
+        lm = re.match(r"(?is)\s*<(strong|b)>(.*?)</\1>(.*)", li)
+        if lm:
+            label, fact = strip_html(lm.group(2)).rstrip(":").strip(), strip_html(lm.group(3)).lstrip(":").strip()
+            if label and len(fact) >= 3:
+                out.append((label, fact[0].upper() + fact[1:]))
+    return out
+
+
+def faq_pairs(raw_html: str) -> list[tuple[str, str]]:
+    m = re.search(r"(?is)<h2[^>]*>(?:(?!</h2>).)*\bFAQ\b(?:(?!</h2>).)*</h2>(.*)", raw_html or "")
+    part = m.group(1) if m else ""
+    pairs = re.findall(r"(?is)<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>", part) or \
+        re.findall(r"(?is)<summary[^>]*>(.*?)</summary>\s*<div[^>]*>(.*?)</div>", part)
+    return [(strip_html(q), strip_html(a)) for q, a in pairs if strip_html(q).endswith("?")]
 
 
 TAIL = re.compile(r'(?is)(<[^>]+class="[^"]*(rf-cp-more|related|yarpp|jp-relatedposts)[^"]*"|'
@@ -147,5 +171,6 @@ def parse_feed(xml_bytes: bytes) -> list[Article]:
         out.append(Article(id=guid, url=link, title=title, summary=summary[:600],
                            body=strip_html(raw_body)[:12000], image_url=img or (images[0][0] if images else None),
                            category=cats[0] if cats else None, tags=cats, images=images[:12],
-                           paragraphs=prose_paragraphs(raw_body)))
+                           paragraphs=prose_paragraphs(raw_body), quick=quick_answers(raw_body),
+                           faq=faq_pairs(raw_body)))
     return out
