@@ -1,8 +1,7 @@
 name: Website → Instagram autopost
 
 on:
-  schedule:
-      - cron: "7,22,37,52 * * * *"   # check the website every 15 minutes
+  # Automatic schedule removed: creatives are made on request and posted by hand.
   workflow_dispatch:
     inputs:
       url:
