@@ -82,7 +82,7 @@ jobs:
           for d in m/*/; do
             [ -d "$d" ] || continue
             day=$(basename "$d" | cut -c1-8)
-            [ "$day" -lt "$(date -d '3 days ago' +%Y%m%d)" ] && rm -rf "$d"
+            if [ "$day" -lt "$(date -d '3 days ago' +%Y%m%d)" ]; then rm -rf "$d"; fi
           done
           # keep the branch to a single commit so the repo never grows
           git checkout -q --orphan squashed && git add -A && git commit -qm "state $(date -u +%FT%TZ)" || exit 0
