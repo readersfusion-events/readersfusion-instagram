@@ -261,7 +261,7 @@ def render_reel_layers(a: Article, p: Plan, out_dir: str) -> list[dict]:
     for i, s in enumerate(p.slides):
         def fact(d, _, s=s, i=i):
             f, lines, size = fit_text(d, s.text, text_w, 600, start=78, min_size=46)
-            lab = s.label.upper()[:28]
+            lab = s.label.upper()[:36]
             lh = pill_size(lab, font(36))[1] + 30 if lab else 0
             y = bottom - text_height(lines, size) - lh
             d.text((MARGIN, y - 92), f"{i + 1:02d}", font=font(64), fill=PRIMARY)

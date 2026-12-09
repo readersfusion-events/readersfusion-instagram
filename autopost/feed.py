@@ -59,6 +59,7 @@ class Article:
     category: str | None = None
     tags: list[str] = field(default_factory=list)
     images: list[tuple[str, str]] = field(default_factory=list)  # (url, alt text) found in the article
+    captions: dict = field(default_factory=dict)  # url -> visible caption under the photo (e.g. "Narrator, Rudolph")
     paragraphs: list[str] = field(default_factory=list)          # real prose paragraphs (no headings/tables)
     quick: list[tuple[str, str]] = field(default_factory=list)    # "Quick Answers" bullets: (label, fact)
     faq: list[tuple[str, str]] = field(default_factory=list)      # FAQ: (question, answer)
@@ -146,6 +147,23 @@ def content_images(raw_html: str) -> list[tuple[str, str]]:
     return out
 
 
+def image_captions(raw_html: str) -> dict:
+    """Caption text for photos inside <figure>…<figcaption>, keyed by full-size URL."""
+    out = {}
+    # Photo cards: <li><img …><span>Burl Ives</span><span>Narrator, Rudolph</span></li>
+    for card in re.findall(r"(?is)<li[^>]*>(.*?)</li>", raw_html or ""):
+        imgs = content_images(card)
+        text = strip_html(re.sub(r"(?is)</?(span|div|p|br)[^>]*>", " ", card))
+        if len(imgs) == 1 and 2 <= len(text) <= 200:
+            out[imgs[0][0]] = text
+    for fig in re.findall(r"(?is)<figure[^>]*>(.*?)</figure>", raw_html or ""):
+        cap = re.search(r"(?is)<figcaption[^>]*>(.*?)</figcaption>", fig)
+        if cap:
+            for src, _ in content_images(fig):
+                out[src] = strip_html(cap.group(1))
+    return out
+
+
 def _first_img(s: str) -> str | None:
     m = re.search(r'<img[^>]+src=["\']([^"\']+)', s or "", re.I)
     return m.group(1) if m else None
@@ -210,7 +228,7 @@ def build_article(guid, link, title, raw_body, summary, img, cats) -> Article:
                    body=strip_html(raw_body)[:12000], image_url=img or (images[0][0] if images else None),
                    category=cats[0] if cats else None, tags=cats, images=images[:12],
                    paragraphs=prose_paragraphs(raw_body), quick=quick_answers(raw_body),
-                   faq=faq_pairs(raw_body))
+                   faq=faq_pairs(raw_body), captions=image_captions(raw_body))
 
 
 def fetch_by_url(url: str, site_url: str) -> Article | None:

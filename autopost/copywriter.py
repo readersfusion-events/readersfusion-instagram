@@ -128,7 +128,7 @@ JUNK = re.compile(r"\b(sign up|newsletter|unsubscribe|image credits?|sources?\s*
                   r"via wikimedia|cc by|contact us|spoiler alert|as reported by)", re.I)
 
 
-def _best_image(a: Article, text: str, used: set) -> int:
+def _best_image(a: Article, text: str, used: set, others: list[str] | None = None) -> int:
     """Photo whose caption shares a name with the fact; else the next unused photo of the main subject."""
     if not a.images:
         return 0
@@ -136,8 +136,18 @@ def _best_image(a: Article, text: str, used: set) -> int:
     best, i = max(scored)
     if best > 0.3:
         return i
+    # Photo captions often name the show/role ("Narrator, Rudolph"): match words that are distinctive
+    # to this slide, i.e. not shared with the other facts in the article.
+    words = lambda t: set(re.findall(r"[a-z]{4,}", t.lower()))
+    facts = [words(t) for t in (others or [text])]
+    df = lambda w: sum(w in f for f in facts) or 1
+    mine = words(text)
+    cap = [(sum(1 / df(w) for w in words(a.captions.get(u, "")) & mine), -k) for k, (u, _) in enumerate(a.images)]
+    cbest, k = max(cap)
+    if cbest >= 1 and sum(c == cbest for c, _ in cap) == 1:
+        return -k
     subject = [i for i, (_, alt) in enumerate(a.images) if alt and _overlap(alt, a.title) > 0.3] or list(range(len(a.images)))
-    for i in subject:
+    for i in subject + list(range(len(a.images))):  # main-subject photos first, then any unused photo
         if i not in used:
             return i
     return subject[len(used) % len(subject)]
@@ -147,6 +157,9 @@ def template_plan(a: Article, recent_formats: list[str]) -> Plan:
     prose = a.paragraphs or [a.body or a.summary]
     sents = [s for para in prose for s in _sentences(para)
              if _overlap(s, a.title) < 0.6 and not JUNK.search(s)]
+    short = [s for s in sents if len(s) <= 125]  # whole sentences read better than "…" cut-offs
+    if len(short) >= 4:
+        sents = short
     # prefer sentences with concrete details (numbers, dates, proper names), keep article order
     score = lambda s: bool(re.search(r"\d", s)) + len(re.findall(r"\b[A-Z][a-z]+", s)) / 6
     top = sorted(range(len(sents)), key=lambda i: -score(sents[i]))[:5]
@@ -159,7 +172,7 @@ def template_plan(a: Article, recent_formats: list[str]) -> Plan:
     for f in facts if fmt == "reel" else facts[:1]:
         i = _best_image(a, f, used)
         used.add(i)
-        slides.append(Slide(label="", text=_clip(f, 120), image=i))
+        slides.append(Slide(label="", text=_clip(f, 125), image=i))
     if not slides:
         slides = [Slide(label="", text=_clip(a.summary or a.title, 120), image=0)]
     tags = [re.sub(r"[^A-Za-z0-9]", "", t) for t in a.tags][:8]
@@ -210,7 +223,8 @@ def _cover_image(a: Article) -> int:
 
 
 def _label(text: str) -> str:
-    return re.sub(r"\s+", " ", text).upper()[:26]
+    t = re.sub(r"\s+", " ", re.sub(r"\s*\([^)]*\)", "", text)).strip().upper()
+    return t if len(t) <= 34 else t[:34].rsplit(" ", 1)[0]
 
 
 def structured_plan(a: Article, recent_formats: list[str]) -> Plan:
@@ -238,7 +252,7 @@ def structured_plan(a: Article, recent_formats: list[str]) -> Plan:
                 facts.append((q.rstrip("?").split()[0] + "?", _clip(ans, 120)))
     used, slides = set(), []
     for lab, txt in facts:
-        i = _best_image(a, f"{lab} {txt}", used)
+        i = _best_image(a, f"{lab} {txt}", used, [f"{l} {t}" for l, t in facts])
         used.add(i)
         slides.append(Slide(label=_label(lab), text=_clip(txt, 130), image=i))
     if fmt == "post":  # one key line: the most informative bullet (dates/numbers first), label kept
