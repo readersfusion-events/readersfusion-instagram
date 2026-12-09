@@ -1,0 +1,98 @@
+name: Website → Instagram autopost
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"      # check the website every 15 minutes
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Force-post one article URL (optional)"
+        required: false
+      dry_run:
+        description: "Build creatives only, publish nothing"
+        type: boolean
+        default: false
+
+concurrency:
+  group: autopost          # never run two publishers at once (prevents double posts)
+  cancel-in-progress: false
+
+permissions:
+  contents: write          # to push media + state to the 'media' branch
+
+jobs:
+  autopost:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SITE_URL: ${{ vars.SITE_URL || 'https://www.readersfusion.com' }}
+      FEED_URL: ${{ vars.FEED_URL }}
+      BRAND_NAME: ${{ vars.BRAND_NAME || 'Readers Fusion' }}
+      BRAND_PRIMARY: ${{ vars.BRAND_PRIMARY }}
+      BRAND_DARK: ${{ vars.BRAND_DARK }}
+      PUBLISH_FORMATS: ${{ vars.PUBLISH_FORMATS || 'post,reel,story' }}
+      MEDIA_HOST: ${{ vars.MEDIA_HOST || 'github_pages' }}
+      MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+      IG_GRAPH_HOST: ${{ vars.IG_GRAPH_HOST || 'graph.facebook.com' }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      WP_USER: ${{ secrets.WP_USER }}
+      WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the media/state branch
+        run: |
+          git config --global user.name "autopost-bot"
+          git config --global user.email "autopost-bot@users.noreply.github.com"
+          if git ls-remote --exit-code origin media >/dev/null; then
+            git clone --quiet --depth 1 --branch media "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" media-branch
+          else
+            mkdir media-branch && cd media-branch && git init -q -b media
+            git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+            touch .nojekyll && git add . && git commit -qm "init media branch" && git push -q origin media
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg and fonts
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-dejavu-core >/dev/null
+
+      - run: pip install -q -r requirements.txt
+
+      - name: Publish new articles
+        env:
+          FORCE_URL: ${{ inputs.url }}
+          FORCE_DRY: ${{ inputs.dry_run }}
+        run: |
+          ARGS=()
+          if [ -n "$FORCE_URL" ]; then ARGS+=(--url "$FORCE_URL"); fi
+          if [ "$FORCE_DRY" = "true" ]; then ARGS+=(--dry-run); fi
+          python -m autopost.main "${ARGS[@]}"
+
+      - name: Save state and prune old media
+        if: always()
+        working-directory: media-branch
+        run: |
+          # Instagram copies media at publish time, so hosted files are only needed briefly.
+          for d in m/*/; do
+            [ -d "$d" ] || continue
+            day=$(basename "$d" | cut -c1-8)
+            [ "$day" -lt "$(date -d '3 days ago' +%Y%m%d)" ] && rm -rf "$d"
+          done
+          # keep the branch to a single commit so the repo never grows
+          git checkout -q --orphan squashed && git add -A && git commit -qm "state $(date -u +%FT%TZ)" || exit 0
+          git push -q -f origin squashed:media
+
+      - name: Upload creatives (for review)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: creatives
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 14

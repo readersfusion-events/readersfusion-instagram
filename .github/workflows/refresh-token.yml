@@ -1,0 +1,23 @@
+# Only needed if you use an "Instagram API with Instagram Login" token (expires every 60 days).
+# A Meta Business "System User" token (recommended, see README) never expires; then delete this file.
+name: Refresh Instagram token
+
+on:
+  schedule:
+    - cron: "17 3 1,15 * *"   # 1st and 15th of each month
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    if: ${{ vars.IG_GRAPH_HOST == 'graph.instagram.com' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Refresh and store the new token
+        env:
+          OLD: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT_SECRETS }}   # fine-grained PAT: this repo, "Secrets: read and write"
+        run: |
+          NEW=$(curl -fsS "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$OLD" | jq -r .access_token)
+          [ -n "$NEW" ] && [ "$NEW" != "null" ] || { echo "refresh failed"; exit 1; }
+          echo "::add-mask::$NEW"
+          gh secret set IG_ACCESS_TOKEN --repo "${{ github.repository }}" --body "$NEW"
