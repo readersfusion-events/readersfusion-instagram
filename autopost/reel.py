@@ -2,6 +2,7 @@
 import glob
 import hashlib
 import os
+import re
 import subprocess
 
 from . import config
@@ -11,30 +12,43 @@ XFADE = 0.4
 TEXT_IN_AT, TEXT_IN_DUR, TEXT_RISE = 0.25, 0.45, 90  # text card slides up 90px while fading in
 
 
-def pick_music(seed: str) -> str | None:
-    """MUSIC_PATH can be one file or a folder of tracks (one is picked per article)."""
+# Headlines about crime/medical/action dramas get tense cinematic music; everything else gets upbeat pop.
+CINEMATIC = re.compile(r"\b(ncis|fbi|csi|chicago (med|fire|p\.?d\.?)|fire country|marshals|yellowstone|police|"
+                       r"crime|murder|killer|thriller|strike force|sheriff|law & order|swat|s\.w\.a\.t|tracker|"
+                       r"reacher|war|heist|mystery|investigation|detective|horror|sons of anarchy)\b", re.I)
+
+
+def mood_for(title: str) -> str:
+    return "cinematic" if CINEMATIC.search(title or "") else "upbeat"
+
+
+def _tracks(folder: str) -> list[str]:
+    return sorted(glob.glob(os.path.join(folder, "*.mp3")) + glob.glob(os.path.join(folder, "*.m4a")))
+
+
+def pick_music(seed: str, mood: str = "upbeat") -> str | None:
+    """MUSIC_PATH is a file, or a folder of tracks, optionally split into mood subfolders
+    (upbeat/, cinematic/). The same article always gets the same track."""
     p = config.MUSIC_PATH
-    if p and os.path.isdir(p):
-        tracks = sorted(glob.glob(os.path.join(p, "*.mp3")) + glob.glob(os.path.join(p, "*.m4a")))
-        if tracks:
-            return tracks[int(hashlib.sha1(seed.encode()).hexdigest(), 16) % len(tracks)]
-        return None
-    if p and os.path.exists(p):
+    if p and os.path.isfile(p):
         return p
-    folder = os.path.join(os.path.dirname(p or "assets/x"), "music")
-    if os.path.isdir(folder):
-        config.MUSIC_PATH = folder
-        return pick_music(seed)
-    return None
+    if not (p and os.path.isdir(p)):
+        return None
+    tracks = _tracks(os.path.join(p, mood)) or _tracks(p) or \
+        [t for sub in sorted(glob.glob(os.path.join(p, "*/"))) for t in _tracks(sub)]
+    if not tracks:
+        return None
+    return tracks[int(hashlib.sha1(seed.encode()).hexdigest(), 16) % len(tracks)]
 
 
-def build_reel(layers: list[dict], out_path: str, seed: str = "") -> str:
+def build_reel(layers: list[dict], out_path: str, seed: str = "", mood: str = "upbeat") -> str:
     durs = [L["dur"] for L in layers]
     cmd = ["ffmpeg", "-y", "-loglevel", "error"]
     for L in layers:
         cmd += ["-loop", "1", "-framerate", str(FPS), "-t", f"{L['dur']}", "-i", L["bg"]]
         cmd += ["-loop", "1", "-framerate", str(FPS), "-t", f"{L['dur']}", "-i", L["fg"]]
-    music = pick_music(seed)
+    music = pick_music(seed, mood)
+    print(f"  music: {os.path.basename(music) if music else 'none (add tracks to assets/music/)'} ({mood})")
     if music:
         cmd += ["-stream_loop", "-1", "-i", music]
     else:

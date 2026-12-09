@@ -51,7 +51,7 @@ It runs free on GitHub Actions. No server, and no manual steps after setup.
 
 ### 3. Brand assets (optional)
 - `assets/logo.png`: a transparent logo. It replaces the text wordmark on every creative.
-- `assets/music/`: one or more tracks (.mp3/.m4a) you have the rights to. Each reel gets one; otherwise reels are silent.
+- `assets/music/`: already contains 8 public-domain (CC0) tracks, split into `upbeat/` (entertainment) and `cinematic/` (crime/medical/action dramas). Each reel gets a track that fits its headline. Add your own licensed tracks to either folder. Details and credits are in `assets/music/README.md`.
 
 ### 4. Test, then go live
 - **Actions → Run workflow → tick "dry run"**. This builds the creatives without posting. Download them from the run's **creatives** artifact and check them.

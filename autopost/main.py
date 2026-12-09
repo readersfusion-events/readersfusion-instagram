@@ -16,7 +16,7 @@ from . import config
 from .copywriter import full_caption, plan_article
 from .creatives import preview, render_post, render_reel_layers, render_story
 from .feed import fetch_articles, og_image
-from .reel import build_reel
+from .reel import build_reel, mood_for
 
 
 def load_state():
@@ -56,7 +56,7 @@ def process(article, ig, host, state):
     if plan.format == "reel":
         layers = render_reel_layers(article, plan, out)
         preview(layers, os.path.join(out, "reel_preview.jpg"))
-        files["reel"] = build_reel(layers, os.path.join(out, "reel.mp4"), seed=article.id)
+        files["reel"] = build_reel(layers, os.path.join(out, "reel.mp4"), seed=article.id, mood=mood_for(article.title))
     with open(os.path.join(out, "caption.txt"), "w") as fh:
         fh.write(f"FORMAT: {plan.format} - {plan.format_reason}\n\n{caption}")
     with open(os.path.join(out, "plan.json"), "w") as fh:
