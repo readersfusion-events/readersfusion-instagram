@@ -10,7 +10,36 @@ import urllib3.util.connection
 # GitHub's runners have no IPv6 route; resolve websites over IPv4 only.
 urllib3.util.connection.HAS_IPV6 = False
 
-UA = {"User-Agent": "ReadersFusion-Autopost/1.0"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; ReadersFusion-Autopost/1.0; +https://www.readersfusion.com)",
+      "Accept": "text/html,application/xhtml+xml,application/xml,application/json;q=0.9,*/*;q=0.8"}
+
+
+class SiteBlocked(RuntimeError):
+    """The website's CDN/firewall refused the request (e.g. Hostinger bot protection)."""
+
+
+def site_get(url, waits=(15, 45, 90), **kw):
+    """GET from the website, retrying when the CDN blocks or fails. Each retry opens a fresh
+    connection, which often lands on a different edge server."""
+    import time
+    kw.setdefault("headers", UA)
+    kw.setdefault("timeout", 30)
+    last = None
+    for i, wait in enumerate((0,) + tuple(waits)):
+        if wait:
+            print(f"  website answered {last}; retrying in {wait}s ({i}/{len(waits)})")
+            time.sleep(wait)
+        try:
+            r = requests.get(url, **kw)
+        except requests.RequestException as e:
+            last = type(e).__name__
+            continue
+        if r.status_code in (403, 429) or r.status_code >= 500:
+            last = f"HTTP {r.status_code}"
+            continue
+        r.raise_for_status()
+        return r
+    raise SiteBlocked(f"{url} kept failing ({last}) after {len(waits) + 1} tries")
 NS = {
     "content": "http://purl.org/rss/1.0/modules/content/",
     "media": "http://search.yahoo.com/mrss/",
@@ -124,8 +153,8 @@ def _first_img(s: str) -> str | None:
 
 def og_image(url: str) -> str | None:
     try:
-        page = requests.get(url, headers=UA, timeout=20).text
-    except requests.RequestException:
+        page = site_get(url, waits=(10,), timeout=20).text
+    except (requests.RequestException, SiteBlocked):
         return None
     for pat in (r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)',
                 r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']'):
@@ -136,7 +165,7 @@ def og_image(url: str) -> str | None:
 
 
 def fetch_articles(feed_url: str) -> list[Article]:
-    r = requests.get(feed_url, headers=UA, timeout=30)
+    r = site_get(feed_url)
     r.raise_for_status()
     return parse_feed(r.content)
 
@@ -187,8 +216,8 @@ def build_article(guid, link, title, raw_body, summary, img, cats) -> Article:
 def fetch_by_url(url: str, site_url: str) -> Article | None:
     """Load any published article (not just the 10 in the feed) through the WordPress REST API."""
     slug = url.rstrip("/").rsplit("/", 1)[-1]
-    r = requests.get(f"{site_url.rstrip('/')}/wp-json/wp/v2/posts",
-                     params={"slug": slug, "_embed": "wp:featuredmedia,wp:term"}, headers=UA, timeout=30)
+    r = site_get(f"{site_url.rstrip('/')}/wp-json/wp/v2/posts",
+                 params={"slug": slug, "_embed": "wp:featuredmedia,wp:term"})
     r.raise_for_status()
     posts = r.json()
     if not posts:

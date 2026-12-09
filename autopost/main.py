@@ -15,7 +15,7 @@ import time
 from . import config
 from .copywriter import full_caption, plan_article
 from .creatives import preview, render_post, render_reel_layers, render_story
-from .feed import fetch_articles, fetch_by_url, og_image
+from .feed import SiteBlocked, fetch_articles, fetch_by_url, og_image
 from .reel import build_reel, mood_for
 
 
@@ -97,7 +97,15 @@ def main():
     if args.dry_run:
         config.DRY_RUN = True
 
-    articles = fetch_articles(config.FEED_URL)
+    try:
+        articles = fetch_articles(config.FEED_URL)
+    except SiteBlocked as e:
+        msg = (f"The website's firewall/CDN is blocking GitHub right now: {e}. "
+               "Nothing was posted. If this keeps happening, allow GitHub in Hostinger's security settings.")
+        if args.url:
+            sys.exit(msg)
+        print(f"::warning::{msg} Will try again at the next scheduled check.")
+        return
     print(f"Feed: {len(articles)} articles from {config.FEED_URL}")
     state = load_state()
 
@@ -114,7 +122,10 @@ def main():
     if args.url:  # forced: publish this article even if it was seen before
         todo = [a for a in articles if a.url.rstrip("/") == args.url.rstrip("/")]
         if not todo:  # older than the feed's 10 newest: load it straight from WordPress
-            a = fetch_by_url(args.url, config.SITE_URL)
+            try:
+                a = fetch_by_url(args.url, config.SITE_URL)
+            except SiteBlocked as e:
+                sys.exit(f"The website is blocking GitHub right now ({e}). Try again in a few minutes.")
             if not a:
                 sys.exit("Could not find that article on the website. Check the URL.")
             print(f"Loaded from the website (not in the feed): {a.title}")

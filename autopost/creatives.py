@@ -2,12 +2,11 @@
 import io
 import os
 
-import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 from . import config
 from .copywriter import Plan
-from .feed import UA, Article
+from .feed import Article, site_get
 
 POST_SIZE = (1080, 1350)   # 4:5 feed portrait
 TALL_SIZE = (1080, 1920)   # 9:16 story / reel
@@ -54,8 +53,7 @@ def load_image(url: str | None) -> Image.Image:
     img = None
     if url:
         try:
-            r = requests.get(url, headers=UA, timeout=30)
-            r.raise_for_status()
+            r = site_get(url, waits=(10, 30))
             img = ImageOps.exif_transpose(Image.open(io.BytesIO(r.content))).convert("RGB")
         except Exception as e:
             print(f"  ! could not load image {url}: {e}")
