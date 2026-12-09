@@ -1,0 +1,20 @@
+{
+  "format": "post",
+  "format_reason": "A schedule is something people save and send to family, so a single save-this poster beats a reel.",
+  "style": "list",
+  "kicker": "SAVE THIS",
+  "hook": "Every Christmas classic on TV this year, in order",
+  "hook_image": 0,
+  "slides": [
+    {"label": "Sat 12 & Sun 13 Dec", "text": "A Charlie Brown Christmas: not on TV, but free on Apple TV", "image": 4},
+    {"label": "Wed 16 Dec", "text": "Frosty the Snowman, 8 p.m. · Shrek the Halls, 8:30 p.m. (NBC)", "image": 2},
+    {"label": "Thu 17 Dec", "text": "Rudolph the Red-Nosed Reindeer, 8 p.m. (NBC)", "image": 1},
+    {"label": "Sun 20 – Fri 25 Dec", "text": "Frosty and Rudolph again, daily on Freeform", "image": 0},
+    {"label": "Christmas Eve", "text": "It's a Wonderful Life, 8 p.m. (NBC)", "image": 5},
+    {"label": "Christmas Day", "text": "How the Grinch Stole Christmas (1966), 8 p.m. (NBC)", "image": 3}
+  ],
+  "story_teaser": "Rudolph is on Thursday. Don't miss it.",
+  "caption": "Save this so you don't miss a single one 🎄\n\n📺 Sat 12 & Sun 13 Dec: A Charlie Brown Christmas, free on Apple TV (it's not on TV this year)\n📺 Wed 16 Dec: Frosty the Snowman 8 p.m., Shrek the Halls 8:30 p.m. (NBC)\n📺 Thu 17 Dec: Rudolph the Red-Nosed Reindeer 8 p.m. (NBC)\n📺 Dec 20–25: Frosty and Rudolph daily on Freeform\n📺 Christmas Eve: It's a Wonderful Life 8 p.m. (NBC)\n📺 Christmas Day: The Grinch (1966) 8 p.m. (NBC)\n\nAll times ET. Full schedule with streaming options: link in bio.\n\nWhich one is non-negotiable in your house? 👇 Tag the person you watch it with.",
+  "hashtags": ["ChristmasTV", "ChristmasSpecials", "Rudolph", "FrostyTheSnowman", "TheGrinch", "CharlieBrownChristmas", "ItsAWonderfulLife", "ShrekTheHalls", "HolidayMovies", "ChristmasMovies", "NBC", "readersfusion", "tvnews"],
+  "alt_text": "Poster listing the 2026 TV dates for A Charlie Brown Christmas, Frosty the Snowman, Shrek the Halls, Rudolph, It's a Wonderful Life and How the Grinch Stole Christmas."
+}

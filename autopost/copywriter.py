@@ -19,6 +19,8 @@ class Slide(BaseModel):
 class Plan(BaseModel):
     format: Literal["reel", "post"] = Field(description="Feed format for this article")
     format_reason: str = Field(description="One short sentence explaining the choice")
+    style: Literal["photo", "list"] = Field(default="photo", description="Post look: 'photo' = big photo + headline; "
+                                            "'list' = save-worthy poster with one row per slide (schedules, rankings)")
     kicker: str = Field(description="1-2 word ALL-CAPS label above the headline, e.g. CASTING NEWS, PROFILE, RIP, CONFIRMED")
     hook: str = Field(description="On-image headline, max 70 characters. A specific, curiosity-driven angle; "
                                   "not a copy of the article title.")

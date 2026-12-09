@@ -13,7 +13,9 @@ import sys
 import time
 
 from . import config
-from .copywriter import full_caption, plan_article
+from .copywriter import Plan, full_caption, plan_article
+
+PLAN_FILE = None
 from .creatives import preview, render_post, render_reel_layers, render_story
 from .feed import SiteBlocked, fetch_articles, fetch_by_url, og_image
 from .reel import build_reel, mood_for
@@ -44,7 +46,10 @@ def process(article, ig, host, state):
         if article.image_url:
             article.images.insert(0, (article.image_url, article.title))
     recent = state.setdefault("recent_formats", [])
-    plan = plan_article(article, recent)
+    if PLAN_FILE:  # hand-written creative plan (written per article in chat; no API needed)
+        plan = Plan.model_validate_json(open(PLAN_FILE).read())
+    else:
+        plan = plan_article(article, recent)
     print(f"  format: {plan.format.upper()} ({plan.format_reason})")
     caption = full_caption(plan)
     slug = slugify(article)
@@ -58,7 +63,7 @@ def process(article, ig, host, state):
         preview(layers, os.path.join(out, "reel_preview.jpg"))
         files["reel"] = build_reel(layers, os.path.join(out, "reel.mp4"), seed=article.id, mood=mood_for(article.title))
     with open(os.path.join(out, "caption.txt"), "w") as fh:
-        fh.write(f"FORMAT: {plan.format} - {plan.format_reason}\n\n{caption}")
+        fh.write(caption)  # paste-ready; the format reason is in plan.json
     with open(os.path.join(out, "plan.json"), "w") as fh:
         fh.write(plan.model_dump_json(indent=2))
     print(f"  creatives ready in {out}")
@@ -93,9 +98,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--url")
+    ap.add_argument("--plan", help="JSON file with a hand-written Plan for the --url article")
     args = ap.parse_args()
     if args.dry_run:
         config.DRY_RUN = True
+    global PLAN_FILE
+    PLAN_FILE = args.plan
 
     try:
         articles = fetch_articles(config.FEED_URL)

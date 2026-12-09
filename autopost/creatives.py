@@ -41,6 +41,7 @@ def hex2rgb(h):
 
 
 PRIMARY, DARK, LIGHT = hex2rgb(config.BRAND_PRIMARY), hex2rgb(config.BRAND_DARK), hex2rgb(config.BRAND_LIGHT)
+PRIMARY_LIGHT = tuple(min(255, int(c + (255 - c) * 0.45)) for c in PRIMARY)  # readable red on dark
 
 
 # ---------------------------------------------------------------- helpers
@@ -169,7 +170,58 @@ def progress(canvas, n, active, y=96):
 
 
 # ---------------------------------------------------------------- feed post
+def render_list_poster(a: Article, p: Plan, path: str):
+    """Save-worthy poster: headline over a faded photo, then one row per slide (label + detail)."""
+    W, H = POST_SIZE
+    canvas = cover(article_image(a, p.hook_image), POST_SIZE, 0.25).convert("RGBA")
+    canvas.alpha_composite(Image.new("RGBA", POST_SIZE, DARK + (120,)))
+    canvas.alpha_composite(gradient(POST_SIZE, 60, 250, 0.18, top_fade=0))
+    brand_mark(canvas, (MARGIN, 54), 34)
+    d = ImageDraw.Draw(canvas)
+    footer_h = 100
+    rows = [(s.label.upper(), s.text) for s in p.slides][:8]
+
+    # measure rows at a size that fits the lower part of the poster
+    def rows_height(lsize, tsize):
+        h = 0
+        for lab, txt in rows:
+            tl = wrap(d, txt, font(tsize, False), W - 2 * MARGIN - 20)
+            h += (lsize + 10 if lab else 0) + len(tl) * int(tsize * 1.22) + 26
+        return h
+    lsize, tsize = 28, 38
+    while rows_height(lsize, tsize) > H * 0.58 and tsize > 26:
+        lsize, tsize = lsize - 1, tsize - 2
+    rows_h = rows_height(lsize, tsize)
+
+    top = 130
+    _, ph = pill(d, (MARGIN, top), p.kicker.upper(), font(32), PRIMARY, LIGHT)
+    y = top + ph + 22
+    room = H - footer_h - 40 - rows_h - y - 30
+    f, lines, size = fit_text(d, p.hook, W - 2 * MARGIN, max(room, 120), start=78, min_size=42)
+    y = draw_lines(d, (MARGIN, y), lines, f, size, LIGHT, shadow=True) + 30
+    y = max(y, H - footer_h - 40 - rows_h)
+
+    for lab, txt in rows:
+        d.rectangle([MARGIN, y + 4, MARGIN + 6, y + 4 + (lsize + 10 if lab else 0) + int(tsize * 1.1)], fill=PRIMARY)
+        x = MARGIN + 22
+        if lab:
+            d.text((x, y), lab, font=font(lsize), fill=PRIMARY_LIGHT)
+            y += lsize + 10
+        tf = font(tsize, False)
+        tl = wrap(d, txt, tf, W - 2 * MARGIN - 20)
+        y = draw_lines(d, (x, y), tl, tf, tsize, LIGHT, spacing=1.22) + 26
+
+    d.rectangle([0, H - footer_h, W, H], fill=PRIMARY)
+    fb, fr = font(32), font(32, False)
+    d.text((MARGIN, H - footer_h + 33), "SAVE THIS · FULL STORY IN BIO", font=fb, fill=LIGHT)
+    d.text((W - MARGIN - d.textlength(config.SITE_DISPLAY, font=fr), H - footer_h + 33), config.SITE_DISPLAY, font=fr, fill=LIGHT)
+    canvas.convert("RGB").save(path, "JPEG", quality=92)
+    return path
+
+
 def render_post(a: Article, p: Plan, path: str):
+    if getattr(p, "style", "photo") == "list" and p.slides:
+        return render_list_poster(a, p, path)
     W, H = POST_SIZE
     canvas = Image.new("RGBA", POST_SIZE, DARK + (255,))
     photo_h = int(H * 0.60)
@@ -264,7 +316,8 @@ def render_reel_layers(a: Article, p: Plan, out_dir: str) -> list[dict]:
             lab = s.label.upper()[:36]
             lh = pill_size(lab, font(36))[1] + 30 if lab else 0
             y = bottom - text_height(lines, size) - lh
-            d.text((MARGIN, y - 92), f"{i + 1:02d}", font=font(64), fill=PRIMARY)
+            if not s.label.startswith("#"):  # ranked labels (#5, #4…) carry their own number
+                d.text((MARGIN, y - 92), f"{i + 1:02d}", font=font(64), fill=PRIMARY)
             if lab:
                 pill(d, (MARGIN, y), lab, font(36), LIGHT, DARK)
             draw_lines(d, (MARGIN, y + lh), lines, f, size, LIGHT, shadow=True)

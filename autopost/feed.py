@@ -226,7 +226,7 @@ def build_article(guid, link, title, raw_body, summary, img, cats) -> Article:
         images.insert(0, (img, title))
     return Article(id=guid, url=link, title=title, summary=summary[:600],
                    body=strip_html(raw_body)[:12000], image_url=img or (images[0][0] if images else None),
-                   category=cats[0] if cats else None, tags=cats, images=images[:12],
+                   category=cats[0] if cats else None, tags=cats, images=images[:40],
                    paragraphs=prose_paragraphs(raw_body), quick=quick_answers(raw_body),
                    faq=faq_pairs(raw_body), captions=image_captions(raw_body))
 
