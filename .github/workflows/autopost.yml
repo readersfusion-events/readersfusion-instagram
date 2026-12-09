@@ -2,7 +2,7 @@ name: Website → Instagram autopost
 
 on:
   schedule:
-    - cron: "*/15 * * * *"      # check the website every 15 minutes
+      - cron: "7,22,37,52 * * * *"   # check the website every 15 minutes
   workflow_dispatch:
     inputs:
       url:
