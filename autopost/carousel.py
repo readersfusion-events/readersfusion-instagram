@@ -12,6 +12,7 @@ Usage: python -m autopost.carousel <article-url> <spec.json> [out_dir]
 """
 import json
 import os
+import re
 import sys
 
 from PIL import Image, ImageDraw
@@ -19,7 +20,7 @@ from PIL import Image, ImageDraw
 from . import config
 from .creatives import (DARK, LIGHT, MARGIN, POST_SIZE, PRIMARY, article_image, brand_mark, cover, draw_lines,
                         fit_text, font, gradient, pill, pill_size, wrap)
-from .feed import fetch_articles, fetch_by_url
+from .feed import fetch_by_url
 
 W, H = POST_SIZE
 
@@ -73,12 +74,21 @@ def render_cover(a, c, i, n, path):
 def render_card(a, c, i, n, path):
     canvas = Image.new("RGBA", POST_SIZE, DARK + (255,))
     photo_h = int(H * 0.58)
-    canvas.paste(cover(article_image(a, c["image"]), (W, photo_h), 0.25), (0, 0))
-    canvas.alpha_composite(gradient((W, photo_h), 0, 255, 0.55, top_fade=120), (0, 0))
+    if c.get("image") is None:  # no photo for this item: branded panel
+        panel = Image.new("RGBA", (W, photo_h), DARK + (255,))
+        pd = ImageDraw.Draw(panel)
+        for yy in range(photo_h):
+            t = yy / photo_h
+            col = tuple(int(PRIMARY[k] * (1 - t) * 0.85 + DARK[k] * (0.15 + t * 0.85)) for k in range(3))
+            pd.line([(0, yy), (W, yy)], fill=col + (255,))
+        canvas.alpha_composite(panel, (0, 0))
+    else:
+        canvas.paste(cover(article_image(a, c["image"]), (W, photo_h), 0.25), (0, 0))
+        canvas.alpha_composite(gradient((W, photo_h), 0, 255, 0.55, top_fade=120), (0, 0))
     brand_mark(canvas, (MARGIN, 54), 34)
     d = ImageDraw.Draw(canvas)
     _page(d, i, n)
-    fh = _footer(d, "FULL PROFILES · LINK IN BIO")
+    fh = _footer(d, c.get("footer", "FULL STORY · LINK IN BIO").upper())
 
     # big number + name sitting on the bottom of the photo
     y = photo_h - 150
@@ -152,9 +162,10 @@ def render_end(a, c, i, n, path):
             mask = Image.new("L", (cw, cell_h), 0)
             ImageDraw.Draw(mask).rounded_rectangle([0, 0, cw, cell_h], 22, fill=255)
             canvas.paste(tile, (int(x), int(y)), mask)
-            d.ellipse([x + 14, y + 14, x + 78, y + 78], fill=PRIMARY)
-            t = str(k)
-            d.text((x + 46 - d.textlength(t, font=font(40)) / 2, y + 20), t, font=font(40), fill=LIGHT)
+            if c.get("numbered", True):
+                d.ellipse([x + 14, y + 14, x + 78, y + 78], fill=PRIMARY)
+                t = str(k)
+                d.text((x + 46 - d.textlength(t, font=font(40)) / 2, y + 20), t, font=font(40), fill=LIGHT)
             label = (c.get("names") or [""] * 10)[k - 1]
             if label:
                 lf = font(30)
@@ -166,8 +177,10 @@ def render_end(a, c, i, n, path):
 
 def build(url: str, spec_path: str, out_dir: str = "ready"):
     spec = json.load(open(spec_path))
-    arts = [x for x in fetch_articles(config.FEED_URL) if x.url.rstrip("/") == url.rstrip("/")]
-    a = arts[0] if arts else fetch_by_url(url, config.SITE_URL)
+    # Always load from the website (same photo order the plan was written against)
+    a = fetch_by_url(url, config.SITE_URL)
+    if a is None:
+        sys.exit("Article not found on the website.")
     slug = url.rstrip("/").rsplit("/", 1)[-1]
     out = os.path.join(out_dir, f"carousel-{slug}")
     os.makedirs(out, exist_ok=True)
@@ -175,9 +188,17 @@ def build(url: str, spec_path: str, out_dir: str = "ready"):
     paths = []
     p = os.path.join(out, "01_cover.jpg"); render_cover(a, spec["cover"], 1, n, p); paths.append(p)
     for j, card in enumerate(spec["cards"], start=2):
-        p = os.path.join(out, f"{j:02d}_{card['name'].split()[0].lower()}.jpg"); render_card(a, card, j, n, p); paths.append(p)
+        p = os.path.join(out, f"{j:02d}_{re.sub(r'[^a-z0-9]+', '-', card['name'].lower()).strip('-')[:30]}.jpg"); render_card(a, card, j, n, p); paths.append(p)
     if spec.get("end"):
         p = os.path.join(out, f"{n:02d}_vote.jpg"); render_end(a, spec["end"], n, n, p); paths.append(p)
+    if spec.get("story"):
+        from .copywriter import Plan
+        from .creatives import render_story
+        st = spec["story"]
+        plan = Plan(format="post", format_reason="carousel story", kicker=st["kicker"], hook=st["hook"],
+                    hook_image=st.get("image", 0), image_crop=st.get("image_crop"), slides=[],
+                    story_teaser=st.get("teaser", ""), caption="", hashtags=[], alt_text="")
+        p = os.path.join(out, "story.jpg"); render_story(a, plan, p); paths.append(p)
     tags = " ".join("#" + t.lstrip("#") for t in spec.get("hashtags", []))
     with open(os.path.join(out, "caption.txt"), "w") as fh:
         fh.write(spec["caption"] + ("\n.\n" + tags if tags else ""))

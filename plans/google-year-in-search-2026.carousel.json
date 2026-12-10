@@ -1,0 +1,38 @@
+{
+  "cover": {
+    "kicker": "GOOGLE YEAR IN SEARCH",
+    "hook": "What everyone Googled in 2026",
+    "sub": "The No. 1 movie, show, star and song. Swipe →",
+    "collage": [1, 2, 3, 4]
+  },
+  "cards": [
+    {"name": "The Odyssey", "chips": ["#1 MOVIE", "US + WORLDWIDE"],
+     "text": "Christopher Nolan's epic topped both lists, and leads the Golden Globes with 9 nominations.", "image": 1, "footer": "Full top 10s · link in bio"},
+    {"name": "Spider-Man: Brand New Day", "chips": ["#2 MOVIE WORLDWIDE"],
+     "text": "Tom Holland's return beat Toy Story 5 on the global list.", "image": 2, "footer": "Full top 10s · link in bio"},
+    {"name": "Heated Rivalry", "chips": ["#1 TV SHOW · US"],
+     "text": "The most-searched show in America. Off Campus took No. 1 worldwide.", "image": null, "footer": "Full top 10s · link in bio"},
+    {"name": "Bad Bunny", "chips": ["#1 MUSICIAN", "US + WORLDWIDE"],
+     "text": "He also holds 3 of the top 5 US songs, led by \"DtMF\".", "image": 3, "footer": "Full top 10s · link in bio"},
+    {"name": "Bruno Mars", "chips": ["#1 SONG WORLDWIDE"],
+     "text": "\"Risk It All\" topped the global songs list.", "image": 4, "footer": "Full top 10s · link in bio"},
+    {"name": "Dolly Parton", "chips": ["#2 US SEARCH OVERALL"],
+     "text": "America remembered her. Only the FIFA World Cup was searched more this year.", "image": 5, "footer": "Full top 10s · link in bio"}
+  ],
+  "end": {
+    "kicker": "YOUR TURN",
+    "title": "What did YOU Google most this year?",
+    "sub": "Tell us in the comments. Every top 10: link in bio.",
+    "images": [1, 2, 3, 4, 5],
+    "numbered": false,
+    "names": ["The Odyssey", "Spider-Man", "Bad Bunny", "Bruno Mars", "Dolly Parton"]
+  },
+  "story": {
+    "kicker": "YEAR IN SEARCH",
+    "hook": "What everyone Googled in 2026",
+    "teaser": "The No. 1 movie might surprise you",
+    "image": 3
+  },
+  "caption": "The internet has spoken 🔍 Google's Year in Search 2026 is out, and here's what topped it:\n\n🎬 Movie: The Odyssey, No. 1 in the US AND worldwide\n📺 TV: Heated Rivalry (US) · Off Campus (worldwide)\n🎤 Musician: Bad Bunny, everywhere\n🎵 Song: \"DtMF\" (US) · \"Risk It All\" by Bruno Mars (worldwide)\n🇺🇸 Dolly Parton was No. 2 of ALL US searches, behind only the FIFA World Cup 🤍\n\nNote: Google ranks the searches that surged most, not raw volume.\n\nWhat did YOU Google most this year? 👇\nEvery top 10 list: link in bio.",
+  "hashtags": ["YearInSearch", "GoogleYearInSearch", "YearInSearch2026", "TheOdyssey", "SpiderMan", "HeatedRivalry", "OffCampus", "BadBunny", "BrunoMars", "DollyParton", "TomHolland", "ChristopherNolan", "Trending", "readersfusion", "entertainmentnews"]
+}

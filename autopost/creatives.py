@@ -300,15 +300,15 @@ def render_story(a: Article, p: Plan, path: str):
     # bottom-anchored stack: kicker, hook, teaser, CTA
     f, lines, size = fit_text(d, p.hook, W - 2 * MARGIN, 470, start=100, min_size=56)
     tf, tlines, tsize = fit_text(d, p.story_teaser, W - 2 * MARGIN, 130, start=46, min_size=34, bold=False)
-    cta_top = H - 360
+    cta_top = H - 470  # space below is reserved for the link sticker
     y = cta_top - 50 - text_height(tlines, tsize, 1.25) - 30 - text_height(lines, size) - 90
     pill(d, (MARGIN, y), p.kicker.upper(), font(38), PRIMARY, LIGHT)
     y = draw_lines(d, (MARGIN, y + 90), lines, f, size, LIGHT, shadow=True) + 30
     draw_lines(d, (MARGIN, y), tlines, tf, tsize, LIGHT + (225,), spacing=1.25)
 
-    d.text((MARGIN, cta_top), "Read the full story", font=font(42, False), fill=LIGHT)
-    pill(d, (MARGIN, cta_top + 70), f"{config.SITE_DISPLAY}  ↗", font(54), LIGHT, DARK, pad=(40, 26))
-    d.text((MARGIN, cta_top + 205), "Link in bio", font=font(36, False), fill=LIGHT + (210,))
+    # Leave the bottom clear for Instagram's link sticker (placed by hand when posting)
+    d.text((MARGIN, cta_top), "Read the full story", font=font(46), fill=LIGHT)
+    d.text((MARGIN, cta_top + 62), "Tap the link below  ↓", font=font(38, False), fill=LIGHT + (215,))
     canvas.convert("RGB").save(path, "JPEG", quality=92)
     return path
 
