@@ -255,7 +255,7 @@ def render_post(a: Article, p: Plan, path: str):
     W, H = POST_SIZE
     canvas = Image.new("RGBA", POST_SIZE, DARK + (255,))
     photo_h = int(H * 0.60)
-    canvas.paste(cover(article_image(a, p.hook_image), (W, photo_h), 0.3), (0, 0))
+    canvas.paste(cover(plan_photo(a, p), (W, photo_h), 0.3), (0, 0))
     canvas.alpha_composite(gradient((W, photo_h), 0, 200, 0.6, top_fade=110), (0, 0))
     brand_mark(canvas, (MARGIN, 54), 34)
     d = ImageDraw.Draw(canvas)
@@ -274,7 +274,7 @@ def render_post(a: Article, p: Plan, path: str):
 
     d.rectangle([0, H - footer_h, W, H], fill=PRIMARY)
     fb, fr = font(34), font(34, False)
-    d.text((MARGIN, H - footer_h + 37), "FULL STORY · LINK IN BIO", font=fb, fill=LIGHT)
+    d.text((MARGIN, H - footer_h + 37), (p.footer or "FULL STORY · LINK IN BIO").upper(), font=fb, fill=LIGHT)
     d.text((W - MARGIN - d.textlength(config.SITE_DISPLAY, font=fr), H - footer_h + 37), config.SITE_DISPLAY, font=fr, fill=LIGHT)
     canvas.convert("RGB").save(path, "JPEG", quality=92)
     return path
