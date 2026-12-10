@@ -21,6 +21,9 @@ class Plan(BaseModel):
     format_reason: str = Field(description="One short sentence explaining the choice")
     style: Literal["photo", "list"] = Field(default="photo", description="Post look: 'photo' = big photo + headline; "
                                             "'list' = save-worthy poster with one row per slide (schedules, rankings)")
+    image_crop: list[float] | None = Field(default=None, description="Optional [left, top, right, bottom] fractions "
+                                           "to crop the cover photo (e.g. to cut text baked into a site graphic)")
+    footer: str | None = Field(default=None, description="Optional footer call to action on the post, e.g. COMMENT YOUR PICK")
     kicker: str = Field(description="1-2 word ALL-CAPS label above the headline, e.g. CASTING NEWS, PROFILE, RIP, CONFIRMED")
     hook: str = Field(description="On-image headline, max 70 characters. A specific, curiosity-driven angle; "
                                   "not a copy of the article title.")

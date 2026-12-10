@@ -170,12 +170,35 @@ def progress(canvas, n, active, y=96):
 
 
 # ---------------------------------------------------------------- feed post
+def plan_photo(a: Article, p: Plan) -> Image.Image:
+    """The cover photo, cropped by the plan's image_crop when set."""
+    src = article_image(a, p.hook_image)
+    if getattr(p, "image_crop", None):
+        l, t, r, b = p.image_crop
+        src = src.crop((int(l * src.width), int(t * src.height), int(r * src.width), int(b * src.height)))
+    return src
+
+
 def render_list_poster(a: Article, p: Plan, path: str):
     """Save-worthy poster: headline over a faded photo, then one row per slide (label + detail)."""
     W, H = POST_SIZE
-    canvas = cover(article_image(a, p.hook_image), POST_SIZE, 0.25).convert("RGBA")
-    canvas.alpha_composite(Image.new("RGBA", POST_SIZE, DARK + (120,)))
-    canvas.alpha_composite(gradient(POST_SIZE, 60, 250, 0.18, top_fade=0))
+    band_h = 0
+    if p.image_crop:  # cropped photo as a header band (e.g. faces from a graphic with baked-in text)
+        src = plan_photo(a, p)
+        band_h = int(H * 0.34)
+        canvas = Image.new("RGBA", POST_SIZE, DARK + (255,))
+        # fit the whole crop (no heads cut off); blurred, darkened fill behind it
+        bg = cover(src, (W, band_h), 0.4).filter(ImageFilter.GaussianBlur(30))
+        canvas.paste(bg, (0, 0))
+        canvas.alpha_composite(Image.new("RGBA", (W, band_h), DARK + (150,)), (0, 0))
+        fg = src.copy()
+        fg.thumbnail((W, band_h), Image.LANCZOS)
+        canvas.paste(fg, ((W - fg.width) // 2, 0))
+        canvas.alpha_composite(gradient((W, band_h), 0, 255, 0.6, top_fade=110), (0, 0))
+    else:
+        canvas = cover(article_image(a, p.hook_image), POST_SIZE, 0.25).convert("RGBA")
+        canvas.alpha_composite(Image.new("RGBA", POST_SIZE, DARK + (120,)))
+        canvas.alpha_composite(gradient(POST_SIZE, 60, 250, 0.18, top_fade=0))
     brand_mark(canvas, (MARGIN, 54), 34)
     d = ImageDraw.Draw(canvas)
     footer_h = 100
@@ -189,11 +212,11 @@ def render_list_poster(a: Article, p: Plan, path: str):
             h += (lsize + 10 if lab else 0) + len(tl) * int(tsize * 1.22) + 26
         return h
     lsize, tsize = 28, 38
-    while rows_height(lsize, tsize) > H * 0.58 and tsize > 26:
+    while rows_height(lsize, tsize) > H * (0.38 if band_h else 0.58) and tsize > 24:
         lsize, tsize = lsize - 1, tsize - 2
     rows_h = rows_height(lsize, tsize)
 
-    top = 130
+    top = max(130, band_h - 70)
     _, ph = pill(d, (MARGIN, top), p.kicker.upper(), font(32), PRIMARY, LIGHT)
     y = top + ph + 22
     room = H - footer_h - 40 - rows_h - y - 30
@@ -213,7 +236,7 @@ def render_list_poster(a: Article, p: Plan, path: str):
 
     d.rectangle([0, H - footer_h, W, H], fill=PRIMARY)
     fb, fr = font(32), font(32, False)
-    d.text((MARGIN, H - footer_h + 33), "SAVE THIS · FULL STORY IN BIO", font=fb, fill=LIGHT)
+    d.text((MARGIN, H - footer_h + 33), (p.footer or "SAVE THIS · FULL STORY IN BIO").upper(), font=fb, fill=LIGHT)
     d.text((W - MARGIN - d.textlength(config.SITE_DISPLAY, font=fr), H - footer_h + 33), config.SITE_DISPLAY, font=fr, fill=LIGHT)
     canvas.convert("RGB").save(path, "JPEG", quality=92)
     return path
@@ -253,7 +276,7 @@ def render_post(a: Article, p: Plan, path: str):
 # ---------------------------------------------------------------- story
 def render_story(a: Article, p: Plan, path: str):
     W, H = TALL_SIZE
-    canvas = cover(article_image(a, p.hook_image), TALL_SIZE, 0.3).convert("RGBA")
+    canvas = cover(plan_photo(a, p), TALL_SIZE, 0.3).convert("RGBA")
     canvas.alpha_composite(gradient(TALL_SIZE, 30, 250, 0.32, top_fade=120))
     brand_mark(canvas, (MARGIN, 130), 40)
     d = ImageDraw.Draw(canvas)
