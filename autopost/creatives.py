@@ -222,7 +222,14 @@ def render_list_poster(a: Article, p: Plan, path: str):
     room = H - footer_h - 40 - rows_h - y - 30
     f, lines, size = fit_text(d, p.hook, W - 2 * MARGIN, max(room, 120), start=78, min_size=42)
     y = draw_lines(d, (MARGIN, y), lines, f, size, LIGHT, shadow=True) + 30
-    y = max(y, H - footer_h - 40 - rows_h)
+    # now grow the rows to fill the space the headline left (up to a comfortable reading size)
+    avail = H - footer_h - 40 - y
+    for ls, ts in ((32, 46), (31, 44), (30, 42), (29, 40)):
+        if ts > tsize and rows_height(ls, ts) <= avail:
+            lsize, tsize = ls, ts
+            break
+    rows_h = rows_height(lsize, tsize)
+    y = max(y, y + (avail - rows_h) // 2)  # centre the list in the remaining space
 
     for lab, txt in rows:
         d.rectangle([MARGIN, y + 4, MARGIN + 6, y + 4 + (lsize + 10 if lab else 0) + int(tsize * 1.1)], fill=PRIMARY)
@@ -276,7 +283,16 @@ def render_post(a: Article, p: Plan, path: str):
 # ---------------------------------------------------------------- story
 def render_story(a: Article, p: Plan, path: str):
     W, H = TALL_SIZE
-    canvas = cover(plan_photo(a, p), TALL_SIZE, 0.3).convert("RGBA")
+    photo = plan_photo(a, p)
+    if getattr(p, "image_crop", None) and photo.width > photo.height * 0.8:
+        # wide crop (e.g. two faces side by side): show it whole near the top over a blurred fill
+        canvas = cover(photo, TALL_SIZE, 0.4).filter(ImageFilter.GaussianBlur(40)).convert("RGBA")
+        canvas.alpha_composite(Image.new("RGBA", TALL_SIZE, DARK + (140,)))
+        fg = photo.copy()
+        fg = fg.resize((W, int(photo.height * W / photo.width)), Image.LANCZOS)
+        canvas.paste(fg, (0, 250))
+    else:
+        canvas = cover(photo, TALL_SIZE, 0.3).convert("RGBA")
     canvas.alpha_composite(gradient(TALL_SIZE, 30, 250, 0.32, top_fade=120))
     brand_mark(canvas, (MARGIN, 130), 40)
     d = ImageDraw.Draw(canvas)
