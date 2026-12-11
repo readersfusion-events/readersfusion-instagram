@@ -1,0 +1,52 @@
+{
+  "people": [
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/12/roadies-rebirth-episode-17-red-envelope-twist.jpg",
+      "crop": [
+        0.1,
+        0.0,
+        0.395,
+        0.69
+      ],
+      "focus": 0.3,
+      "name": "Tushar",
+      "label": "1 WRONG GUESS",
+      "story_focus": 0.35
+    },
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/12/roadies-rebirth-episode-17-one-wrong-guess-tushar-out.jpg",
+      "crop": [
+        0.54,
+        0.0,
+        0.86,
+        0.52
+      ],
+      "focus": 0.3,
+      "name": "Sneha",
+      "label": "NO VOTE. A TWIST.",
+      "story_focus": 0.25
+    }
+  ],
+  "kicker": "Roadies Rebirth · Episode 17",
+  "hook": "2 NewGs out: one lost by a single guess, one never got a vote",
+  "footer": "How it happened · link in bio",
+  "story_cta": "How the twist played out",
+  "caption": "One wrong guess. One twist. Two NewGs gone. 😳\n\n🧧 The red envelope game: Tushar (14 votes) and Xerxes (9 votes) had to guess who voted against them. Tushar got 8 right, more than Xerxes managed, but the game counted mistakes. 6 wrong vs 5. Tushar out.\n✉️ Then the twist: as the winner, Xerxes had to name a second player to go home. He picked Sneha Tomar, Baseer's 60,500-Roadium buy. No vote against her at all.\n\nThat's 4 Roadies voted out this season, and ALL 4 are NewGs 👀\n\nWas Xerxes right to pick Sneha? 👇\nFull breakdown: link in bio.",
+  "hashtags": [
+    "Roadies",
+    "RoadiesRebirth",
+    "MTVRoadies",
+    "Tushar",
+    "SnehaTomar",
+    "XerxesIrani",
+    "NewGs",
+    "OGs",
+    "RedEnvelope",
+    "BaseerAli",
+    "AbhishekMalhan",
+    "NikhilChinapa",
+    "Rannvijay",
+    "readersfusion"
+  ],
+  "story_hook": "2 NewGs out in one brutal episode"
+}
