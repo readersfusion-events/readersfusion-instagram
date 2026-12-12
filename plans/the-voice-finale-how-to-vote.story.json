@@ -1,0 +1,19 @@
+{
+  "story_only": true,
+  "kicker": "VOTING OPENS MONDAY",
+  "title": "Your vote crowns The Voice winner",
+  "sub": "",
+  "story_sub": "Text your finalist's name or comment it on The Voice's TikTok. Mon 9/8c. Closes 5 min after the last song.",
+  "people": [
+    {"image": 4, "name": "Joe Henley", "keyword": "JOE"},
+    {"image": 1, "name": "Koumba Diallo", "keyword": "KOUMBA"},
+    {"image": 5, "name": "Mia Knight", "keyword": "MIA"},
+    {"image": 3, "name": "Connor Closs", "keyword": "CONNOR"},
+    {"image": 2, "name": "Kyle Davis", "keyword": "KYLE"}
+  ],
+  "big_label": "Text the name to",
+  "big_line": "22854",
+  "story_cta": "Every time zone + the rules",
+  "caption": "How to vote in The Voice finale: text your finalist's name (JOE, KOUMBA, MIA, CONNOR or KYLE) to 22854, or comment it on The Voice's pinned TikTok voting post. Monday, Dec 14, 9/8c on NBC.",
+  "hashtags": ["TheVoice", "TheVoiceFinale", "readersfusion"]
+}

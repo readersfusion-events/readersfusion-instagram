@@ -59,19 +59,30 @@ def _grid(canvas, a, people, box):
             ImageDraw.Draw(mask).rounded_rectangle([0, 0, cw - 1, cell_h - 1], 26, fill=255)
             canvas.paste(tile, (x, y), mask)
             d.rounded_rectangle([x, y, x + cw - 1, y + cell_h - 1], 26, outline=LIGHT + (90,), width=2)
-            # number badge
-            bs = 86
-            d.ellipse([x + 16, y + 16, x + 16 + bs, y + 16 + bs], fill=PRIMARY, outline=LIGHT, width=4)
-            t = str(k)
-            nf = font(54)
-            d.text((x + 16 + bs / 2 - d.textlength(t, font=nf) / 2, y + 16 + 10), t, font=nf, fill=LIGHT)
+            # number badge (not on keyword tiles: the keyword is the call to action)
+            bs = 0 if p.get("keyword") else 86
+            if bs:
+                d.ellipse([x + 16, y + 16, x + 16 + bs, y + 16 + bs], fill=PRIMARY, outline=LIGHT, width=4)
+                t = str(k)
+                nf = font(54)
+                d.text((x + 16 + bs / 2 - d.textlength(t, font=nf) / 2, y + 16 + 10), t, font=nf, fill=LIGHT)
             # name + tag
             nf2, tf = font(34), font(26, False)
             name = p["name"]
             while d.textlength(name, font=nf2) > cw - 32 and nf2.size > 24:
                 nf2 = font(nf2.size - 2)
-            d.text((x + 18, y + cell_h - 92), name, font=nf2, fill=LIGHT)
-            d.text((x + 18, y + cell_h - 48), p.get("tag", ""), font=tf, fill=(255, 175, 185))
+            if p.get("keyword"):
+                # name small, the vote keyword big in a white pill
+                kf = font(40)
+                kw = p["keyword"]
+                while d.textlength(kw, font=kf) > cw - 72 and kf.size > 24:
+                    kf = font(kf.size - 2)
+                nf3 = font(26, False)
+                d.text((x + 18, y + cell_h - 118), name, font=nf3, fill=LIGHT)
+                pill(d, (x + 16, y + cell_h - 78), kw, kf, LIGHT, PRIMARY, pad=(20, 8))
+            else:
+                d.text((x + 18, y + cell_h - 92), name, font=nf2, fill=LIGHT)
+                d.text((x + 18, y + cell_h - 48), p.get("tag", ""), font=tf, fill=(255, 175, 185))
             x += cw + gap
         y += cell_h + gap
 
@@ -107,12 +118,24 @@ def render_post(a, spec, path):
 def render_story(a, spec, path):
     W, H = TALL_SIZE
     canvas = _backdrop(a, spec["people"], TALL_SIZE)
-    brand_mark(canvas, (MARGIN, 130), 40)
-    y = _header(canvas, dict(spec, sub=spec.get("story_sub", spec.get("sub", ""))), W, 250, 330)
-    sticker_zone = 430  # bottom area left clear for the link sticker
+    brand_mark(canvas, (MARGIN, 110), 40)
+    y = _header(canvas, dict(spec, sub=spec.get("story_sub", spec.get("sub", ""))), W, 210, 300)
+    sticker_zone = 380  # bottom area left clear for the link sticker
     cta_y = H - sticker_zone - 110
-    _grid(canvas, a, spec["people"], (MARGIN, y + 40, W - MARGIN, cta_y - 40))
     d = ImageDraw.Draw(canvas)
+    grid_bottom = cta_y - 40
+    if spec.get("big_line"):
+        # red band with the one number/fact people must remember
+        bh = 150
+        by = cta_y - 30 - bh
+        d.rounded_rectangle([MARGIN, by, W - MARGIN, by + bh], 28, fill=PRIMARY)
+        lf = font(34, False)
+        d.text((MARGIN + 36, by + bh / 2 - 22), spec.get("big_label", ""), font=lf, fill=LIGHT)
+        bf = font(96)
+        bw = d.textlength(spec["big_line"], font=bf)
+        d.text((W - MARGIN - 36 - bw, by + bh / 2 - 60), spec["big_line"], font=bf, fill=LIGHT)
+        grid_bottom = by - 26
+    _grid(canvas, a, spec["people"], (MARGIN, y + 30, W - MARGIN, grid_bottom))
     d.text((MARGIN, cta_y), spec.get("story_cta", "Vote in our poll"), font=font(52), fill=LIGHT)
     d.text((MARGIN, cta_y + 66), "Tap the link below  ↓", font=font(38, False), fill=LIGHT + (215,))
     canvas.convert("RGB").save(path, "JPEG", quality=92)
@@ -126,7 +149,8 @@ def build(url, spec_path, out_dir="ready"):
     slug = url.rstrip("/").rsplit("/", 1)[-1]
     out = os.path.join(out_dir, f"vote-{re.sub(r'[^a-z0-9-]+', '-', slug)}")
     os.makedirs(out, exist_ok=True)
-    render_post(a, spec, os.path.join(out, "post.jpg"))
+    if not spec.get("story_only"):
+        render_post(a, spec, os.path.join(out, "post.jpg"))
     render_story(a, spec, os.path.join(out, "story.jpg"))
     tags = " ".join("#" + t.lstrip("#") for t in spec.get("hashtags", []))
     with open(os.path.join(out, "caption.txt"), "w") as fh:
