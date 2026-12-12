@@ -40,12 +40,14 @@ def _backdrop(a, people, size):
     return bg
 
 
-def _grid(canvas, a, people, box):
+def _grid(canvas, a, people, box, one_row=False):
     """3 on top, the rest below; big number badge, name and tag on each tile."""
     d = ImageDraw.Draw(canvas)
     x0, y0, x1, y1 = box
     gap = 16
-    rows = [people[:3], people[3:]] if len(people) > 3 else [people]
+    rows = [people[:3], people[3:]] if len(people) > 3 and not one_row else [people]
+    if one_row:
+        gap = 12
     cell_h = (y1 - y0 - gap * (len(rows) - 1)) // len(rows)
     k, y = 0, y0
     for row in rows:
@@ -60,14 +62,14 @@ def _grid(canvas, a, people, box):
             canvas.paste(tile, (x, y), mask)
             d.rounded_rectangle([x, y, x + cw - 1, y + cell_h - 1], 26, outline=LIGHT + (90,), width=2)
             # number badge (not on keyword tiles: the keyword is the call to action)
-            bs = 0 if p.get("keyword") else 86
+            bs = 0 if (p.get("keyword") or p.get("no_number")) else 86
             if bs:
                 d.ellipse([x + 16, y + 16, x + 16 + bs, y + 16 + bs], fill=PRIMARY, outline=LIGHT, width=4)
                 t = str(k)
                 nf = font(54)
                 d.text((x + 16 + bs / 2 - d.textlength(t, font=nf) / 2, y + 16 + 10), t, font=nf, fill=LIGHT)
             # name + tag
-            nf2, tf = font(34), font(26, False)
+            nf2, tf = (font(26), font(21, False)) if one_row else (font(34), font(26, False))
             name = p["name"]
             while d.textlength(name, font=nf2) > cw - 32 and nf2.size > 24:
                 nf2 = font(nf2.size - 2)
@@ -80,6 +82,11 @@ def _grid(canvas, a, people, box):
                 nf3 = font(26, False)
                 d.text((x + 18, y + cell_h - 118), name, font=nf3, fill=LIGHT)
                 pill(d, (x + 16, y + cell_h - 78), kw, kf, LIGHT, PRIMARY, pad=(20, 8))
+            elif one_row:
+                first, _, last = name.partition(" ")
+                d.text((x + 12, y + cell_h - 104), first, font=nf2, fill=LIGHT)
+                d.text((x + 12, y + cell_h - 74), last, font=nf2, fill=LIGHT)
+                d.text((x + 12, y + cell_h - 38), p.get("tag", ""), font=tf, fill=(255, 175, 185))
             else:
                 d.text((x + 18, y + cell_h - 92), name, font=nf2, fill=LIGHT)
                 d.text((x + 18, y + cell_h - 48), p.get("tag", ""), font=tf, fill=(255, 175, 185))
@@ -135,7 +142,28 @@ def render_story(a, spec, path):
         bw = d.textlength(spec["big_line"], font=bf)
         d.text((W - MARGIN - 36 - bw, by + bh / 2 - 60), spec["big_line"], font=bf, fill=LIGHT)
         grid_bottom = by - 26
-    _grid(canvas, a, spec["people"], (MARGIN, y + 30, W - MARGIN, grid_bottom))
+    if spec.get("teasers"):
+        # checklist card: what the page answers, without giving the answers away
+        tf = font(38, False)
+        rows = spec["teasers"]
+        rh = 74
+        th_ = spec.get("teaser_title", "")
+        hh = 64 if th_ else 0
+        bh = 40 + hh + rh * len(rows) + 24
+        by = cta_y - 30 - bh
+        d.rounded_rectangle([MARGIN, by, W - MARGIN, by + bh], 28, fill=(255, 255, 255, 235))
+        yy = by + 34
+        if th_:
+            d.text((MARGIN + 40, yy), th_.upper(), font=font(32), fill=PRIMARY)
+            yy += hh
+        for r in rows:
+            cx, cy = MARGIN + 58, yy + 24
+            d.ellipse([cx - 22, cy - 22, cx + 22, cy + 22], fill=PRIMARY)
+            d.line([(cx - 10, cy + 1), (cx - 3, cy + 9), (cx + 11, cy - 8)], fill=LIGHT, width=6)
+            d.text((MARGIN + 100, yy), r, font=tf, fill=DARK)
+            yy += rh
+        grid_bottom = by - 26
+    _grid(canvas, a, spec["people"], (MARGIN, y + 30, W - MARGIN, grid_bottom), one_row=spec.get("one_row", False))
     d.text((MARGIN, cta_y), spec.get("story_cta", "Vote in our poll"), font=font(52), fill=LIGHT)
     d.text((MARGIN, cta_y + 66), "Tap the link below  ↓", font=font(38, False), fill=LIGHT + (215,))
     canvas.convert("RGB").save(path, "JPEG", quality=92)

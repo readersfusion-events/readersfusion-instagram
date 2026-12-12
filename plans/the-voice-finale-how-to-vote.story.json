@@ -1,19 +1,54 @@
 {
   "story_only": true,
-  "kicker": "VOTING OPENS MONDAY",
-  "title": "Your vote crowns The Voice winner",
+  "kicker": "THE VOICE FINALE · 9/8c",
+  "title": "Vote the right way Monday",
   "sub": "",
-  "story_sub": "Text your finalist's name or comment it on The Voice's TikTok. Mon 9/8c. Closes 5 min after the last song.",
+  "story_sub": "A text with two names won't count. Neither will a vote after the window closes.",
   "people": [
-    {"image": 4, "name": "Joe Henley", "keyword": "JOE"},
-    {"image": 1, "name": "Koumba Diallo", "keyword": "KOUMBA"},
-    {"image": 5, "name": "Mia Knight", "keyword": "MIA"},
-    {"image": 3, "name": "Connor Closs", "keyword": "CONNOR"},
-    {"image": 2, "name": "Kyle Davis", "keyword": "KYLE"}
+    {
+      "image": 4,
+      "name": "Joe Henley",
+      "no_number": true,
+      "tag": "Team Riley"
+    },
+    {
+      "image": 1,
+      "name": "Koumba Diallo",
+      "no_number": true,
+      "tag": "Team Kelly"
+    },
+    {
+      "image": 5,
+      "name": "Mia Knight",
+      "no_number": true,
+      "tag": "Team Queen"
+    },
+    {
+      "image": 3,
+      "name": "Connor Closs",
+      "no_number": true,
+      "tag": "Team Adam"
+    },
+    {
+      "image": 2,
+      "name": "Kyle Davis",
+      "no_number": true,
+      "tag": "Team Kelly"
+    }
   ],
-  "big_label": "Text the name to",
-  "big_line": "22854",
-  "story_cta": "Every time zone + the rules",
+  "story_cta": "Get your finalist's keyword",
   "caption": "How to vote in The Voice finale: text your finalist's name (JOE, KOUMBA, MIA, CONNOR or KYLE) to 22854, or comment it on The Voice's pinned TikTok voting post. Monday, Dec 14, 9/8c on NBC.",
-  "hashtags": ["TheVoice", "TheVoiceFinale", "readersfusion"]
+  "hashtags": [
+    "TheVoice",
+    "TheVoiceFinale",
+    "readersfusion"
+  ],
+  "teaser_title": "Before you vote, check",
+  "teasers": [
+    "Your finalist's exact keyword",
+    "When voting closes in your time zone",
+    "How to vote twice for the same artist",
+    "Why some TikTok votes don't count"
+  ],
+  "one_row": true
 }
