@@ -242,8 +242,8 @@ def _hooded_stage(size, fig_box):
     halo = Image.new("L", size, 0)
     cx = (fx0 + fx1) / 2
     ImageDraw.Draw(halo).ellipse([cx - fw * 0.42, fy0 - fh * 0.05, cx + fw * 0.42, fy0 + fh * 0.62], fill=255)
-    halo = halo.filter(ImageFilter.GaussianBlur(110)).point(lambda v: int(v * 0.32))
-    canvas.paste(Image.new("RGBA", size, (200, 200, 210, 255)), (0, 0), halo)
+    halo = halo.filter(ImageFilter.GaussianBlur(110)).point(lambda v: int(v * 0.55))
+    canvas.paste(Image.new("RGBA", size, (170, 26, 38, 255)), (0, 0), halo)
 
     # body: hood + cloak outline
     outline = [(0.50, 0.00), (0.60, 0.02), (0.68, 0.08), (0.73, 0.18), (0.76, 0.30), (0.77, 0.42), (0.80, 0.50),
@@ -254,13 +254,13 @@ def _hooded_stage(size, fig_box):
     body = _smooth(body, fw * 0.02)
 
     # cloth: grey, lit from the top-left and from the fire below
-    cloth = Image.new("RGBA", size, (66, 66, 70, 255))
+    cloth = Image.new("RGBA", size, (50, 50, 54, 255))
     shade = Image.linear_gradient("L").resize(size).point(lambda v: int(150 * (v / 255)))
     cloth.paste(Image.new("RGBA", size, (18, 18, 20, 255)), (0, 0), shade)
     hl = Image.new("L", size, 0)
     ImageDraw.Draw(hl).ellipse([fx0 + fw * 0.15, fy0 - fh * 0.05, fx0 + fw * 0.6, fy0 + fh * 0.5], fill=255)
-    cloth.paste(Image.new("RGBA", size, (96, 96, 102, 255)), (0, 0),
-                hl.filter(ImageFilter.GaussianBlur(fw * 0.12)).point(lambda v: int(v * 0.7)))
+    cloth.paste(Image.new("RGBA", size, (92, 92, 98, 255)), (0, 0),
+                hl.filter(ImageFilter.GaussianBlur(fw * 0.12)).point(lambda v: int(v * 0.6)))
 
     # folds: dark sweeping strokes
     folds = Image.new("L", size, 0)
@@ -302,8 +302,8 @@ def _hooded_stage(size, fig_box):
 
     # rim light around the silhouette, fading out with the cloak
     rim = ImageChops.subtract(body.filter(ImageFilter.MaxFilter(5)), body).filter(ImageFilter.GaussianBlur(1.6))
-    canvas.paste(Image.new("RGBA", size, (190, 190, 198, 255)), (0, 0),
-                 ImageChops.multiply(rim, fade).point(lambda v: int(v * 0.6)))
+    canvas.paste(Image.new("RGBA", size, (255, 80, 90, 255)), (0, 0),
+                 ImageChops.multiply(rim.filter(ImageFilter.MaxFilter(3)), fade).point(lambda v: int(v * 0.85)))
 
     # the void inside the hood
     void = [(0.50, 0.11), (0.60, 0.16), (0.655, 0.27), (0.66, 0.38), (0.61, 0.47), (0.50, 0.52), (0.39, 0.47),
@@ -316,17 +316,37 @@ def _hooded_stage(size, fig_box):
     canvas.paste(Image.new("RGBA", size, (2, 2, 3, 255)), (0, 0), vm)
 
     # eyes: brushed red slits with a glow
-    eyes = Image.new("L", size, 0)
+    SS = 3  # draw the eyes supersampled, then scale down, for smooth brush edges
+    eyes = Image.new("L", (W * SS, H * SS), 0)
     ed = ImageDraw.Draw(eyes)
     rnd_e = random.Random(3)
     for ex, tilt in ((0.435, 1), (0.565, -1)):
-        for k in range(7):  # brushed, slightly ragged strokes
-            yy = 0.324 + k * 0.004 + rnd_e.uniform(-0.001, 0.001)
-            half = 0.048 * (1 - abs(k - 3) / 5) + rnd_e.uniform(-0.006, 0.004)
-            x0p, x1p = ex - half + rnd_e.uniform(-0.004, 0.004), ex + half + rnd_e.uniform(-0.004, 0.004)
-            lift = 0.006 * tilt
-            ed.line(_pts(fig_box, [(x0p, yy + lift), (x1p, yy - lift)]), fill=255,
-                    width=max(3, int(fh * 0.008)))
+        # one tapered slash, inner end lower (a frown), pointed at both ends
+        pts = []
+        n = 24
+        for i in range(n + 1):
+            t = i / n
+            x = ex - 0.05 + 0.10 * t
+            yc = 0.335 + tilt * 0.013 * (t - 0.5) * 2
+            th = 0.016 * (1 - abs(2 * t - 1) ** 2.2)
+            pts.append((x, yc - th))
+        for i in range(n, -1, -1):
+            t = i / n
+            x = ex - 0.05 + 0.10 * t
+            yc = 0.335 + tilt * 0.013 * (t - 0.5) * 2
+            th = 0.012 * (1 - abs(2 * t - 1) ** 2.2)
+            pts.append((x, yc + th))
+        ed.polygon([(px * SS, py * SS) for px, py in _pts(fig_box, pts)], fill=255)
+        # thin brush streaks trailing past the ends
+        for k in range(4):
+            off = rnd_e.uniform(-0.008, 0.008)
+            x0p = ex - 0.06 + rnd_e.uniform(0, 0.02)
+            x1p = ex + 0.06 - rnd_e.uniform(0, 0.02)
+            lift = tilt * 0.013
+            ed.line([(px * SS, py * SS) for px, py in
+                     _pts(fig_box, [(x0p, 0.335 + off - lift), (x1p, 0.335 + off + lift)])],
+                    fill=rnd_e.randrange(120, 220), width=max(2, int(fh * 0.0022)) * SS)
+    eyes = eyes.resize(size, Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.8))
     glow_e = eyes.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(fw * 0.05))
     canvas.paste(Image.new("RGBA", size, (230, 20, 35, 255)), (0, 0), glow_e.point(lambda v: min(255, v * 2)))
     canvas.paste(Image.new("RGBA", size, (215, 25, 35, 255)), (0, 0), eyes)
@@ -406,11 +426,127 @@ def render_hooded_story(spec, path):
     canvas.convert("RGB").save(path, "JPEG", quality=94)
 
 
+# ---------------------------------------------------------------- Readers Fusion article-graphic layout
+RF_MAROON = (38, 10, 14)
+RF_RED = (206, 32, 48)
+RF_CREAM = (238, 224, 196)
+RF_YELLOW = (255, 206, 62)
+RF_ICON = os.path.join(os.path.dirname(FONTS), "rf-icon.png")
+
+
+def rf_badge(canvas, x, y, h):
+    """White rounded badge: RF circle + ReadersFusion + tagline, as on the site's graphics."""
+    d = ImageDraw.Draw(canvas)
+    nf, tf = font(int(h * 0.36)), serif(int(h * 0.22), "Regular", italic=True)
+    name, tag = "ReadersFusion", "news, polls and fan favourites"
+    tw = max(d.textlength(name, font=nf), d.textlength(tag, font=tf))
+    w = int(h * 1.05 + tw + h * 0.3)
+    d.rounded_rectangle([x, y, x + w, y + h], radius=int(h * 0.22), fill=(255, 255, 255), outline=(225, 215, 200),
+                        width=2)
+    icon = Image.open(RF_ICON).convert("RGBA").resize((int(h * 0.84), int(h * 0.84)), Image.LANCZOS)
+    canvas.alpha_composite(icon, (int(x + h * 0.1), int(y + h * 0.08)))
+    tx = x + h * 1.02
+    d.text((tx, y + h * 0.12), name, font=nf, fill=(140, 16, 28))
+    d.text((tx, y + h * 0.58), tag, font=tf, fill=(110, 60, 60))
+    return w
+
+
+def rf_pill(d, x, y, text, size, h=None):
+    f = font(size)
+    w = d.textlength(text, font=f) + size * 1.4
+    h = h or int(size * 1.9)
+    d.rounded_rectangle([x, y, x + w, y + h], radius=h // 2, fill=(255, 255, 255))
+    bb = f.getbbox(text)
+    d.text((x + size * 0.7, y + (h - (bb[3] - bb[1])) / 2 - bb[1]), text, font=f, fill=(140, 16, 28))
+    return w, h
+
+
+def rf_stamp(canvas, cx, cy, text, size, angle=-8):
+    """Red rubber stamp, slightly worn, rotated: like the site's OUT stamps."""
+    f = font(size)
+    tmp = ImageDraw.Draw(Image.new("L", (1, 1)))
+    tw = tmp.textlength(text, font=f)
+    bb = f.getbbox(text)
+    th = bb[3] - bb[1]
+    pad_x, pad_y, bw = size * 0.45, size * 0.28, max(5, size // 11)
+    W, H = int(tw + pad_x * 2 + bw * 2), int(th + pad_y * 2 + bw * 2)
+    m = Image.new("L", (W, H), 0)
+    md = ImageDraw.Draw(m)
+    md.rounded_rectangle([bw / 2, bw / 2, W - bw / 2, H - bw / 2], radius=size // 6, outline=255, width=bw)
+    md.text((bw + pad_x, bw + pad_y - bb[1]), text, font=f, fill=255)
+    rnd = random.Random(9)
+    wear = Image.new("L", (W, H), 255)
+    wd = ImageDraw.Draw(wear)
+    for _ in range(W * H // 260):
+        x, y, r = rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(0.6, 2.4)
+        wd.ellipse([x - r, y - r, x + r, y + r], fill=rnd.randrange(0, 140))
+    m = ImageChops.multiply(m, wear).rotate(angle, expand=True, resample=Image.BICUBIC)
+    layer = Image.new("RGBA", m.size, (226, 36, 48, 255))
+    canvas.paste(layer, (int(cx - m.width / 2), int(cy - m.height / 2)), m.point(lambda v: int(v * 0.92)))
+
+
+def _rf_panel(canvas, top, spec, scale=1.0):
+    W, H = canvas.size
+    d = ImageDraw.Draw(canvas)
+    d.rectangle([0, top, W, H], fill=RF_MAROON)
+    d.rectangle([0, top, W, top + int(10 * scale)], fill=RF_RED)
+    x = int(60 * scale)
+    y = top + int(38 * scale)
+    d.text((x, y), spec["rf_kicker"].upper(), font=font(int(30 * scale)), fill=RF_CREAM)
+    y += int(58 * scale)
+    l1, l2 = spec["rf_headline"]
+    hs = int(88 * scale)
+    f = font(hs)
+    while max(d.textlength(l1, font=f), d.textlength(l2, font=f)) > W - 2 * x and hs > 40:
+        hs -= 2
+        f = font(hs)
+    d.text((x, y), l1.upper(), font=f, fill=(255, 255, 255))
+    y += int(hs * 1.08)
+    d.text((x, y), l2.upper(), font=f, fill=RF_YELLOW)
+    return y + int(hs * 1.25)
+
+
+def render_rf_post(spec, path):
+    W, H = POST_SIZE
+    cx = W // 2
+    canvas = _hooded_stage(POST_SIZE, (cx - 560, 30, cx + 560, 1230))
+    rf_stamp(canvas, cx, 770, spec.get("stamp", "WILD CARD"), 64, -7)
+    y = _rf_panel(canvas, 880, spec) + 12
+    d = ImageDraw.Draw(canvas)
+    pw, ph = rf_pill(d, 60, y, spec["footer"].upper(), 28)
+    bh = 92
+    # badge, right-aligned
+    probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    nf, tf = font(int(bh * 0.36)), serif(int(bh * 0.22), "Regular", italic=True)
+    w = int(bh * 1.05 + max(probe.textlength("ReadersFusion", font=nf),
+                           probe.textlength("news, polls and fan favourites", font=tf)) + bh * 0.3)
+    rf_badge(canvas, W - 60 - w, int(y + ph / 2 - bh / 2), bh)
+    canvas.convert("RGB").save(path, "JPEG", quality=94)
+
+
+def render_rf_story(spec, path):
+    W, H = TALL_SIZE
+    cx = W // 2
+    canvas = _hooded_stage(TALL_SIZE, (cx - 640, 150, cx + 640, 1560))
+    rf_stamp(canvas, cx, 1000, spec.get("stamp", "WILD CARD"), 78, -7)
+    rf_badge(canvas, 60, 140, 96)
+    y = _rf_panel(canvas, 1110, spec, 1.08) + 14
+    d = ImageDraw.Draw(canvas)
+    pw, ph = rf_pill(d, 64, y, spec["footer"].upper(), 32)
+    if spec.get("story_cta_sub"):
+        d.text((64 + pw + 28, y + ph / 2 - 22), spec["story_cta_sub"] + "  ↓", font=font(34, False), fill=RF_CREAM)
+    # the rest of the maroon panel stays empty for the question sticker
+    canvas.convert("RGB").save(path, "JPEG", quality=94)
+
+
 def build(spec_path, out_dir="ready"):
     spec = json.load(open(spec_path))
     out = os.path.join(out_dir, "mystery-" + spec["slug"])
     os.makedirs(out, exist_ok=True)
-    if spec.get("figure") == "hooded":
+    if spec.get("layout") == "rf":
+        render_rf_post(spec, os.path.join(out, "post.jpg"))
+        render_rf_story(spec, os.path.join(out, "story.jpg"))
+    elif spec.get("figure") == "hooded":
         render_hooded_post(spec, os.path.join(out, "post.jpg"))
         render_hooded_story(spec, os.path.join(out, "story.jpg"))
     else:
