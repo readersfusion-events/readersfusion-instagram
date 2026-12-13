@@ -16,7 +16,7 @@
       "Incoming"
     ]
   ],
-  "story_cta_sub": "Drop your guess",
+  "story_cta_sub": "Reply with your guess",
   "caption": "🚨 WILD CARD ALERT 🚨 A new face is about to enter Roadies Rebirth… and nobody saw this one coming 👀\n\nOG or NewG? Old face or brand new? Your guess is as good as ours… for now 🤐\n\nFollow @readersfusion so you don't miss the reveal 🔔\n\nDrop your guess in the comments 👇 Let's see who gets it right.",
   "hashtags": [
     "RoadiesRebirth",
@@ -39,5 +39,6 @@
   "rf_headline": [
     "Who is under",
     "the hood?"
-  ]
+  ],
+  "comment_line": "Drop your guess in the comments"
 }

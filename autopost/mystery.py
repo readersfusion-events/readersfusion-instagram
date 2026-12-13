@@ -510,9 +510,14 @@ def render_rf_post(spec, path):
     W, H = POST_SIZE
     cx = W // 2
     canvas = _hooded_stage(POST_SIZE, (cx - 560, 30, cx + 560, 1230))
-    rf_stamp(canvas, cx, 770, spec.get("stamp", "WILD CARD"), 64, -7)
-    y = _rf_panel(canvas, 880, spec) + 12
+    rf_stamp(canvas, cx, 735, spec.get("stamp", "WILD CARD"), 64, -7)
+    top = 840 if spec.get("comment_line") else 880
+    y = _rf_panel(canvas, top, spec) + 12
     d = ImageDraw.Draw(canvas)
+    if spec.get("comment_line"):
+        y -= 8
+        d.text((60, y), spec["comment_line"] + "  ↓", font=font(36, False), fill=RF_CREAM)
+        y += 82
     pw, ph = rf_pill(d, 60, y, spec["footer"].upper(), 28)
     bh = 92
     # badge, right-aligned
