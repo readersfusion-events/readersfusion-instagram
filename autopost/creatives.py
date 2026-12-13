@@ -274,7 +274,11 @@ def render_post(a: Article, p: Plan, path: str):
 
     d.rectangle([0, H - footer_h, W, H], fill=PRIMARY)
     fb, fr = font(34), font(34, False)
-    d.text((MARGIN, H - footer_h + 37), (p.footer or "FULL STORY · LINK IN BIO").upper(), font=fb, fill=LIGHT)
+    ftxt = (p.footer or "FULL STORY · LINK IN BIO").upper()
+    room_f = W - 2 * MARGIN - d.textlength(config.SITE_DISPLAY, font=fr) - 36
+    while d.textlength(ftxt, font=fb) > room_f and fb.size > 22:  # never run into the site name
+        fb = font(fb.size - 1)
+    d.text((MARGIN, H - footer_h + 37 + (34 - fb.size) // 2), ftxt, font=fb, fill=LIGHT)
     d.text((W - MARGIN - d.textlength(config.SITE_DISPLAY, font=fr), H - footer_h + 37), config.SITE_DISPLAY, font=fr, fill=LIGHT)
     canvas.convert("RGB").save(path, "JPEG", quality=92)
     return path

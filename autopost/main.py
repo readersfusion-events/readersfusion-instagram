@@ -129,14 +129,16 @@ def main():
 
     if args.url:  # forced: publish this article even if it was seen before
         todo = [a for a in articles if a.url.rstrip("/") == args.url.rstrip("/")]
-        if not todo:  # older than the feed's 10 newest: load it straight from WordPress
+        # Not in the feed's 10 newest, or a hand plan (its image numbers follow the full article):
+        # load it straight from WordPress.
+        if not todo or PLAN_FILE:
             try:
                 a = fetch_by_url(args.url, config.SITE_URL)
             except SiteBlocked as e:
                 sys.exit(f"The website is blocking GitHub right now ({e}). Try again in a few minutes.")
             if not a:
                 sys.exit("Could not find that article on the website. Check the URL.")
-            print(f"Loaded from the website (not in the feed): {a.title}")
+            print(f"Loaded from the website: {a.title}")
             todo = [a]
     else:
         todo = [a for a in articles if a.id not in state["posted"]]
