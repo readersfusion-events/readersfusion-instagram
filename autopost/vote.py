@@ -23,12 +23,21 @@ from .creatives import (DARK, LIGHT, MARGIN, POST_SIZE, PRIMARY, TALL_SIZE, arti
 from .feed import fetch_by_url
 
 
+def _img(a, p):
+    """The person's photo, cropped by an optional [l, t, r, b] fraction box (to cut baked-in text)."""
+    im = article_image(a, p["image"])
+    if p.get("crop"):
+        l, t, r, b = p["crop"]
+        im = im.crop((int(l * im.width), int(t * im.height), int(r * im.width), int(b * im.height)))
+    return im
+
+
 def _backdrop(a, people, size):
     W, H = size
     bg = Image.new("RGB", size, DARK)
     sw = W // len(people)
     for k, p in enumerate(people):
-        bg.paste(cover(article_image(a, p["image"]), (sw + 2, H), 0.25), (k * sw, 0))
+        bg.paste(cover(_img(a, p), (sw + 2, H), 0.25), (k * sw, 0))
     bg = bg.filter(ImageFilter.GaussianBlur(28)).convert("RGBA")
     bg.alpha_composite(Image.new("RGBA", size, DARK + (175,)))
     # warm brand glow at the top
@@ -55,7 +64,7 @@ def _grid(canvas, a, people, box, one_row=False):
         x = x0 + ((x1 - x0) - (cw * len(row) + gap * (len(row) - 1))) // 2
         for p in row:
             k += 1
-            tile = cover(article_image(a, p["image"]), (cw, cell_h), 0.22).convert("RGBA")
+            tile = cover(_img(a, p), (cw, cell_h), p.get("focus", 0.22)).convert("RGBA")
             tile.alpha_composite(gradient((cw, cell_h), 0, 235, 0.5))
             mask = Image.new("L", (cw, cell_h), 0)
             ImageDraw.Draw(mask).rounded_rectangle([0, 0, cw - 1, cell_h - 1], 26, fill=255)
