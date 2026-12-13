@@ -1,14 +1,34 @@
 {
   "slug": "roadies-rebirth-wild-card",
-  "kicker": "Roadies Rebirth",
   "badge": "Wild card entry",
-  "hook": "A new Roadie is about to walk in",
-  "sub": "Nobody saw this coming. Not the OGs. Not the NewGs.",
   "footer": "Follow for the reveal",
-  "story_hook": "Who is the wild card?",
-  "fields": [["Name", "???"], ["Gang", "???"], ["Entry", "Wild card"]],
-  "story_cta": "Follow for the reveal",
-  "story_cta_sub": "Drop your guess below  ↓",
+  "fields": [
+    [
+      "Name",
+      "???"
+    ],
+    [
+      "Gang",
+      "???"
+    ],
+    [
+      "Status",
+      "Incoming"
+    ]
+  ],
+  "story_cta_sub": "Drop your guess below",
   "caption": "🚨 WILD CARD ALERT 🚨 A new face is about to enter Roadies Rebirth… and nobody saw this one coming 👀\n\nOG or NewG? Old face or brand new? Your guess is as good as ours… for now 🤐\n\nFollow @readersfusion so you don't miss the reveal 🔔\n\nDrop your guess in the comments 👇 Let's see who gets it right.",
-  "hashtags": ["RoadiesRebirth", "Roadies", "WildCard", "WildCardEntry", "RoadiesWildCard", "MTVRoadies", "RannvijaySingha", "readersfusion"]
+  "hashtags": [
+    "RoadiesRebirth",
+    "Roadies",
+    "WildCard",
+    "WildCardEntry",
+    "RoadiesWildCard",
+    "MTVRoadies",
+    "RannvijaySingha",
+    "readersfusion"
+  ],
+  "show": "Roadies Rebirth",
+  "headline": "A new face",
+  "headline_italic": "changes everything."
 }
