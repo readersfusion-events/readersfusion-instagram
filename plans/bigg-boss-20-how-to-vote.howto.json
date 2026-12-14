@@ -1,27 +1,58 @@
 {
   "slug": "bigg-boss-20-how-to-vote",
   "kicker": "Bigg Boss 20 · Finale expected Dec 20",
-  "headline": ["SAVE YOUR", "FAVOURITE"],
-  "sub": "Voting is free, and only in the JioHotstar app.",
-  "steps": [
-    ["Update JioHotstar", "An old version hides the Vote tab"],
-    ["Log in with your number", "Indian mobile numbers only, OTP check"],
-    ["Search \"Bigg Boss 20\"", "Open the show page, tap the Vote tab"],
-    ["Pick your favourite", "Confirm. Votes reset daily, so come back"]
+  "headline": [
+    "SAVE YOUR",
+    "FAVOURITE"
   ],
+  "sub": "One wrong step and your vote may not count.",
   "chips_label": "Still in the house",
   "chips": [
-    ["Qazi Touqeer · Finalist", true],
-    ["ScoutOP", false],
-    ["Amrapali Dubey", false],
-    ["Yung DSA", false],
-    ["Arishfa Khan", false],
-    ["Gullu", false],
-    ["Kanika Mann", false]
+    [
+      "Qazi Touqeer · Finalist",
+      true
+    ],
+    [
+      "ScoutOP",
+      false
+    ],
+    [
+      "Amrapali Dubey",
+      false
+    ],
+    [
+      "Yung DSA",
+      false
+    ],
+    [
+      "Arishfa Khan",
+      false
+    ],
+    [
+      "Gullu",
+      false
+    ],
+    [
+      "Kanika Mann",
+      false
+    ]
   ],
-  "warning": "No SMS, no missed call. Paid \"extra votes\" are a scam.",
-  "cta": "Full voting guide",
+  "warning": "Anyone selling \"extra votes\" is running a scam.",
+  "cta": "Read the voting guide",
   "cta_sub": "Tap the link below",
-  "caption": "How to vote in Bigg Boss 20: update JioHotstar, log in with your number, search Bigg Boss 20 and tap Vote. Free, daily.",
-  "hashtags": ["BiggBoss20", "BB20", "BiggBoss", "JioHotstar", "readersfusion"]
+  "caption": "Want to save your favourite in Bigg Boss 20? One wrong step and your vote may not count. Our voting guide has everything: link in the story.",
+  "hashtags": [
+    "BiggBoss20",
+    "BB20",
+    "BiggBoss",
+    "JioHotstar",
+    "readersfusion"
+  ],
+  "teaser_title": "Before you vote, check",
+  "teasers": [
+    "Where your vote actually counts",
+    "How many votes you get a day",
+    "Why the Vote tab won't show up",
+    "When voting closes each week"
+  ]
 }

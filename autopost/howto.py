@@ -62,6 +62,61 @@ def _chips(d, x, y, chips, max_w, size=30):
     return y + h
 
 
+def _steps(canvas, M, y, spec):
+    W = canvas.width
+    d = ImageDraw.Draw(canvas)
+    # numbered steps on a translucent card
+    steps = spec["steps"]
+    row = 96
+    card_h = row * len(steps) + 36
+    card = Image.new("RGBA", TALL_SIZE, (0, 0, 0, 0))
+    ImageDraw.Draw(card).rounded_rectangle([M - 10, y, W - M + 10, y + card_h], 30, fill=(255, 255, 255, 16),
+                                           outline=(255, 255, 255, 40), width=2)
+    canvas.alpha_composite(card)
+    d = ImageDraw.Draw(canvas)
+    sy = y + 26
+    for i, (title, detail) in enumerate(steps, 1):
+        r = 34
+        cx, cy = M + 30 + r, sy + 40
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=GOLD)
+        nf = font(38)
+        t = str(i)
+        bb = nf.getbbox(t)
+        d.text((cx - d.textlength(t, font=nf) / 2, cy - (bb[1] + bb[3]) / 2), t, font=nf, fill=CHAR)
+        tx = cx + r + 30
+        d.text((tx, sy + 6), title, font=font(40), fill=WHITE)
+        d.text((tx, sy + 56), detail, font=font(28, False), fill=MUTED)
+        sy += row
+    y += card_h + 36
+    return y
+
+
+def _teasers(canvas, M, y, spec):
+    """What the guide answers, as a checklist, without the answers."""
+    W = canvas.width
+    rows = spec["teasers"]
+    row = 82
+    head = 64 if spec.get("teaser_title") else 0
+    card_h = head + row * len(rows) + 40
+    card = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    ImageDraw.Draw(card).rounded_rectangle([M - 10, y, W - M + 10, y + card_h], 30, fill=(255, 255, 255, 16),
+                                           outline=(255, 255, 255, 40), width=2)
+    canvas.alpha_composite(card)
+    d = ImageDraw.Draw(canvas)
+    sy = y + 30
+    if head:
+        d.text((M + 26, sy), spec["teaser_title"].upper(), font=font(28), fill=GOLD)
+        sy += head
+    for text in rows:
+        r = 24
+        cx, cy = M + 26 + r, sy + 26
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=GOLD)
+        d.line([(cx - 11, cy + 1), (cx - 3, cy + 9), (cx + 12, cy - 8)], fill=CHAR, width=6)
+        d.text((cx + r + 26, sy + 4), text, font=font(38), fill=WHITE)
+        sy += row
+    return y + card_h + 36
+
+
 def render_story(spec, path):
     W, H = TALL_SIZE
     M = 64
@@ -86,29 +141,12 @@ def render_story(spec, path):
         d.text((M, y), spec["sub"], font=font(36, False), fill=CREAM)
         y += 74
 
-    # numbered steps on a translucent card
-    steps = spec["steps"]
-    row = 96
-    card_h = row * len(steps) + 36
-    card = Image.new("RGBA", TALL_SIZE, (0, 0, 0, 0))
-    ImageDraw.Draw(card).rounded_rectangle([M - 10, y, W - M + 10, y + card_h], 30, fill=(255, 255, 255, 16),
-                                           outline=(255, 255, 255, 40), width=2)
-    canvas.alpha_composite(card)
-    d = ImageDraw.Draw(canvas)
-    sy = y + 26
-    for i, (title, detail) in enumerate(steps, 1):
-        r = 34
-        cx, cy = M + 30 + r, sy + 40
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=GOLD)
-        nf = font(38)
-        t = str(i)
-        bb = nf.getbbox(t)
-        d.text((cx - d.textlength(t, font=nf) / 2, cy - (bb[1] + bb[3]) / 2), t, font=nf, fill=CHAR)
-        tx = cx + r + 30
-        d.text((tx, sy + 6), title, font=font(40), fill=WHITE)
-        d.text((tx, sy + 56), detail, font=font(28, False), fill=MUTED)
-        sy += row
-    y += card_h + 36
+    if spec.get("teasers"):
+        y = _teasers(canvas, M, y, spec)
+        d = ImageDraw.Draw(canvas)
+    else:
+        y = _steps(canvas, M, y, spec)
+        d = ImageDraw.Draw(canvas)
 
     if spec.get("chips"):
         d.text((M, y), spec["chips_label"].upper(), font=font(26), fill=CREAM)
