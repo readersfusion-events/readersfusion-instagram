@@ -1,0 +1,27 @@
+{
+  "slug": "bigg-boss-20-how-to-vote",
+  "kicker": "Bigg Boss 20 · Finale expected Dec 20",
+  "headline": ["SAVE YOUR", "FAVOURITE"],
+  "sub": "Voting is free, and only in the JioHotstar app.",
+  "steps": [
+    ["Update JioHotstar", "An old version hides the Vote tab"],
+    ["Log in with your number", "Indian mobile numbers only, OTP check"],
+    ["Search \"Bigg Boss 20\"", "Open the show page, tap the Vote tab"],
+    ["Pick your favourite", "Confirm. Votes reset daily, so come back"]
+  ],
+  "chips_label": "Still in the house",
+  "chips": [
+    ["Qazi Touqeer · Finalist", true],
+    ["ScoutOP", false],
+    ["Amrapali Dubey", false],
+    ["Yung DSA", false],
+    ["Arishfa Khan", false],
+    ["Gullu", false],
+    ["Kanika Mann", false]
+  ],
+  "warning": "No SMS, no missed call. Paid \"extra votes\" are a scam.",
+  "cta": "Full voting guide",
+  "cta_sub": "Tap the link below",
+  "caption": "How to vote in Bigg Boss 20: update JioHotstar, log in with your number, search Bigg Boss 20 and tap Vote. Free, daily.",
+  "hashtags": ["BiggBoss20", "BB20", "BiggBoss", "JioHotstar", "readersfusion"]
+}
