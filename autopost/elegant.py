@@ -50,15 +50,23 @@ def render_story(a, spec, path):
     d = ImageDraw.Draw(canvas)
     cx = W // 2
 
-    draw_tracked(d, cx, 130, spec["kicker"].upper(), font(24), GOLD, 6)
-    centered(d, cx, 182, spec["title"], serif(96, "Regular"), IVORY)
-    centered(d, cx, 305, spec["title_italic"], serif(52, "Regular", italic=True), GOLD)
-    d.line([(cx - 60, 402), (cx + 60, 402)], fill=GOLD, width=2)
+    top = 0
+    if spec.get("rf_badge", True):  # ReadersFusion badge, centred, as on the site graphics
+        bh = 80
+        bw = rf_badge(Image.new("RGBA", (W, 200)), 0, 0, bh)
+        rf_badge(canvas, int(cx - bw / 2), 108, bh)
+        top = 92
+    d = ImageDraw.Draw(canvas)
+    draw_tracked(d, cx, 130 + top, spec["kicker"].upper(), font(24), GOLD, 6)
+    centered(d, cx, 176 + top, spec["title"], serif(92, "Regular"), IVORY)
+    centered(d, cx, 292 + top, spec["title_italic"], serif(50, "Regular", italic=True), GOLD)
+    d.line([(cx - 60, 384 + top), (cx + 60, 384 + top)], fill=GOLD, width=2)
 
     people = spec["people"]
     rows = [people[:3], people[3:]]
-    tw, th, gap = 286, 330, 30
-    y = 446
+    tw, gap = 270, 28
+    th = 262 if spec.get("cards") else 330
+    y = 420 + top
     for row in rows:
         total = tw * len(row) + gap * (len(row) - 1)
         x = cx - total // 2
@@ -69,14 +77,35 @@ def render_story(a, spec, path):
                 img = img.crop((int(l * img.width), int(t * img.height), int(r * img.width), int(b * img.height)))
             _tile(canvas, img, (x, y, x + tw, y + th), p["name"], p["tag"], p.get("focus", 0.22))
             x += tw + gap
-        y += th + 112
+        y += th + 104
     d = ImageDraw.Draw(canvas)
 
-    y += 4
-    centered(d, cx, y, spec["teaser"], serif(40, "Regular", italic=True), IVORY)
-    y += 96
+    if spec.get("cards"):
+        # prize cards: some revealed, some kept as a surprise
+        cards = spec["cards"]
+        cw, ch, cg = 300, 150, 18
+        x = cx - (cw * len(cards) + cg * (len(cards) - 1)) // 2
+        for c in cards:
+            secret = c.get("secret")
+            d.rounded_rectangle([x, y, x + cw, y + ch], 18, fill=(28, 24, 36) if not secret else (44, 30, 20),
+                                outline=GOLD, width=2)
+            big = c["big"]
+            bf = serif(64 if not secret else 84, "Bold")
+            while d.textlength(big, font=bf) > cw - 30:
+                bf = serif(bf.size - 4, "Bold")
+            bb = bf.getbbox(big)
+            d.text((x + cw / 2 - d.textlength(big, font=bf) / 2, y + 62 - (bb[1] + bb[3]) / 2), big, font=bf,
+                   fill=GOLD if secret else IVORY)
+            draw_tracked(d, x + cw / 2, y + 108, c["small"].upper(), font(18), GOLD if not secret else IVORY, 3)
+            x += cw + cg
+        y += ch + 36
+    elif spec.get("teaser"):
+        y += 4
+        centered(d, cx, y, spec["teaser"], serif(40, "Regular", italic=True), IVORY)
+        y += 96
+
     centered(d, cx, y, spec["cta"], font(44), (255, 255, 255))
-    draw_tracked(d, cx, y + 66, spec.get("cta_sub", "Tap the link below").upper() + "  ↓", font(24), GOLD, 5)
+    draw_tracked(d, cx, y + 64, spec.get("cta_sub", "Tap the link below").upper() + "  ↓", font(24), GOLD, 5)
     if y + 110 > H - 360:
         print(f"warning: text runs into the sticker zone (ends at {y + 110})")
     canvas.convert("RGB").save(path, "JPEG", quality=94)

@@ -61,12 +61,27 @@
     }
   ],
   "teaser": "The cash. The record deal. And a brand-new prize.",
-  "cta": "See everything the winner gets",
+  "cta": "Reveal the surprise prize",
   "cta_sub": "Tap the link below",
   "caption": "One of these five wins The Voice tonight, and $100,000 is only the beginning.",
   "hashtags": [
     "TheVoice",
     "TheVoiceFinale",
     "readersfusion"
+  ],
+  "cards": [
+    {
+      "big": "$100,000",
+      "small": "Cash prize"
+    },
+    {
+      "big": "Record deal",
+      "small": "With which label?"
+    },
+    {
+      "big": "?",
+      "small": "New this season",
+      "secret": true
+    }
   ]
 }
