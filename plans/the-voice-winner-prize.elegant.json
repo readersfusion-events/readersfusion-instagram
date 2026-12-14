@@ -1,0 +1,72 @@
+{
+  "slug": "the-voice-winner-prize",
+  "kicker": "The Voice · Season 30 · Finale tonight",
+  "title": "What the winner gets",
+  "title_italic": "$100,000 is only the beginning",
+  "people": [
+    {
+      "image": 1,
+      "name": "Joe Henley",
+      "tag": "Team Riley",
+      "crop": [
+        0.08,
+        0.08,
+        0.92,
+        0.62
+      ]
+    },
+    {
+      "image": 2,
+      "name": "Koumba Diallo",
+      "tag": "Team Kelly",
+      "crop": [
+        0.22,
+        0.18,
+        0.82,
+        0.6
+      ]
+    },
+    {
+      "image": 3,
+      "name": "Mia Knight",
+      "tag": "Team Queen",
+      "crop": [
+        0.1,
+        0.1,
+        0.9,
+        0.66
+      ]
+    },
+    {
+      "image": 4,
+      "name": "Connor Closs",
+      "tag": "Team Adam",
+      "crop": [
+        0.1,
+        0.1,
+        0.9,
+        0.66
+      ]
+    },
+    {
+      "image": 5,
+      "name": "Kyle Davis",
+      "tag": "Team Kelly",
+      "crop": [
+        0.1,
+        0.12,
+        0.9,
+        0.68
+      ]
+    }
+  ],
+  "teaser": "The cash. The record deal. And a brand-new prize.",
+  "cta": "See everything the winner gets",
+  "cta_sub": "Tap the link below",
+  "caption": "One of these five wins The Voice tonight, and $100,000 is only the beginning.",
+  "hashtags": [
+    "TheVoice",
+    "TheVoiceFinale",
+    "readersfusion"
+  ]
+}
