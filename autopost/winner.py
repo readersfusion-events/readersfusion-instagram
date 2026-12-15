@@ -34,8 +34,12 @@ GOLD = (236, 184, 52)
 CONFETTI = [(255, 204, 48), (232, 64, 96), (80, 200, 230), (255, 255, 255), (150, 90, 230), (255, 140, 60)]
 
 
-def _bg(size, seed=4):
+BG_STOPS = ((112, 18, 58), (92, 30, 120), (182, 122, 26))
+
+
+def _bg(size, seed=4, stops=None):
     W, H = size
+    c0, c1, c2 = stops or BG_STOPS
     base = Image.new("RGB", size)
     px = base.load()
     for y in range(H):
@@ -43,10 +47,10 @@ def _bg(size, seed=4):
             t = min(1.0, max(0.0, (x / W) * 0.75 + (y / H) * 0.25))
             if t < 0.5:
                 k = t / 0.5
-                c = [int(a + (b - a) * k) for a, b in zip((112, 18, 58), (92, 30, 120))]
+                c = [int(a + (b - a) * k) for a, b in zip(c0, c1)]
             else:
                 k = (t - 0.5) / 0.5
-                c = [int(a + (b - a) * k) for a, b in zip((92, 30, 120), (182, 122, 26))]
+                c = [int(a + (b - a) * k) for a, b in zip(c1, c2)]
             px[x, y] = tuple(c)
     canvas = base.convert("RGBA")
     # sun rays from the photo's side
@@ -124,15 +128,24 @@ def _badge_centered(canvas, cx, y, h):
     return bw
 
 
+def _stops(spec):
+    p = spec.get("palette", {}).get("bg")
+    return tuple(tuple(c) for c in p) if p else None
+
+
+def _shout_color(spec):
+    return tuple(spec.get("palette", {}).get("shout", YELLOW))
+
+
 def render_post(spec, img, path):
     W, H = POST_SIZE
     cx = W // 2
-    canvas = _bg(POST_SIZE)
+    canvas = _bg(POST_SIZE, stops=_stops(spec))
     d = ImageDraw.Draw(canvas)
     _pill(d, cx, 46, spec["pill"].upper(), 30)
     _photo(canvas, img, (cx - 250, 150, cx + 250, 725), spec["image"].get("crop"), spec["image"].get("focus", 0.2))
     y = _shout(canvas, cx, 752, spec["name"], 112, CREAM, W - 100) + 8
-    y = _shout(canvas, cx, y, spec["shout"], 150, YELLOW, W - 100) + 18
+    y = _shout(canvas, cx, y, spec["shout"], 150, _shout_color(spec), W - 100) + 18
     d = ImageDraw.Draw(canvas)
     sf = font(32)
     d.text((cx - d.textlength(spec["sub"], font=sf) / 2, y), spec["sub"], font=sf, fill=(255, 255, 255))
@@ -157,13 +170,13 @@ def render_post(spec, img, path):
 def render_story(spec, img, path):
     W, H = TALL_SIZE
     cx = W // 2
-    canvas = _bg(TALL_SIZE, seed=9)
+    canvas = _bg(TALL_SIZE, seed=9, stops=_stops(spec))
     _badge_centered(canvas, cx, 110, 84)
     d = ImageDraw.Draw(canvas)
     _pill(d, cx, 226, spec["pill"].upper(), 32)
     _photo(canvas, img, (cx - 270, 340, cx + 270, 990), spec["image"].get("crop"), spec["image"].get("focus", 0.2))
     y = _shout(canvas, cx, 1020, spec["name"], 120, CREAM, W - 100) + 8
-    y = _shout(canvas, cx, y, spec["shout"], 168, YELLOW, W - 100) + 20
+    y = _shout(canvas, cx, y, spec["shout"], 168, _shout_color(spec), W - 100) + 20
     d = ImageDraw.Draw(canvas)
     sf = font(34)
     d.text((cx - d.textlength(spec["sub"], font=sf) / 2, y), spec["sub"], font=sf, fill=(255, 255, 255))
