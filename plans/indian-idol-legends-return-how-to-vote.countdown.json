@@ -25,5 +25,68 @@
     "readersfusion"
   ],
   "story_cta": "How to vote before Sunday",
-  "story_cta_sub": "Tap the link below"
+  "story_cta_sub": "Tap the link below",
+  "bg_photos": [
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/10/indian-idol-legends-return-jodi-salman-danish-card.jpg",
+      "crop": [
+        0.0,
+        0.365,
+        1.0,
+        0.92
+      ],
+      "focus": 0.3
+    },
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/10/indian-idol-legends-return-jodi-anshika-rishi-card.jpg",
+      "crop": [
+        0.0,
+        0.365,
+        1.0,
+        0.92
+      ],
+      "focus": 0.3
+    },
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/10/indian-idol-legends-return-jodi-devender-mayuri-card.jpg",
+      "crop": [
+        0.0,
+        0.365,
+        1.0,
+        0.92
+      ],
+      "focus": 0.3
+    },
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/10/indian-idol-legends-return-jodi-ashish-sayli-card.jpg",
+      "crop": [
+        0.0,
+        0.365,
+        1.0,
+        0.92
+      ],
+      "focus": 0.3
+    },
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/10/indian-idol-legends-return-jodi-manraj-manasi-card.jpg",
+      "crop": [
+        0.0,
+        0.365,
+        1.0,
+        0.92
+      ],
+      "focus": 0.3
+    },
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/10/indian-idol-legends-return-jodi-tanishk-myscmme-card.jpg",
+      "crop": [
+        0.0,
+        0.365,
+        1.0,
+        0.92
+      ],
+      "focus": 0.3
+    }
+  ],
+  "bg_opacity": 0.16
 }

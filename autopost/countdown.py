@@ -135,6 +135,30 @@ def render_post(spec, path):
     canvas.convert("RGB").save(path, "JPEG", quality=94)
 
 
+def _photo_wash(canvas, photos, opacity):
+    """Contestant photos as a faint full-bleed grid behind everything (2 columns x 3 rows)."""
+    from .creatives import cover, load_image
+    W, H = canvas.size
+    cols = 2
+    rows = (len(photos) + cols - 1) // cols
+    cw, ch = W // cols, H // rows
+    layer = Image.new("RGB", canvas.size, (0, 0, 0))
+    for i, p in enumerate(photos):
+        img = load_image(p["url"])
+        if p.get("crop"):
+            l, t, r, b = p["crop"]
+            img = img.crop((int(l * img.width), int(t * img.height), int(r * img.width), int(b * img.height)))
+        layer.paste(cover(img, (cw, ch), p.get("focus", 0.3)), ((i % cols) * cw, (i // cols) * ch))
+    layer = layer.filter(ImageFilter.GaussianBlur(2.5))
+    layer = layer.convert("L").convert("RGBA")  # monochrome, so the stage colours stay in charge
+    layer.putalpha(int(255 * opacity))
+    canvas.alpha_composite(layer)
+    # keep the centre (ring + text) calm
+    calm = Image.new("L", canvas.size, 0)
+    ImageDraw.Draw(calm).ellipse([-W * 0.2, H * 0.08, W * 1.2, H * 0.78], fill=150)
+    canvas.paste(Image.new("RGBA", canvas.size, (14, 12, 34, 255)), (0, 0), calm.filter(ImageFilter.GaussianBlur(120)))
+
+
 def render_story(spec, path):
     """9:16 version: badge on top, bigger ring, CTA, bottom ~380px left clear for the link sticker."""
     from .creatives import TALL_SIZE
@@ -145,6 +169,8 @@ def render_story(spec, path):
     accent = tuple(col.get("accent", (64, 214, 214)))
     accent2 = tuple(col.get("accent2", (168, 92, 255)))
     canvas = _stage(TALL_SIZE, bg, accent, accent2)
+    if spec.get("bg_photos"):
+        _photo_wash(canvas, spec["bg_photos"], spec.get("bg_opacity", 0.2))
     bh = 80
     bw = rf_badge(Image.new("RGBA", (W, 300)), 0, 0, bh)
     rf_badge(canvas, int(cx - bw / 2), 110, bh)
