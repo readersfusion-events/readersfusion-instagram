@@ -1,0 +1,403 @@
+{
+  "slug": "survivor-51-winner-prediction",
+  "voice": "am_michael",
+  "speed": 1.07,
+  "music": "/tmp/claude-0/s/268792513959/scratchpad/freepd/dl/Desert Fox.mp3",
+  "img_base": "https://www.readersfusion.com/wp-content/uploads/2026/",
+  "images": {
+    "group": "10/survivor-51-cast-group-photo.jpg",
+    "final5": "12/survivor-51-finale-time-final-five.jpg",
+    "sharonda": "10/survivor-51-sharonda-cox-poster.jpg",
+    "jelly": "10/survivor-51-jelly-loblack-poster.jpg",
+    "mike": "10/survivor-51-mike-pinsky-poster.jpg",
+    "devin": "10/survivor-51-devin-way-poster.jpg",
+    "eric": "10/survivor-51-eric-macksoud-poster.jpg",
+    "cristian": "10/survivor-51-cristian-chavez-poster.jpg",
+    "maggie": "10/survivor-51-maggie-nestor-poster.jpg",
+    "kristin": "10/survivor-51-kristin-flickinger-poster.jpg",
+    "lewis": "10/survivor-51-lewis-kelly-poster.jpg",
+    "thien": "10/survivor-51-thien-an-nguyen-poster.jpg"
+  },
+  "people": {
+    "sharonda": "Sharonda",
+    "jelly": "Jelly",
+    "mike": "Mike",
+    "devin": "Devin",
+    "eric": "Eric",
+    "cristian": "Cristian",
+    "maggie": "Maggie",
+    "kristin": "Kristin",
+    "lewis": "Lewis",
+    "thien": "Thien An"
+  },
+  "beats": [
+    {
+      "chapter": "Intro",
+      "section": "SURVIVOR 51 · FINALE PREDICTION",
+      "text": "Five castaways left. One million dollars. And on Wednesday night, one of them becomes the Sole Survivor of Survivor 51.",
+      "visual": {
+        "type": "title",
+        "headline": "WHO WINS SURVIVOR 51?",
+        "faces": [
+          "sharonda",
+          "jelly",
+          "mike",
+          "devin",
+          "eric"
+        ]
+      }
+    },
+    {
+      "section": "SURVIVOR 51 · FINALE PREDICTION",
+      "text": "So who takes it? In the next few minutes, we'll give you our pick to win, the player who wins if our pick falls, and the dark horse who could wreck everyone's plans. Let's go.",
+      "visual": {
+        "type": "title",
+        "headline": "OUR PICK · PLAN B · DARK HORSE",
+        "faces": [
+          "sharonda",
+          "jelly",
+          "mike"
+        ]
+      }
+    },
+    {
+      "chapter": "What is Survivor?",
+      "section": "HOW SURVIVOR WORKS",
+      "text": "If you're new to the show, here's how Survivor works. A group of strangers is dropped on an island, this season in Fiji's Mamanuca Islands, and split into tribes. This time, Toka and Savu.",
+      "visual": {
+        "type": "photo",
+        "image": "group",
+        "headline": "Strangers. One island. One winner.",
+        "sub": "Mamanuca Islands, Fiji · Toka vs Savu"
+      }
+    },
+    {
+      "section": "HOW SURVIVOR WORKS",
+      "text": "They compete in challenges for food and safety, they build alliances, and every few days, someone is voted out at Tribal Council.",
+      "visual": {
+        "type": "photo",
+        "image": "group",
+        "focus": 0.7,
+        "headline": "Challenges. Alliances. Tribal Council.",
+        "sub": "Every few days, someone is voted out"
+      }
+    },
+    {
+      "section": "HOW SURVIVOR WORKS",
+      "text": "And here's the twist that makes it so addictive. Late in the game, the players who get voted out become the jury, and at the very end, they vote for the winner. So you can't just survive. You have to win them over.",
+      "visual": {
+        "type": "stat",
+        "kicker": "THE TWIST",
+        "big": "THE JURY DECIDES",
+        "label": "Voted-out players pick the winner",
+        "faces": [
+          "kristin",
+          "lewis",
+          "maggie",
+          "cristian",
+          "thien"
+        ]
+      }
+    },
+    {
+      "chapter": "How the season went",
+      "section": "THE SEASON SO FAR",
+      "text": "And this season delivered. In Episode 8, Jelly Loblack played her hidden immunity idol for herself and Devin. It cancelled almost every vote that night, and Kristin and Kilby went to the jury as a pair.",
+      "visual": {
+        "type": "card",
+        "person": "jelly",
+        "kicker": "EPISODE 8",
+        "big": "THE IDOL PLAY",
+        "bullets": [
+          "Jelly plays her idol for herself + Devin",
+          "Almost every vote cancelled",
+          "Kristin and Kilby out together"
+        ]
+      }
+    },
+    {
+      "section": "THE SEASON SO FAR",
+      "text": "In Episode 9, Lewis Kelly took the coin flip for a shot at two million dollars, and called it wrong. So the prize stays at one million.",
+      "visual": {
+        "type": "card",
+        "person": "lewis",
+        "kicker": "EPISODE 9 · THE COIN FLIP",
+        "big": "$2M → $1M",
+        "bullets": [
+          "Lewis called the coin flip wrong",
+          "The extra million rolls over to next season"
+        ]
+      }
+    },
+    {
+      "section": "THE SEASON SO FAR",
+      "text": "Episode 10 belonged to Sharonda Cox. She told Mike that Maggie wanted him gone, let him make the call, and Maggie went home, seven, one, one.",
+      "visual": {
+        "type": "card",
+        "person": "maggie",
+        "kicker": "EPISODE 10",
+        "big": "7-1-1",
+        "bullets": [
+          "Sharonda brings Mike over",
+          "Maggie voted out at the double Tribal"
+        ]
+      }
+    },
+    {
+      "section": "THE SEASON SO FAR",
+      "text": "Then in Episode 11, Sharonda came back from Exile Island with Safety Without Choice, won immunity, and used the advantage on Devin. With Devin gone from Tribal, Cristian Chavez went home four to two, with an idol still in his pocket.",
+      "visual": {
+        "type": "card",
+        "person": "cristian",
+        "kicker": "EPISODE 11 · BLINDSIDE",
+        "big": "4-2",
+        "bullets": [
+          "Sharonda wins immunity",
+          "Uses Safety Without Choice on Devin",
+          "Cristian out with an idol in his pocket"
+        ]
+      }
+    },
+    {
+      "section": "THE SEASON SO FAR",
+      "text": "And in Episode 12, Devin pushed to vote out Eric. Jelly and Sharonda said no. Mike won immunity, and Thien An Nguyen left four to two, as the seventh member of the jury.",
+      "visual": {
+        "type": "card",
+        "person": "thien",
+        "kicker": "EPISODE 12",
+        "big": "JUROR #7",
+        "bullets": [
+          "Devin's plan to vote out Eric fails",
+          "Mike wins immunity",
+          "Thien An out, 4-2"
+        ]
+      }
+    },
+    {
+      "chapter": "The final five",
+      "section": "THE FINAL FIVE",
+      "text": "That leaves our final five. Sharonda, Jelly, Mike, Devin and Eric. Here's how we rank them.",
+      "visual": {
+        "type": "list",
+        "people": [
+          "sharonda",
+          "jelly",
+          "mike",
+          "devin",
+          "eric"
+        ],
+        "labels": [
+          "Our pick",
+          "Plan B",
+          "Dark horse",
+          "Long shot",
+          "Long shot"
+        ]
+      }
+    },
+    {
+      "chapter": "Our pick: Sharonda Cox",
+      "section": "OUR PICK TO WIN",
+      "text": "Our pick to win Survivor 51 is Sharonda Cox. The 34-year-old OBGYN resident has run most of the votes since the merge, and she owns two individual immunity wins.",
+      "visual": {
+        "type": "card",
+        "person": "sharonda",
+        "kicker": "OUR PICK TO WIN",
+        "big": "SHARONDA COX",
+        "bullets": [
+          "34, OBGYN resident",
+          "Ran most post-merge votes",
+          "2 individual immunity wins"
+        ]
+      }
+    },
+    {
+      "section": "OUR PICK TO WIN",
+      "text": "Nobody has touched more of the late game. Kristin trusted her with a Tethered Idol at the merge. She brought Mike over, she blindsided Cristian, and when Devin wanted a personal vote against Eric, she pushed for a strategic one instead.",
+      "visual": {
+        "type": "card",
+        "person": "sharonda",
+        "kicker": "WHY SHARONDA",
+        "big": "THE RÉSUMÉ",
+        "bullets": [
+          "Kristin's Tethered Idol at the merge",
+          "Brought Mike over to cut Maggie",
+          "Blindsided Cristian",
+          "Chose strategy over Devin's grudge"
+        ]
+      }
+    },
+    {
+      "section": "OUR PICK TO WIN",
+      "text": "The risk? Maggie and Cristian both went home on plans she drove, and both are on the jury. She'll have to own those moves at Final Tribal Council. But if she makes the end, she has the strongest résumé of the five.",
+      "visual": {
+        "type": "stat",
+        "kicker": "THE RISK",
+        "big": "2 BITTER JURORS?",
+        "label": "Maggie and Cristian went home on her plans",
+        "faces": [
+          "maggie",
+          "cristian"
+        ]
+      }
+    },
+    {
+      "chapter": "If not Sharonda: Jelly Loblack",
+      "section": "IF NOT SHARONDA",
+      "text": "So what if Sharonda doesn't make it? Then our pick is Jelly Loblack. The 29-year-old sociology professor has been steering votes longer than anyone left in the game.",
+      "visual": {
+        "type": "card",
+        "person": "jelly",
+        "kicker": "IF NOT SHARONDA",
+        "big": "JELLY LOBLACK",
+        "bullets": [
+          "29, sociology professor",
+          "Steering votes longer than anyone left"
+        ]
+      }
+    },
+    {
+      "section": "IF NOT SHARONDA",
+      "text": "She made the season's biggest idol play, she talked Devin into handing over his extra vote, and she's voted with Sharonda all through the late game. The big question is whether the jury credits Jelly or Sharonda for those shared moves. If Sharonda goes, Jelly becomes the favorite.",
+      "visual": {
+        "type": "card",
+        "person": "jelly",
+        "kicker": "WHY JELLY",
+        "big": "THE FAVORITE IN WAITING",
+        "bullets": [
+          "The Episode 8 idol play",
+          "Got Devin's Extra Vote",
+          "Won the loved ones reward",
+          "Shares the late-game moves with Sharonda"
+        ]
+      }
+    },
+    {
+      "chapter": "The dark horse: Mike Pinsky",
+      "section": "THE DARK HORSE",
+      "text": "And then there's the dark horse, Mike Pinsky. He's won the most individual immunities this season, three, including Episode 12, when Devin had him lined up as the next target.",
+      "visual": {
+        "type": "card",
+        "person": "mike",
+        "kicker": "THE DARK HORSE",
+        "big": "3 IMMUNITY WINS",
+        "bullets": [
+          "32, baseball executive",
+          "Most individual wins this season",
+          "Episodes 7, 10 and 12"
+        ]
+      }
+    },
+    {
+      "section": "THE DARK HORSE",
+      "text": "His path is simple: keep winning. But juries tend to reward a challenge run only when it comes with real moves, so Mike likely needs that final immunity, and a strong case at Final Tribal.",
+      "visual": {
+        "type": "stat",
+        "kicker": "MIKE'S PATH",
+        "big": "WIN. WIN. WIN.",
+        "label": "He likely needs the final immunity",
+        "faces": [
+          "mike"
+        ]
+      }
+    },
+    {
+      "chapter": "Long shots: Devin and Eric",
+      "section": "THE LONG SHOTS",
+      "text": "Devin and Eric are our long shots. Devin has been close to the center all season, but the big moments kept going to his allies. Eric has survived more than he's steered. Either one would need a late immunity win and a killer Final Tribal speech.",
+      "visual": {
+        "type": "duo",
+        "people": [
+          "devin",
+          "eric"
+        ],
+        "kicker": "THE LONG SHOTS",
+        "labels": [
+          "Big moments went to his allies",
+          "Survived more than he steered"
+        ]
+      }
+    },
+    {
+      "chapter": "Finale: when to watch",
+      "section": "FANS AGREE",
+      "text": "And the fans? When Survivor asked on Instagram who people want to win, Sharonda's name came up the most, according to Entertainment Now. But remember, fans don't decide this. The jury does.",
+      "visual": {
+        "type": "stat",
+        "kicker": "THE FAN FAVORITE",
+        "big": "SHARONDA",
+        "label": "Fans don't decide it. The jury does.",
+        "faces": [
+          "sharonda"
+        ]
+      }
+    },
+    {
+      "section": "THE FINALE",
+      "text": "The three-hour finale airs Wednesday, December 16, at 8 p.m. Eastern and Pacific on CBS, and streams on Paramount Plus.",
+      "visual": {
+        "type": "title",
+        "headline": "WED, DEC 16 · 8 PM ET/PT",
+        "sub": "3-hour finale on CBS · streaming on Paramount+",
+        "faces": [
+          "sharonda",
+          "jelly",
+          "mike",
+          "devin",
+          "eric"
+        ]
+      }
+    },
+    {
+      "section": "YOUR PICK?",
+      "text": "So that's our call. Sharonda to win, Jelly if she falls, and Mike as the one who could steal it. These are our picks, not a forecast from CBS. Who's yours? Tell us in the comments, subscribe so you don't miss the result, and get the full breakdown at Readers Fusion dot com.",
+      "visual": {
+        "type": "title",
+        "headline": "WHO'S YOUR PICK?",
+        "sub": "Comment below · Full breakdown at readersfusion.com",
+        "faces": [
+          "sharonda",
+          "jelly",
+          "mike",
+          "devin",
+          "eric"
+        ]
+      }
+    }
+  ],
+  "thumbnail": {
+    "main": "sharonda",
+    "others": [
+      "jelly",
+      "mike"
+    ],
+    "lines": [
+      "WHO WINS",
+      "SURVIVOR 51?"
+    ],
+    "tag": "OUR PICK"
+  },
+  "youtube": {
+    "title": "Who Will Win Survivor 51? Our Winner Prediction + Final Five Ranked",
+    "description": "Who wins Survivor 51? Five castaways are left before the three-hour finale on Wednesday, December 16 at 8 p.m. ET/PT on CBS and Paramount+. We break down how the season went, from Jelly's Episode 8 idol play and Lewis's coin flip to Sharonda's Episode 11 blindside of Cristian, then rank the final five: our pick to win, who wins if our pick falls, and the dark horse who could steal it.\n\nThese are our own picks based on how the season has played out, not a forecast from CBS.\n\nFull prediction and every stat: https://www.readersfusion.com/entertainment/who-will-win-survivor-51-winner-prediction/",
+    "footer": "Who's your pick: Sharonda, Jelly, Mike, Devin or Eric? Tell us in the comments.\n\nPhotos: CBS cast portraits and press images, via ReadersFusion. Music: FreePD (public domain).\nThis video is not affiliated with CBS or Survivor.\n\n#Survivor #Survivor51 #SurvivorFinale",
+    "tags": [
+      "Survivor 51",
+      "Survivor",
+      "Survivor finale",
+      "Survivor 51 winner",
+      "Survivor 51 prediction",
+      "who will win Survivor 51",
+      "Sharonda Cox",
+      "Jelly Loblack",
+      "Mike Pinsky",
+      "Devin Way",
+      "Eric Macksoud",
+      "CBS",
+      "Paramount Plus",
+      "Jeff Probst",
+      "reality TV",
+      "ReadersFusion"
+    ]
+  }
+}
