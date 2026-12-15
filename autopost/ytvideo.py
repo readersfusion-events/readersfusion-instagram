@@ -1,7 +1,7 @@
 """YouTube explainer video (16:9) from a beat script: free neural voiceover (Kokoro, offline), one designed frame
 per beat with a slow push-in, music bed, burned-in-free captions (.srt), chapters and a thumbnail.
 
-Spec: see plans/*.video.json. Each beat = {"text": narration, "visual": {...}, "section": "...", "chapter": "..."}.
+Spec: see plans/*.video.json. Each beat = {"text": narration (captions), "say": optional respelling for the voice, "visual": {...}, "section": "...", "chapter": "..."}.
 Visual types: title, photo, card, stat, list, duo.
 
 Usage: python -m autopost.ytvideo <spec.json> [out_dir]
@@ -211,7 +211,7 @@ def tts(spec, beats, workdir):
     for i, b in enumerate(beats):
         path = os.path.join(workdir, f"vo_{i:02d}.wav")
         if not os.path.exists(path):
-            samples, sr = k.create(b["text"], voice=spec.get("voice", "am_michael"), speed=spec.get("speed", 1.05),
+            samples, sr = k.create(b.get("say", b["text"]), voice=spec.get("voice", "am_michael"), speed=spec.get("speed", 1.05),
                                    lang="en-us")
             pad = np.zeros(int(sr * GAP), dtype=samples.dtype)
             sf.write(path, np.concatenate([samples, pad]), sr)
