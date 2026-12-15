@@ -24,8 +24,8 @@
     "TanishkShukla",
     "readersfusion"
   ],
-  "story_cta": "How to vote before Sunday",
-  "story_cta_sub": "Tap the link below",
+  "story_cta": "How to Vote",
+  "story_cta_sub": "Follow the page for regular updates",
   "bg_photos": [
     {
       "url": "https://www.readersfusion.com/wp-content/uploads/2026/10/indian-idol-legends-return-jodi-salman-danish-card.jpg",
@@ -88,5 +88,6 @@
       "focus": 0.3
     }
   ],
-  "bg_opacity": 0.16
+  "bg_opacity": 0.16,
+  "story_cta_arrow": false
 }

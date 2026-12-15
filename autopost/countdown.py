@@ -200,7 +200,7 @@ def render_story(spec, path):
     cta = spec.get("story_cta", "How to vote before Sunday")
     cf = font(48)
     d.text((cx - d.textlength(cta, font=cf) / 2, 1300), cta, font=cf, fill=WHITE)
-    sub = spec.get("story_cta_sub", "Tap the link below") + "  ↓"
+    sub = spec.get("story_cta_sub", "Tap the link below") + ("  ↓" if spec.get("story_cta_arrow", True) else "")
     sf = font(36, False)
     d.text((cx - d.textlength(sub, font=sf) / 2, 1368), sub, font=sf, fill=accent)
     canvas.convert("RGB").save(path, "JPEG", quality=94)
