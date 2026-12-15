@@ -13,7 +13,7 @@ Spec (JSON):
   "colors": {"bg": [14, 12, 34], "accent": [64, 214, 214], "accent2": [168, 92, 255]},
   "caption": "...", "hashtags": [...]
 }
-Usage: python -m autopost.countdown <spec.json> [out_dir]  ->  post.jpg, caption.txt
+Usage: python -m autopost.countdown <spec.json> [out_dir]  ->  post.jpg, story.jpg, caption.txt
 """
 import json
 import math
@@ -135,11 +135,57 @@ def render_post(spec, path):
     canvas.convert("RGB").save(path, "JPEG", quality=94)
 
 
+def render_story(spec, path):
+    """9:16 version: badge on top, bigger ring, CTA, bottom ~380px left clear for the link sticker."""
+    from .creatives import TALL_SIZE
+    W, H = TALL_SIZE
+    cx = W // 2
+    col = spec.get("colors", {})
+    bg = tuple(col.get("bg", (14, 12, 34)))
+    accent = tuple(col.get("accent", (64, 214, 214)))
+    accent2 = tuple(col.get("accent2", (168, 92, 255)))
+    canvas = _stage(TALL_SIZE, bg, accent, accent2)
+    bh = 80
+    bw = rf_badge(Image.new("RGBA", (W, 300)), 0, 0, bh)
+    rf_badge(canvas, int(cx - bw / 2), 110, bh)
+    d = ImageDraw.Draw(canvas)
+
+    draw_tracked(d, cx, 236, spec["kicker"].upper(), font(28), RF_CREAM, 6)
+    hf = font(84)
+    while d.textlength(spec["headline"], font=hf) > W - 100:
+        hf = font(hf.size - 2)
+    d.text((cx - d.textlength(spec["headline"], font=hf) / 2, 290), spec["headline"], font=hf, fill=WHITE)
+    pf = font(34)
+    pw = d.textlength(spec["date_pill"], font=pf) + 64
+    d.rounded_rectangle([cx - pw / 2, 412, cx + pw / 2, 480], radius=34, fill=accent)
+    d.text((cx - pw / 2 + 32, 427), spec["date_pill"], font=pf, fill=bg)
+
+    cy, r = 830, 285
+    _ring(canvas, cx, cy, r, accent, accent2)
+    d = ImageDraw.Draw(canvas)
+    nf = font(320)
+    bb = nf.getbbox(spec["number"])
+    d.text((cx - (bb[0] + bb[2]) / 2, cy - 74 - (bb[1] + bb[3]) / 2), spec["number"], font=nf, fill=WHITE)
+    draw_tracked(d, cx, cy + 98, spec["unit"].upper(), font(52), accent, 14)
+    draw_tracked(d, cx, cy + 170, spec["under"].upper(), font(24), RF_CREAM, 6)
+
+    lf = font(38, False)
+    d.text((cx - d.textlength(spec["line"], font=lf) / 2, 1205), spec["line"], font=lf, fill=RF_CREAM)
+    cta = spec.get("story_cta", "How to vote before Sunday")
+    cf = font(48)
+    d.text((cx - d.textlength(cta, font=cf) / 2, 1300), cta, font=cf, fill=WHITE)
+    sub = spec.get("story_cta_sub", "Tap the link below") + "  ↓"
+    sf = font(36, False)
+    d.text((cx - d.textlength(sub, font=sf) / 2, 1368), sub, font=sf, fill=accent)
+    canvas.convert("RGB").save(path, "JPEG", quality=94)
+
+
 def build(spec_path, out_dir="ready"):
     spec = json.load(open(spec_path))
     out = os.path.join(out_dir, "countdown-" + spec["slug"])
     os.makedirs(out, exist_ok=True)
     render_post(spec, os.path.join(out, "post.jpg"))
+    render_story(spec, os.path.join(out, "story.jpg"))
     tags = " ".join("#" + t.lstrip("#") for t in spec.get("hashtags", []))
     with open(os.path.join(out, "caption.txt"), "w") as fh:
         fh.write(spec["caption"] + ("\n.\n" + tags if tags else ""))
