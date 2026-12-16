@@ -1,0 +1,57 @@
+{
+  "slug": "avengers-doomsday-reviews",
+  "kicker": "Avengers: Doomsday · The reviews are in",
+  "headline": "Critics are split.",
+  "bars_label": "Rotten Tomatoes · critics score",
+  "bars": [
+    {
+      "name": "Doomsday",
+      "value": 50,
+      "highlight": true
+    },
+    {
+      "name": "Infinity War",
+      "value": 85
+    },
+    {
+      "name": "Endgame",
+      "value": 94
+    }
+  ],
+  "teaser": "But critics agree on one thing…",
+  "pill": "What critics say · link in bio",
+  "caption": "The Avengers: Doomsday reviews are in… and critics are SPLIT 😬\n\n🍅 Rotten Tomatoes: 50% (106 reviews)\n📊 Metacritic: 41, \"mixed or average\"\n\nFor comparison, Endgame sits at 94% and Infinity War at 85%.\n\nSome critics call it Marvel's boldest since Endgame. One calls it the worst Marvel film ever 👀 But there's one thing almost all of them agree on…\n\nWhat critics are saying, the runtime and whether it's worth seeing (no spoilers): link in bio.\n\n🇬🇧 In UK cinemas now · 🇺🇸 US release Friday, Dec 18\n\nAre you still seeing it opening weekend? 👇",
+  "hashtags": [
+    "AvengersDoomsday",
+    "Avengers",
+    "Marvel",
+    "MCU",
+    "DoctorDoom",
+    "RobertDowneyJr",
+    "ChrisHemsworth",
+    "PedroPascal",
+    "FlorencePugh",
+    "RottenTomatoes",
+    "MovieReviews",
+    "readersfusion"
+  ],
+  "photo_height": 760,
+  "photos": [
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/11/dunesday-downey.jpg",
+      "focus": 0.2
+    },
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/11/dunesday-hemsworth.jpg",
+      "focus": 0.2
+    },
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/11/dunesday-pascal.jpg",
+      "focus": 0.2
+    },
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/11/dunesday-pugh.jpg",
+      "focus": 0.2
+    }
+  ]
+}
