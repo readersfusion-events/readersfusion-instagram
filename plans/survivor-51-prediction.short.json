@@ -1,0 +1,126 @@
+{
+  "voice": "am_michael",
+  "img_base": "https://www.readersfusion.com/wp-content/uploads/2026/",
+  "images": {
+    "group": "10/survivor-51-cast-group-photo.jpg",
+    "final5": "12/survivor-51-finale-time-final-five.jpg",
+    "sharonda": "10/survivor-51-sharonda-cox-poster.jpg",
+    "jelly": "10/survivor-51-jelly-loblack-poster.jpg",
+    "mike": "10/survivor-51-mike-pinsky-poster.jpg",
+    "devin": "10/survivor-51-devin-way-poster.jpg",
+    "eric": "10/survivor-51-eric-macksoud-poster.jpg",
+    "cristian": "10/survivor-51-cristian-chavez-poster.jpg",
+    "maggie": "10/survivor-51-maggie-nestor-poster.jpg",
+    "kristin": "10/survivor-51-kristin-flickinger-poster.jpg",
+    "lewis": "10/survivor-51-lewis-kelly-poster.jpg",
+    "thien": "10/survivor-51-thien-an-nguyen-poster.jpg"
+  },
+  "people": {
+    "sharonda": "Sharonda",
+    "jelly": "Jelly",
+    "mike": "Mike",
+    "devin": "Devin",
+    "eric": "Eric",
+    "cristian": "Cristian",
+    "maggie": "Maggie",
+    "kristin": "Kristin",
+    "lewis": "Lewis",
+    "thien": "Thien An"
+  },
+  "music": "/tmp/claude-0/s/268792513959/scratchpad/freepd/dl/Desert Fox.mp3",
+  "slug": "survivor-51-winner-prediction",
+  "format": "short",
+  "speed": 1.12,
+  "beats": [
+    {
+      "section": "FINALE TONIGHT",
+      "text": "The Survivor 51 finale is tonight. Five players. One million dollars. Here's who wins.",
+      "visual": {
+        "type": "title",
+        "headline": "WHO WINS SURVIVOR 51?",
+        "faces": [
+          "sharonda",
+          "jelly",
+          "mike",
+          "devin",
+          "eric"
+        ]
+      }
+    },
+    {
+      "section": "OUR PICK",
+      "text": "Our pick: Sharonda Cox. She's run most of the votes since the merge, brought Mike over to cut Maggie, and blindsided Cristian with an idol still in his pocket.",
+      "visual": {
+        "type": "card",
+        "person": "sharonda",
+        "kicker": "OUR PICK TO WIN",
+        "big": "SHARONDA COX"
+      }
+    },
+    {
+      "section": "THE RISK",
+      "text": "The risk? Maggie and Cristian are both on the jury, and she's the one who sent them there.",
+      "visual": {
+        "type": "stat",
+        "kicker": "THE RISK",
+        "big": "2 BITTER JURORS?",
+        "label": "Maggie and Cristian",
+        "faces": [
+          "maggie",
+          "cristian"
+        ]
+      }
+    },
+    {
+      "section": "PLAN B",
+      "text": "If Sharonda falls, it's Jelly Loblack. Her Episode 8 idol play was the move of the season.",
+      "visual": {
+        "type": "card",
+        "person": "jelly",
+        "kicker": "IF NOT SHARONDA",
+        "big": "JELLY LOBLACK"
+      }
+    },
+    {
+      "section": "DARK HORSE",
+      "text": "And the dark horse? Mike Pinsky. Three immunity wins. If he takes the last one, watch out.",
+      "visual": {
+        "type": "card",
+        "person": "mike",
+        "kicker": "THE DARK HORSE",
+        "big": "3 IMMUNITY WINS"
+      }
+    },
+    {
+      "section": "YOUR PICK?",
+      "text": "Finale tonight, 8 p.m. on CBS. Who's your pick? Comment below, and follow for the result.",
+      "visual": {
+        "type": "title",
+        "headline": "WHO'S YOUR PICK?",
+        "sub": "Finale tonight · 8 PM ET/PT · CBS",
+        "faces": [
+          "sharonda",
+          "jelly",
+          "mike",
+          "devin",
+          "eric"
+        ]
+      }
+    }
+  ],
+  "youtube": {
+    "title": "Who Wins Survivor 51? Our Pick for Tonight's Finale #Survivor #Survivor51 #Shorts",
+    "description": "Five players, one million dollars. Our pick to win Survivor 51, who wins if she falls, and the dark horse to watch in tonight's finale (8 p.m. ET/PT on CBS and Paramount+).\n\nOur own picks, not a forecast from CBS. Full breakdown: https://www.readersfusion.com/entertainment/who-will-win-survivor-51-winner-prediction/\n\n#Survivor #Survivor51 #SurvivorFinale #Shorts",
+    "tags": [
+      "Survivor 51",
+      "Survivor finale",
+      "Survivor 51 winner",
+      "Sharonda Cox",
+      "Jelly Loblack",
+      "Mike Pinsky",
+      "CBS",
+      "Shorts",
+      "ReadersFusion"
+    ]
+  }
+}
