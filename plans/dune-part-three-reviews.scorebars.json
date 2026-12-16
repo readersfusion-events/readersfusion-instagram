@@ -1,0 +1,67 @@
+{
+  "slug": "dune-part-three-reviews",
+  "photos": [
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/12/d3-chalamet.jpg",
+      "focus": 0.2
+    },
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/12/d3-zendaya.jpg",
+      "focus": 0.2
+    },
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/12/d3-pugh.jpg",
+      "focus": 0.2
+    },
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/12/d3-pattinson.jpg",
+      "focus": 0.2
+    }
+  ],
+  "photo_height": 760,
+  "kicker": "Dunesday · Both open Dec 18",
+  "headline": "Critics picked a side.",
+  "bars_label": "Rotten Tomatoes · critics score",
+  "bars": [
+    {
+      "name": "Dune: Part 3",
+      "value": 78,
+      "highlight": true
+    },
+    {
+      "name": "Doomsday",
+      "value": 50
+    }
+  ],
+  "teaser": "But it's the lowest-rated Dune yet…",
+  "pill": "What critics say · link in bio",
+  "colors": {
+    "bg": [
+      26,
+      18,
+      12
+    ],
+    "accent": [
+      236,
+      168,
+      72
+    ]
+  },
+  "caption": "Dunesday verdict: critics have picked a side 🏜️⚔️\n\nBoth open Friday, December 18, and the reviews aren't close:\n🏜️ Dune: Part Three: 78% on Rotten Tomatoes (203 reviews), 68 on Metacritic\n🦸 Avengers: Doomsday: 50%, 41 on Metacritic\n\nBut here's the twist: Part Three is the LOWEST-rated film of Villeneuve's trilogy 👀 Critics love the visuals and Hans Zimmer's score… and they're divided on something else.\n\nWhat critics are saying, and who in the cast steals the show (no spoilers): link in bio.\n\nSo which one are you seeing first: Dune or Doomsday? 👇",
+  "hashtags": [
+    "DunePartThree",
+    "Dune",
+    "Dunesday",
+    "DuneMessiah",
+    "TimotheeChalamet",
+    "Zendaya",
+    "FlorencePugh",
+    "RobertPattinson",
+    "DenisVilleneuve",
+    "HansZimmer",
+    "AvengersDoomsday",
+    "RottenTomatoes",
+    "MovieReviews",
+    "readersfusion"
+  ]
+}
