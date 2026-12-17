@@ -1,0 +1,58 @@
+{
+  "slug": "survivor-51-finale-who-won",
+  "img_base": "https://www.readersfusion.com/wp-content/uploads/2026/",
+  "images": {
+    "group": "10/survivor-51-cast-group-photo.jpg",
+    "final5": "12/survivor-51-finale-time-final-five.jpg",
+    "sharonda": "10/survivor-51-sharonda-cox-poster.jpg",
+    "jelly": "10/survivor-51-jelly-loblack-poster.jpg",
+    "mike": "10/survivor-51-mike-pinsky-poster.jpg",
+    "devin": "10/survivor-51-devin-way-poster.jpg",
+    "eric": "10/survivor-51-eric-macksoud-poster.jpg",
+    "cristian": "10/survivor-51-cristian-chavez-poster.jpg",
+    "maggie": "10/survivor-51-maggie-nestor-poster.jpg",
+    "kristin": "10/survivor-51-kristin-flickinger-poster.jpg",
+    "lewis": "10/survivor-51-lewis-kelly-poster.jpg",
+    "thien": "10/survivor-51-thien-an-nguyen-poster.jpg"
+  },
+  "live_label": "FINALE NIGHT · LIVE",
+  "question": "WHO WON SURVIVOR 51?",
+  "players": [
+    {
+      "key": "sharonda",
+      "name": "Sharonda"
+    },
+    {
+      "key": "jelly",
+      "name": "Jelly"
+    },
+    {
+      "key": "devin",
+      "name": "Devin"
+    },
+    {
+      "key": "eric",
+      "name": "Eric",
+      "status": "IMMUNITY"
+    },
+    {
+      "key": "mike",
+      "name": "Mike",
+      "status": "OUT 4-1",
+      "out": true
+    }
+  ],
+  "updates": [
+    "Mike Pinsky voted out, 4-1",
+    "Eric's upset: his first immunity win"
+  ],
+  "cta": "Finale live updates",
+  "cta_sub": "Tap the link below",
+  "caption": "Survivor 51 finale: who won?",
+  "hashtags": [
+    "Survivor51",
+    "Survivor",
+    "SurvivorFinale",
+    "readersfusion"
+  ]
+}
