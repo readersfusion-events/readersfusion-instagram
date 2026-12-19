@@ -23,10 +23,10 @@ from .creatives import POST_SIZE, cover, font, load_image
 from .mystery import RF_CREAM, rf_badge, rf_pill
 
 
-def _grid(canvas, photos, box, gap=6):
+def _grid(canvas, photos, box, gap=6, cols=None):
     x0, y0, x1, y1 = box
     n = len(photos)
-    cols = 3 if n >= 5 else (2 if n >= 2 else 1)
+    cols = cols or (3 if n >= 5 else (2 if n >= 2 else 1))
     rows = (n + cols - 1) // cols
     cw = (x1 - x0 - gap * (cols - 1)) // cols
     ch = (y1 - y0 - gap * (rows - 1)) // rows
@@ -47,7 +47,7 @@ def render_post(spec, path):
     line2 = tuple(col.get("line2", (255, 206, 62)))
     canvas = Image.new("RGBA", POST_SIZE, panel + (255,))
     top = spec.get("photo_height", 760)
-    _grid(canvas, spec["photos"], (0, 0, W, top))
+    _grid(canvas, spec["photos"], (0, 0, W, top), cols=spec.get("cols"))
     d = ImageDraw.Draw(canvas)
     d.rectangle([0, top, W, top + 12], fill=accent)
 
