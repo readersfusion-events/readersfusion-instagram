@@ -1,0 +1,65 @@
+{
+  "slug": "bigg-boss-20-x",
+  "kicker": "Bigg Boss 20 · Grand finale",
+  "title": [
+    "WHO WINS",
+    "TONIGHT?"
+  ],
+  "finalists": [
+    {
+      "name": "Yung DSA",
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/12/bigg-boss-20-finalist-yung-dsa.jpg",
+      "crop": [
+        0.22,
+        0.12,
+        1,
+        0.9
+      ]
+    },
+    {
+      "name": "Qazi Touqeer",
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/12/bigg-boss-20-finalist-qazi-touqeer.jpg",
+      "crop": [
+        0,
+        0.12,
+        1,
+        0.9
+      ]
+    },
+    {
+      "name": "ScoutOP",
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/12/bigg-boss-20-finalist-scoutop.jpg",
+      "crop": [
+        0,
+        0.12,
+        1,
+        0.9
+      ]
+    },
+    {
+      "name": "Arishfa Khan",
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/12/bigg-boss-20-finalist-arishfa-khan.jpg",
+      "crop": [
+        0,
+        0.12,
+        1,
+        0.9
+      ]
+    },
+    {
+      "name": "Gullu",
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/12/bigg-boss-20-finalist-gullu.jpg",
+      "crop": [
+        0,
+        0.12,
+        1,
+        0.9
+      ]
+    }
+  ],
+  "footer": "Live updates all night",
+  "size": [
+    1200,
+    675
+  ]
+}
