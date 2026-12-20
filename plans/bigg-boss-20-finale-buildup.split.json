@@ -1,0 +1,51 @@
+{
+  "people": [
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/12/bigg-boss-20-finalist-yung-dsa.jpg",
+      "crop": [
+        0.14,
+        0.1,
+        1.0,
+        1.0
+      ],
+      "focus": 0.35,
+      "story_focus": 0.35,
+      "name": "Yung DSA",
+      "label": "#1 · 43.1%"
+    },
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/12/bigg-boss-20-finalist-qazi-touqeer.jpg",
+      "crop": [
+        0.0,
+        0.1,
+        1.0,
+        1.0
+      ],
+      "focus": 0.35,
+      "story_focus": 0.35,
+      "name": "Qazi Touqeer",
+      "label": "#2 · 21.1%"
+    }
+  ],
+  "kicker": "Bigg Boss 20 · Finale tonight",
+  "hook": "Our readers' #1 is way ahead. But Qazi is climbing fast.",
+  "story_hook": "Finale tonight: will our readers' #1 lift the trophy?",
+  "footer": "Vote in our fan poll · link in bio",
+  "story_cta": "Vote in our fan poll",
+  "caption": "🏆 BIGG BOSS 20 FINALE IS TONIGHT 🏆\n\nOur readers' poll has a clear #1… but the race for #2 just got interesting 👀\n\n🥇 Yung DSA: 43.1%\n🥈 Qazi Touqeer: 21.1% (up from 18.7% two days ago 📈)\n🥉 ScoutOP: 13.4%\n4️⃣ Arishfa Khan: 11.7%\n5️⃣ Gullu: 10.7%\n\nYung DSA has led all week. But the Ticket to Finale winner is gaining ground with hours to go ⏳\n\nStill time to have your say: vote in our fan poll and watch the numbers move. Link in bio 🗳️\n\nFinale tonight at a reported 9 PM IST on JioHotstar and Colors TV.\n\nWho's lifting the trophy tonight? Comment your winner 👇\n\n(Unofficial Readers Fusion poll, 299 votes. Just for fun, it doesn't count in the show.)",
+  "hashtags": [
+    "BiggBoss20",
+    "BB20",
+    "BiggBoss",
+    "BiggBossFinale",
+    "YungDSA",
+    "QaziTouqeer",
+    "ScoutOP",
+    "ArishfaKhan",
+    "Gullu",
+    "SalmanKhan",
+    "JioHotstar",
+    "ColorsTV",
+    "readersfusion"
+  ]
+}
