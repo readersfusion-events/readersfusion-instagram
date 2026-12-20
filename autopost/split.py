@@ -30,7 +30,7 @@ def _photo(p):
     return img
 
 
-def _labelled(canvas, img, box, name, label, focus=0.35):
+def _labelled(canvas, img, box, name, label, focus=0.35, top=False):
     x0, y0, x1, y1 = box
     w, h = x1 - x0, y1 - y0
     tile = cover(img, (w, h), focus).convert("RGBA")
@@ -39,11 +39,16 @@ def _labelled(canvas, img, box, name, label, focus=0.35):
     d = ImageDraw.Draw(canvas)
     lf = font(34)
     lw, lh = pill_size(label, lf, pad=(22, 12))
-    pill(d, (x0 + 28, y1 - 34 - lh), label, lf, PRIMARY, LIGHT, pad=(22, 12))
     nf = font(58)
     while d.textlength(name, font=nf) > w - 56 and nf.size > 30:  # long names shrink to fit the tile
         nf = font(nf.size - 2)
-    d.text((x0 + 28, y1 - 34 - lh - 20 - nf.size), name, font=nf, fill=LIGHT)
+    if top:  # labels under the brand mark, for photos where the face sits low
+        ny = y0 + 110
+        d.text((x0 + 28, ny), name, font=nf, fill=LIGHT, stroke_width=2, stroke_fill=DARK)
+        pill(d, (x0 + 28, ny + nf.size + 16), label, lf, PRIMARY, LIGHT, pad=(22, 12))
+    else:
+        pill(d, (x0 + 28, y1 - 34 - lh), label, lf, PRIMARY, LIGHT, pad=(22, 12))
+        d.text((x0 + 28, y1 - 34 - lh - 20 - nf.size), name, font=nf, fill=LIGHT)
 
 
 def render_post(spec, path):
@@ -52,8 +57,8 @@ def render_post(spec, path):
     ph, gap = 720, 6
     half = (W - gap) // 2
     a, b = spec["people"]
-    _labelled(canvas, _photo(a), (0, 0, half, ph), a["name"], a["label"], a.get("focus", 0.35))
-    _labelled(canvas, _photo(b), (half + gap, 0, W, ph), b["name"], b["label"], b.get("focus", 0.35))
+    _labelled(canvas, _photo(a), (0, 0, half, ph), a["name"], a["label"], a.get("focus", 0.35), spec.get("labels_top", False))
+    _labelled(canvas, _photo(b), (half + gap, 0, W, ph), b["name"], b["label"], b.get("focus", 0.35), spec.get("labels_top", False))
     brand_mark(canvas, (MARGIN, 50), 32)
     d = ImageDraw.Draw(canvas)
     fh = 100
@@ -76,8 +81,8 @@ def render_story(spec, path):
     a, b = spec["people"]
     top, ph, gap = 220, 820, 6
     half = (W - gap) // 2
-    _labelled(canvas, _photo(a), (0, top, half, top + ph), a["name"], a["label"], a.get("focus", 0.35))
-    _labelled(canvas, _photo(b), (half + gap, top, W, top + ph), b["name"], b["label"], b.get("focus", 0.35))
+    _labelled(canvas, _photo(a), (0, top, half, top + ph), a["name"], a["label"], a.get("focus", 0.35), spec.get("labels_top", False))
+    _labelled(canvas, _photo(b), (half + gap, top, W, top + ph), b["name"], b["label"], b.get("focus", 0.35), spec.get("labels_top", False))
     brand_mark(canvas, (MARGIN, 130), 40)
     d = ImageDraw.Draw(canvas)
     y = top + ph + 44
