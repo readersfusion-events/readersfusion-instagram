@@ -54,8 +54,11 @@ def load_image(url: str | None) -> Image.Image:
     img = None
     if url:
         try:
-            r = site_get(url, waits=(10, 30))
-            img = ImageOps.exif_transpose(Image.open(io.BytesIO(r.content))).convert("RGB")
+            if not url.startswith(("http://", "https://")):  # local file (e.g. assets/people/…)
+                img = ImageOps.exif_transpose(Image.open(url)).convert("RGB")
+            else:
+                r = site_get(url, waits=(10, 30))
+                img = ImageOps.exif_transpose(Image.open(io.BytesIO(r.content))).convert("RGB")
         except Exception as e:
             print(f"  ! could not load image {url}: {e}")
     if img is None:  # branded fallback: vertical gradient
