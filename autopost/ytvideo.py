@@ -10,6 +10,7 @@ Needs: kokoro-onnx + model files in $KOKORO_DIR (kokoro-v1.0.onnx, voices-v1.0.b
 """
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -217,8 +218,17 @@ def tts(spec, beats, workdir):
     for i, b in enumerate(beats):
         path = os.path.join(workdir, f"vo_{i:02d}.wav")
         if not os.path.exists(path):
-            samples, sr = k.create(b.get("say", b["text"]), voice=spec.get("voice", "am_michael"), speed=spec.get("speed", 1.05),
-                                   lang=spec.get("lang", "en-us"))
+            say = b.get("say", b["text"])
+            if "[[" in say:  # mixed: [[...]] spoken with Hindi pronunciation, the rest in the main language
+                parts = re.split(r"(\[\[.*?\]\])", say)
+                ph = " ".join(k.tokenizer.phonemize(pt[2:-2], "hi") if pt.startswith("[[") else
+                              k.tokenizer.phonemize(pt, spec.get("lang", "en-us"))
+                              for pt in parts if pt.strip())
+                samples, sr = k.create(ph, voice=spec.get("voice", "am_michael"), speed=spec.get("speed", 1.05),
+                                       is_phonemes=True)
+            else:
+                samples, sr = k.create(say, voice=spec.get("voice", "am_michael"), speed=spec.get("speed", 1.05),
+                                       lang=spec.get("lang", "en-us"))
             pad = np.zeros(int(sr * GAP), dtype=samples.dtype)
             sf.write(path, np.concatenate([samples, pad]), sr)
         info = sf.info(path)

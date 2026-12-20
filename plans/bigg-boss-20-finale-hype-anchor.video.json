@@ -33,7 +33,7 @@
       "chapter": "Finale tonight",
       "section": "BIGG BOSS 20 · GRAND FINALE",
       "text": "Fifteen weeks. Five finalists. One trophy. Tonight, Salman Khan crowns the winner of Bigg Boss 20.",
-      "say": "Fifteen weeks. Five finalists. One trophy. Tonight, Salman Khan crowns the winner of Bigg Boss twenty.",
+      "say": "Fifteen weeks. Five finalists. One trophy. Tonight, [[सलमान खान]] crowns the winner of [[बिग बॉस ट्वेंटी]].",
       "visual": {
         "type": "title",
         "headline": "WHO WINS BIGG BOSS 20?",
@@ -49,7 +49,7 @@
     {
       "section": "BIGG BOSS 20 · GRAND FINALE",
       "text": "The grand finale starts at 9 p.m. IST on JioHotstar and Colors. The winner is reported to take home 50 lakh rupees with the trophy.",
-      "say": "The grand finale starts at nine p.m. India time on Jio Hotstar and Colors. The winner is reported to take home fifty lakh rupees, with the trophy.",
+      "say": "The grand finale starts at nine p.m. India time on [[जियो हॉटस्टार]] and [[कलर्स]]. The winner is reported to take home [[पचास लाख रुपये]], with the trophy.",
       "visual": {
         "type": "stat",
         "kicker": "TONIGHT · 9 PM IST",
@@ -68,7 +68,7 @@
       "chapter": "Meet the Top 5",
       "section": "THE TOP 5",
       "text": "Kanika Mann left on December 12, and Amrapali Dubey was reported out on December 15. That set the final five.",
-      "say": "Kanika Mann left on December twelfth, and Amrapali Dubey was reported out on December fifteenth. That set the final five.",
+      "say": "[[कनिका मान]] left on December twelfth, and [[आम्रपाली दुबे]] was reported out on December fifteenth. That set the final five.",
       "visual": {
         "type": "list",
         "people": [
@@ -91,7 +91,7 @@
     {
       "section": "THE TOP 5",
       "text": "Qazi Touqeer won the Ticket to Finale on December 11, and became the very first confirmed finalist.",
-      "say": "Kaazi Toh-keer won the Ticket to Finale on December eleventh, and became the very first confirmed finalist.",
+      "say": "[[काज़ी तौकीर]] won the Ticket to Finale on December eleventh, and became the very first confirmed finalist.",
       "visual": {
         "type": "card",
         "person": "qazi",
@@ -107,7 +107,7 @@
     {
       "section": "THE TOP 5",
       "text": "ScoutOP was nominated every single week from Week 10 as a punishment, and survived every public vote.",
-      "say": "Scout O P was nominated every single week from week ten, as a punishment. And he survived every public vote.",
+      "say": "[[स्काउट ओ पी]] was nominated every single week from week ten, as a punishment. And he survived every public vote.",
       "visual": {
         "type": "card",
         "person": "scout",
@@ -123,7 +123,7 @@
     {
       "section": "THE TOP 5",
       "text": "Yung DSA reached the final stage of the Ticket to Finale race, and he's the runaway leader in our reader poll.",
-      "say": "Young D S A reached the final stage of the Ticket to Finale race. And he's the runaway leader in our reader poll.",
+      "say": "[[यंग डी एस ए]] reached the final stage of the Ticket to Finale race. And he's the runaway leader in our reader poll.",
       "visual": {
         "type": "card",
         "person": "yung",
@@ -139,7 +139,7 @@
     {
       "section": "THE TOP 5",
       "text": "And Gullu, the Roadies and Splitsvilla veteran, survived the mid-week vote alongside Arishfa Khan, the only woman in the final five.",
-      "say": "And Gullu, the Roadies and Splitsvilla veteran, survived the mid-week vote, alongside Arishfa Khan, the only woman in the final five.",
+      "say": "And [[गुल्लू]], the [[रोडीज़]] and [[स्प्लिट्सविला]] veteran, survived the mid-week vote, alongside [[आरिश्फा खान]], the only woman in the final five.",
       "visual": {
         "type": "duo",
         "people": [
@@ -157,7 +157,7 @@
       "chapter": "What our readers say",
       "section": "READERS' POLL",
       "text": "So who do fans want? In our reader poll, Yung DSA leads with 43 percent, more than double Qazi on 21. ScoutOP has 13, Arishfa 12, and Gullu 11.",
-      "say": "So who do fans want? In our reader poll, Young D S A leads with forty-three percent. More than double Kaazi, on twenty-one. Scout O P has thirteen, Arishfa twelve, and Gullu eleven.",
+      "say": "So who do fans want? In our reader poll, [[यंग डी एस ए]] leads with forty-three percent. More than double [[काज़ी]], on twenty-one. [[स्काउट ओ पी]] has thirteen, [[आरिश्फा]] twelve, and [[गुल्लू]] eleven.",
       "visual": {
         "type": "stat",
         "kicker": "READERS FUSION POLL · 299 VOTES",
@@ -172,7 +172,7 @@
     {
       "section": "READERS' POLL",
       "text": "But remember, that's our fan poll, just for fun. The real result comes from the JioHotstar votes, and only Salman Khan knows it.",
-      "say": "But remember, that's our fan poll, just for fun. The real result comes from the Jio Hotstar votes. And only Salman Khan knows it.",
+      "say": "But remember, that's our fan poll, just for fun. The real result comes from the [[जियो हॉटस्टार]] votes. And only [[सलमान खान]] knows it.",
       "visual": {
         "type": "stat",
         "kicker": "THE REAL VOTE",
@@ -191,7 +191,7 @@
       "chapter": "Finale night",
       "section": "FINALE NIGHT",
       "text": "Expect a big night. Rohit Shetty and the Golmaal 5 cast, including Ajay Devgn, are reportedly dropping in, and the finalists face their earlier selves before the reveal.",
-      "say": "Expect a big night. Rohit Shetty and the Golmaal five cast, including Ajay Devgn, are reportedly dropping in. And the finalists face their earlier selves, before the reveal.",
+      "say": "Expect a big night. [[रोहित शेट्टी]] and the [[गोलमाल फाइव]] cast, including [[अजय देवगन]], are reportedly dropping in. And the finalists face their earlier selves, before the reveal.",
       "visual": {
         "type": "title",
         "headline": "GOLMAAL 5 GUESTS · OLD SELVES · THE REVEAL",
@@ -209,7 +209,7 @@
       "chapter": "Who's your winner?",
       "section": "YOUR PICK?",
       "text": "So, who lifts the Bigg Boss 20 trophy tonight? Comment your winner below, subscribe so you don't miss the result, and follow our live updates all night at Readers Fusion dot com.",
-      "say": "So, who lifts the Bigg Boss twenty trophy tonight? Comment your winner below. Subscribe so you don't miss the result. And follow our live updates all night, at Readers Fusion dot com.",
+      "say": "So, who lifts the [[बिग बॉस ट्वेंटी]] trophy tonight? Comment your winner below. Subscribe so you don't miss the result. And follow our live updates all night, at [[रीडर्स फ्यूज़न]] dot com.",
       "visual": {
         "type": "title",
         "headline": "WHO'S YOUR WINNER?",
