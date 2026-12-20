@@ -2,17 +2,56 @@
   "slug": "bigg-boss-20-finale-night",
   "landscape": true,
   "photos": [
-    {"url": "https://www.readersfusion.com/wp-content/uploads/2026/12/bigg-boss-20-finalist-yung-dsa.jpg", "crop": [0.22, 0.12, 1.0, 1.0], "focus": 0.3},
-    {"url": "https://www.readersfusion.com/wp-content/uploads/2026/12/bigg-boss-20-finalist-qazi-touqeer.jpg", "focus": 0.3},
-    {"url": "https://www.readersfusion.com/wp-content/uploads/2026/12/bigg-boss-20-finalist-scoutop.jpg", "focus": 0.3},
-    {"url": "https://www.readersfusion.com/wp-content/uploads/2026/12/bigg-boss-20-finalist-arishfa-khan.jpg", "focus": 0.3},
-    {"url": "https://www.readersfusion.com/wp-content/uploads/2026/12/bigg-boss-20-finalist-gullu.jpg", "focus": 0.3}
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/12/bigg-boss-20-finalist-yung-dsa.jpg",
+      "crop": [
+        0.22,
+        0.12,
+        1.0,
+        1.0
+      ],
+      "focus": 0.3
+    },
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/12/bigg-boss-20-finalist-qazi-touqeer.jpg",
+      "focus": 0.3
+    },
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/12/bigg-boss-20-finalist-scoutop.jpg",
+      "focus": 0.3
+    },
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/12/bigg-boss-20-finalist-arishfa-khan.jpg",
+      "focus": 0.3
+    },
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/12/bigg-boss-20-finalist-gullu.jpg",
+      "focus": 0.3
+    }
   ],
-  "kicker": "Bigg Boss 20 · Grand finale tonight",
-  "headline": ["5 finalists.", "1 trophy."],
-  "line": "Salman Khan crowns the winner tonight, 9 PM IST on JioHotstar and Colors. Who's taking it home?",
+  "kicker": "● Live · Bigg Boss 20 grand finale",
+  "headline": [
+    "5 finalists.",
+    "1 trophy."
+  ],
+  "line": "Follow our live updates all night. We'll name the winner the moment Salman Khan does.",
   "footer": "Live updates · link in bio",
-  "footer_landscape": "Live updates: who won?",
-  "caption": "🏆 BIGG BOSS 20 GRAND FINALE IS TONIGHT 🏆\n\n5 finalists. 1 trophy. A reported ₹50 lakh. And Salman Khan names the winner at the end of the night 👑\n\n🎤 Yung DSA\n🎶 Qazi Touqeer\n🎮 ScoutOP\n✨ Arishfa Khan\n💪 Gullu\n\nOur readers' poll has Yung DSA way out in front, but Qazi has been climbing all week 👀\n\n📺 9 PM IST on JioHotstar and Colors TV\n🔴 We're updating live all night, and we'll name the winner the moment it's confirmed: link in bio.\n\nWho's lifting the trophy? Comment your winner 👇",
-  "hashtags": ["BiggBoss20", "BB20", "BiggBoss", "BiggBossFinale", "BB20Finale", "YungDSA", "QaziTouqeer", "ScoutOP", "ArishfaKhan", "Gullu", "SalmanKhan", "JioHotstar", "ColorsTV", "readersfusion"]
+  "footer_landscape": "Live updates all night · bookmark it",
+  "caption": "🔴 LIVE: BIGG BOSS 20 GRAND FINALE 🔴\n\nWe're updating LIVE all night, every big moment as it airs, and we'll name the winner the second Salman Khan does 🏆\n\n📌 Tap the link in bio and keep the page open tonight. Refresh for the latest.\n\nThe Top 5:\n🎤 Yung DSA\n🎶 Qazi Touqeer\n🎮 ScoutOP\n✨ Arishfa Khan\n💪 Gullu\n\n📺 9 PM IST on JioHotstar and Colors TV · prize reported at ₹50 lakh\n\nWho's lifting the trophy? Comment your winner now, and come back to see if you called it 👇",
+  "hashtags": [
+    "BiggBoss20",
+    "BB20",
+    "BiggBoss",
+    "BiggBossFinale",
+    "BB20Finale",
+    "YungDSA",
+    "QaziTouqeer",
+    "ScoutOP",
+    "ArishfaKhan",
+    "Gullu",
+    "SalmanKhan",
+    "JioHotstar",
+    "ColorsTV",
+    "readersfusion"
+  ]
 }
