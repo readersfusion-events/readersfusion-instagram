@@ -1,0 +1,39 @@
+{
+  "slug": "bigg-boss-telugu-10-x",
+  "kicker": "Bigg Boss Telugu 10 · Grand finale",
+  "title": [
+    "WHO WINS",
+    "TONIGHT?"
+  ],
+  "finalists": [
+    {
+      "name": "RK",
+      "initials": "RK"
+    },
+    {
+      "name": "Naresh",
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/10/bigg-boss-telugu-10-housemate-naresh.jpg",
+      "focus": 0.25
+    },
+    {
+      "name": "Debjani",
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/10/bigg-boss-telugu-10-housemate-debjani-modak.jpg",
+      "focus": 0.2
+    },
+    {
+      "name": "Mukesh Gowda",
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/10/bigg-boss-telugu-10-housemate-mukesh-gowda.jpg",
+      "focus": 0.3
+    },
+    {
+      "name": "Thrigun",
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/10/bigg-boss-telugu-10-thrigun.jpg",
+      "focus": 0.2
+    }
+  ],
+  "footer": "Live updates all night",
+  "size": [
+    1200,
+    675
+  ]
+}

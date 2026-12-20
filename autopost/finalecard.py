@@ -82,6 +82,15 @@ def _trophy(c, cx, top, h):
 
 
 def _face(f, d):
+    if not f.get("url"):  # no photo on the site: monogram disc
+        im = Image.new("RGBA", (d, d), (0, 0, 0, 0))
+        md = ImageDraw.Draw(im)
+        md.ellipse([0, 0, d - 1, d - 1], fill=(60, 30, 70))
+        mf = font(int(d * 0.38))
+        t = f.get("initials", f["name"][:2].upper())
+        bb = mf.getbbox(t)
+        md.text((d / 2 - (bb[0] + bb[2]) / 2, d / 2 - (bb[1] + bb[3]) / 2), t, font=mf, fill=GOLD)
+        return im
     im = load_image(f["url"]).convert("RGB")
     if f.get("crop"):
         l, t, r, b = f["crop"]
