@@ -218,7 +218,7 @@ def tts(spec, beats, workdir):
         path = os.path.join(workdir, f"vo_{i:02d}.wav")
         if not os.path.exists(path):
             samples, sr = k.create(b.get("say", b["text"]), voice=spec.get("voice", "am_michael"), speed=spec.get("speed", 1.05),
-                                   lang="en-us")
+                                   lang=spec.get("lang", "en-us"))
             pad = np.zeros(int(sr * GAP), dtype=samples.dtype)
             sf.write(path, np.concatenate([samples, pad]), sr)
         info = sf.info(path)

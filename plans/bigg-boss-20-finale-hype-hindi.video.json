@@ -1,0 +1,267 @@
+{
+  "slug": "bigg-boss-20-finale-hype-hindi",
+  "voice": "hm_omega",
+  "speed": 1.08,
+  "music": "/tmp/claude-0/s/268792513959/scratchpad/freepd/dl/Energizing.mp3",
+  "img_base": "https://www.readersfusion.com/wp-content/uploads/2026/12/",
+  "face_crop": 1.0,
+  "images": {
+    "group": "bigg-boss-20-top-5-finalists.jpg",
+    "yung": "bigg-boss-20-finalist-yung-dsa.jpg",
+    "qazi": "bigg-boss-20-finalist-qazi-touqeer.jpg",
+    "scout": "bigg-boss-20-finalist-scoutop.jpg",
+    "arishfa": "bigg-boss-20-finalist-arishfa-khan.jpg",
+    "gullu": "bigg-boss-20-finalist-gullu.jpg"
+  },
+  "crops": {
+    "yung": [
+      0.22,
+      0.1,
+      1.0,
+      1.0
+    ]
+  },
+  "people": {
+    "yung": "Yung DSA",
+    "qazi": "Qazi Touqeer",
+    "scout": "ScoutOP",
+    "arishfa": "Arishfa Khan",
+    "gullu": "Gullu"
+  },
+  "beats": [
+    {
+      "chapter": "Finale tonight",
+      "section": "BIGG BOSS 20 · GRAND FINALE",
+      "text": "Pandrah hafte. Paanch finalists. Aur sirf ek trophy. Aaj raat Salman Khan announce karenge Bigg Boss 20 ka winner!",
+      "say": "पंद्रह हफ्ते। पाँच फाइनलिस्ट। और सिर्फ एक ट्रॉफी। आज रात सलमान खान अनाउंस करेंगे, बिग बॉस ट्वेंटी का विनर!",
+      "visual": {
+        "type": "title",
+        "headline": "WHO WINS BIGG BOSS 20?",
+        "faces": [
+          "yung",
+          "qazi",
+          "scout",
+          "arishfa",
+          "gullu"
+        ]
+      }
+    },
+    {
+      "section": "BIGG BOSS 20 · GRAND FINALE",
+      "text": "Grand finale shuru hoga raat 9 baje, JioHotstar aur Colors par. Aur reports ke mutabik winner ko milenge 50 lakh rupaye, trophy ke saath!",
+      "say": "ग्रैंड फिनाले शुरू होगा रात नौ बजे, जियो हॉटस्टार और कलर्स पर। और रिपोर्ट्स के मुताबिक, विनर को मिलेंगे पचास लाख रुपये, ट्रॉफी के साथ!",
+      "visual": {
+        "type": "stat",
+        "kicker": "TONIGHT · 9 PM IST",
+        "big": "₹50 LAKH",
+        "label": "Reported prize, plus the trophy",
+        "faces": [
+          "yung",
+          "qazi",
+          "scout",
+          "arishfa",
+          "gullu"
+        ]
+      }
+    },
+    {
+      "chapter": "Meet the Top 5",
+      "section": "THE TOP 5",
+      "text": "Kanika Mann 12 December ko ghar se bahar gayin, aur Amrapali Dubey 15 December ko. Aur aise bane hamare Top 5.",
+      "say": "कनिका मान बारह दिसंबर को घर से बाहर गईं, और आम्रपाली दुबे पंद्रह दिसंबर को। और ऐसे बने हमारे टॉप फाइव।",
+      "visual": {
+        "type": "list",
+        "people": [
+          "yung",
+          "qazi",
+          "scout",
+          "arishfa",
+          "gullu"
+        ],
+        "labels": [
+          "Rapper",
+          "Singer",
+          "Esports star",
+          "Creator",
+          "Roadies vet"
+        ],
+        "numbered": false
+      }
+    },
+    {
+      "section": "THE TOP 5",
+      "text": "Qazi Touqeer ne 11 December ko Ticket to Finale jeeta, aur bane sabse pehle confirmed finalist.",
+      "say": "क़ाज़ी तौक़ीर ने ग्यारह दिसंबर को टिकट टू फिनाले जीता, और बने सबसे पहले कन्फर्म्ड फाइनलिस्ट।",
+      "visual": {
+        "type": "card",
+        "person": "qazi",
+        "kicker": "FIRST FINALIST",
+        "big": "QAZI TOUQEER",
+        "bullets": [
+          "Singer",
+          "Won the Ticket to Finale, Dec 11",
+          "Dances in a black tux tonight"
+        ]
+      }
+    },
+    {
+      "section": "THE TOP 5",
+      "text": "ScoutOP Week 10 se punishment mein har hafte nominate hue, aur har public vote mein bach nikle!",
+      "say": "स्काउट ओपी वीक टेन से, पनिशमेंट में हर हफ्ते नॉमिनेट हुए, और हर पब्लिक वोट में बच निकले!",
+      "visual": {
+        "type": "card",
+        "person": "scout",
+        "kicker": "THE SURVIVOR",
+        "big": "SCOUTOP",
+        "bullets": [
+          "Esports player and creator",
+          "Nominated every week from Week 10",
+          "Survived them all"
+        ]
+      }
+    },
+    {
+      "section": "THE TOP 5",
+      "text": "Yung DSA Ticket to Finale race ke final stage tak pahunche, aur hamare reader poll mein sabse aage hain.",
+      "say": "यंग डी एस ए टिकट टू फिनाले रेस के फाइनल स्टेज तक पहुँचे, और हमारे रीडर पोल में सबसे आगे हैं।",
+      "visual": {
+        "type": "card",
+        "person": "yung",
+        "kicker": "READERS' FAVOURITE",
+        "big": "YUNG DSA",
+        "bullets": [
+          "Rapper and creator",
+          "Final stage of the Ticket to Finale",
+          "No. 1 in our reader poll"
+        ]
+      }
+    },
+    {
+      "section": "THE TOP 5",
+      "text": "Aur Roadies aur Splitsvilla ke veteran Gullu, mid-week vote mein bache, Arishfa Khan ke saath, jo Top 5 mein akeli ladki hain.",
+      "say": "और रोडीज़ और स्प्लिट्सविला के वेटरन गुल्लू, मिड-वीक वोट में बचे, आरिश्फा ख़ान के साथ, जो टॉप फाइव में अकेली लड़की हैं।",
+      "visual": {
+        "type": "duo",
+        "people": [
+          "gullu",
+          "arishfa"
+        ],
+        "kicker": "SURVIVED THE MID-WEEK VOTE",
+        "labels": [
+          "Roadies & Splitsvilla veteran",
+          "The only woman in the Top 5"
+        ]
+      }
+    },
+    {
+      "chapter": "What our readers say",
+      "section": "READERS' POLL",
+      "text": "Toh fans kise jitana chahte hain? Hamare reader poll mein Yung DSA 43 percent ke saath aage hain, Qazi se double se bhi zyada. ScoutOP 13, Arishfa 12, aur Gullu 11 percent par.",
+      "say": "तो फैंस किसे जिताना चाहते हैं? हमारे रीडर पोल में यंग डी एस ए तैंतालीस परसेंट के साथ आगे हैं, क़ाज़ी से डबल से भी ज़्यादा। स्काउट ओपी तेरह, आरिश्फा बारह, और गुल्लू ग्यारह परसेंट पर।",
+      "visual": {
+        "type": "stat",
+        "kicker": "READERS FUSION POLL · 299 VOTES",
+        "big": "YUNG DSA 43%",
+        "label": "Qazi 21% · ScoutOP 13% · Arishfa 12% · Gullu 11%",
+        "faces": [
+          "yung",
+          "qazi"
+        ]
+      }
+    },
+    {
+      "section": "READERS' POLL",
+      "text": "Lekin yaad rakhiye, ye sirf hamara fan poll hai. Asli result JioHotstar ke votes se aayega, aur woh sirf Salman Khan jaante hain.",
+      "say": "लेकिन याद रखिए, ये सिर्फ हमारा फैन पोल है। असली रिज़ल्ट जियो हॉटस्टार के वोट्स से आएगा, और वो सिर्फ सलमान खान जानते हैं।",
+      "visual": {
+        "type": "stat",
+        "kicker": "THE REAL VOTE",
+        "big": "CLOSED AT 10 AM",
+        "label": "Only the JioHotstar votes count",
+        "faces": [
+          "yung",
+          "qazi",
+          "scout",
+          "arishfa",
+          "gullu"
+        ]
+      }
+    },
+    {
+      "chapter": "Finale night",
+      "section": "FINALE NIGHT",
+      "text": "Aaj ki raat hogi dhamakedar! Reports ke mutabik Rohit Shetty aur Golmaal 5 ki team, Ajay Devgn ke saath, aa rahi hai. Aur finalists milenge apne purane avatar se.",
+      "say": "आज की रात होगी धमाकेदार! रिपोर्ट्स के मुताबिक रोहित शेट्टी और गोलमाल फाइव की टीम, अजय देवगन के साथ, आ रही है। और फाइनलिस्ट मिलेंगे अपने पुराने अवतार से।",
+      "visual": {
+        "type": "title",
+        "headline": "GOLMAAL 5 GUESTS · OLD SELVES · THE REVEAL",
+        "sub": "Reported guests: Rohit Shetty, Ajay Devgn & the Golmaal 5 cast",
+        "faces": [
+          "yung",
+          "qazi",
+          "scout",
+          "arishfa",
+          "gullu"
+        ]
+      }
+    },
+    {
+      "chapter": "Who's your winner?",
+      "section": "YOUR PICK?",
+      "text": "Toh aaj raat Bigg Boss 20 ki trophy kaun uthayega? Comment mein apna winner bataiye, channel subscribe kijiye, aur live updates ke liye visit kijiye Readers Fusion dot com.",
+      "say": "तो आज रात बिग बॉस ट्वेंटी की ट्रॉफी कौन उठाएगा? कमेंट में अपना विनर बताइए, चैनल सब्सक्राइब कीजिए, और लाइव अपडेट्स के लिए विज़िट कीजिए रीडर्स फ्यूज़न डॉट कॉम।",
+      "visual": {
+        "type": "title",
+        "headline": "WHO'S YOUR WINNER?",
+        "sub": "Comment below · Live updates at readersfusion.com",
+        "faces": [
+          "yung",
+          "qazi",
+          "scout",
+          "arishfa",
+          "gullu"
+        ]
+      }
+    }
+  ],
+  "thumbnail": {
+    "main": "yung",
+    "others": [
+      "qazi",
+      "scout"
+    ],
+    "lines": [
+      "WHO WINS",
+      "BIGG BOSS 20?"
+    ],
+    "tag": "FINALE TONIGHT"
+  },
+  "youtube": {
+    "title": "Bigg Boss 20 Winner Kaun Banega? Top 5 Finalists, Prize Money aur Readers ka Pick | BB20 Grand Finale",
+    "description": "Who will win Bigg Boss 20? The grand finale is tonight, Sunday, December 20, at 9 p.m. IST on JioHotstar and Colors, and Salman Khan names the winner at the end of the night. Meet the Top 5 (Yung DSA, Qazi Touqeer, ScoutOP, Arishfa Khan and Gullu), how each one reached the finale, the reported ₹50 lakh prize, and who our readers want to win.\n\nLive updates all night, and the winner the moment it's confirmed: https://www.readersfusion.com/entertainment/bigg-boss-20-finale-live-updates-who-won/\n\nOfficial finale promos (JioHotstar Reality and Colors TV):\nhttps://www.youtube.com/watch?v=7PQlXB1ecK0\nhttps://www.youtube.com/watch?v=IzoyeMbTuYA\nhttps://www.youtube.com/watch?v=enZvzal2UAM\nhttps://www.youtube.com/watch?v=o1AYkfrDkUM\nhttps://www.youtube.com/watch?v=tc2oaIN4Iz0",
+    "footer": "Who's your Bigg Boss 20 winner? Comment below.\n\nOur reader poll is unofficial and does not count in the show. Prize amount as reported; not officially confirmed by the makers.\nPhotos via ReadersFusion. Music: FreePD (public domain). Not affiliated with Colors TV, JioHotstar or Bigg Boss.\n\n#BiggBoss20 #BB20 #BiggBossFinale #SalmanKhan",
+    "tags": [
+      "Bigg Boss 20 winner",
+      "Bigg Boss 20",
+      "Bigg Boss 20 finale",
+      "BB20 winner",
+      "who will win Bigg Boss 20",
+      "Bigg Boss 20 grand finale",
+      "Yung DSA",
+      "Qazi Touqeer",
+      "ScoutOP",
+      "Arishfa Khan",
+      "Gullu",
+      "Salman Khan",
+      "JioHotstar",
+      "Colors TV",
+      "Bigg Boss finale",
+      "ReadersFusion",
+      "Bigg Boss 20 winner kaun",
+      "Bigg Boss 20 winner name",
+      "बिग बॉस 20 विनर",
+      "Bigg Boss 20 Hindi"
+    ]
+  },
+  "lang": "hi"
+}
