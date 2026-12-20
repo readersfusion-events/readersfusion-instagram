@@ -1,0 +1,31 @@
+{
+  "slug": "bigg-boss-20-winner-yung-dsa",
+  "landscape": true,
+  "pill": "Bigg Boss 20 · Winner",
+  "name": "YUNG DSA",
+  "shout": "WINS!",
+  "sub": "SALMAN KHAN RAISES HIS HAND",
+  "line": "Beat Qazi Touqeer in the final two. Our readers' #1 all week.",
+  "line_landscape": "Beat Qazi Touqeer in the final two · our readers' #1",
+  "image": {
+    "url": "https://www.readersfusion.com/wp-content/uploads/2026/12/bigg-boss-20-finalist-yung-dsa.jpg",
+    "crop": [
+      0.22,
+      0.1,
+      1.0,
+      1.0
+    ],
+    "focus": 0.3
+  },
+  "footer": "Full results · link in bio",
+  "footer_landscape": "Full finale results",
+  "story_cta": "Our readers called it! Full results",
+  "story_cta_sub": "Tap the link below",
+  "caption": "👑 YUNG DSA WINS BIGG BOSS 20! 👑",
+  "hashtags": [
+    "BiggBoss20",
+    "BB20",
+    "YungDSA",
+    "readersfusion"
+  ]
+}

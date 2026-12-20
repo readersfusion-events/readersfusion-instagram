@@ -190,6 +190,33 @@ def render_story(spec, img, path):
     canvas.convert("RGB").save(path, "JPEG", quality=94)
 
 
+def render_landscape(spec, img, path, size=(1200, 675)):
+    """16:9 winner card for X / Facebook: framed photo left, name + WINS! right, red footer bar."""
+    from . import config
+    W, H = size
+    canvas = _bg(size, seed=12, stops=_stops(spec))
+    footer_h = 68
+    _photo(canvas, img, (70, 70, 470, H - footer_h - 50), spec["image"].get("crop"), spec["image"].get("focus", 0.2))
+    d = ImageDraw.Draw(canvas)
+    cx = 520 + (W - 520) / 2
+    _pill(d, cx, 58, spec["pill"].upper(), 26)
+    y = _shout(canvas, cx, 140, spec["name"], 104, CREAM, W - 560) + 6
+    y = _shout(canvas, cx, y, spec["shout"], 150, _shout_color(spec), W - 560) + 16
+    d = ImageDraw.Draw(canvas)
+    sf = font(30)
+    d.text((cx - d.textlength(spec["sub"], font=sf) / 2, y), spec["sub"], font=sf, fill=(255, 255, 255))
+    if spec.get("line_landscape"):
+        lf = font(26, False)
+        t = spec["line_landscape"]
+        d.text((cx - d.textlength(t, font=lf) / 2, y + 50), t, font=lf, fill=CREAM)
+    d.rectangle([0, H - footer_h, W, H], fill=RED)
+    fb, fr = font(24), font(24, False)
+    d.text((36, H - footer_h + 21), spec.get("footer_landscape", spec["footer"]).upper(), font=fb, fill=(255, 255, 255))
+    d.text((W - 36 - d.textlength(config.SITE_DISPLAY, font=fr), H - footer_h + 21), config.SITE_DISPLAY,
+           font=fr, fill=(255, 255, 255))
+    canvas.convert("RGB").save(path, "JPEG", quality=94)
+
+
 def build(spec_path, out_dir="ready"):
     spec = json.load(open(spec_path))
     out = os.path.join(out_dir, "winner-" + spec["slug"])
@@ -197,6 +224,8 @@ def build(spec_path, out_dir="ready"):
     img = load_image(spec["image"]["url"])
     render_post(spec, img, os.path.join(out, "post.jpg"))
     render_story(spec, img, os.path.join(out, "story.jpg"))
+    if spec.get("landscape"):
+        render_landscape(spec, img, os.path.join(out, "landscape.jpg"))
     tags = " ".join("#" + t.lstrip("#") for t in spec.get("hashtags", []))
     with open(os.path.join(out, "caption.txt"), "w") as fh:
         fh.write(spec["caption"] + ("\n.\n" + tags if tags else ""))
