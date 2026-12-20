@@ -82,11 +82,52 @@ def render_post(spec, path):
     canvas.convert("RGB").save(path, "JPEG", quality=92)
 
 
+def render_landscape(spec, path, size=(1200, 630)):
+    """Same house look, landscape (Facebook / X link-post size): text panel left, photo strip right."""
+    W, H = size
+    canvas = Image.new("RGBA", size, DARK + (255,))
+    photos = spec["photos"]
+    footer_h = 70
+    px0 = int(W * 0.46)
+    ph = H - footer_h
+    gap = 5
+    cw = (W - px0 - gap * (len(photos) - 1)) // len(photos)
+    for i, p in enumerate(photos):
+        canvas.paste(cover(_photo(p), (cw, ph), p.get("focus", 0.25)), (px0 + i * (cw + gap), 0))
+    # fade the strip into the text panel
+    fade = Image.linear_gradient("L").rotate(90).resize((90, ph))
+    canvas.paste(Image.new("RGBA", (90, ph), DARK + (255,)), (px0, 0), fade.point(lambda v: int(v * 0.85)))
+    brand_mark(canvas, (40, 34), 26)
+    d = ImageDraw.Draw(canvas)
+    x, y = 40, 96
+    _, ph_ = pill(d, (x, y), spec["kicker"].upper(), font(22), PRIMARY, LIGHT, pad=(18, 9))
+    y += ph_ + 18
+    lines = spec["headline"] if isinstance(spec["headline"], list) else [spec["headline"]]
+    size_ = 66
+    f = font(size_)
+    while max(d.textlength(ln, font=f) for ln in lines) > px0 - 60 and size_ > 32:
+        size_ -= 2
+        f = font(size_)
+    y = draw_lines(d, (x, y), lines, f, size_, LIGHT) + 12
+    if spec.get("line"):
+        lf, ll, ls = fit_text(d, spec["line"], px0 - 70, ph - y - 20, start=26, min_size=18, bold=False)
+        draw_lines(d, (x, y), ll, lf, ls, LIGHT + (225,), spacing=1.3)
+    d.rectangle([0, H - footer_h, W, H], fill=PRIMARY)
+    fb, fr = font(24), font(24, False)
+    ftxt = spec.get("footer_landscape", spec["footer"]).upper()
+    d.text((40, H - footer_h + 22), ftxt, font=fb, fill=LIGHT)
+    d.text((W - 40 - d.textlength(config.SITE_DISPLAY, font=fr), H - footer_h + 22), config.SITE_DISPLAY,
+           font=fr, fill=LIGHT)
+    canvas.convert("RGB").save(path, "JPEG", quality=92)
+
+
 def build(spec_path, out_dir="ready"):
     spec = json.load(open(spec_path))
     out = os.path.join(out_dir, "house-" + spec["slug"])
     os.makedirs(out, exist_ok=True)
     render_post(spec, os.path.join(out, "post.jpg"))
+    if spec.get("landscape"):  # also a 1200x630 version for Facebook / X
+        render_landscape(spec, os.path.join(out, "landscape.jpg"))
     tags = " ".join("#" + t.lstrip("#") for t in spec.get("hashtags", []))
     with open(os.path.join(out, "caption.txt"), "w") as fh:
         fh.write(spec["caption"] + ("\n.\n" + tags if tags else ""))
