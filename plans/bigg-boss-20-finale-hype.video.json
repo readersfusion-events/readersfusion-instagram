@@ -1,0 +1,262 @@
+{
+  "slug": "bigg-boss-20-finale-hype",
+  "voice": "am_michael",
+  "speed": 1.1,
+  "music": "/tmp/claude-0/s/268792513959/scratchpad/freepd/dl/Energizing.mp3",
+  "img_base": "https://www.readersfusion.com/wp-content/uploads/2026/12/",
+  "face_crop": 1.0,
+  "images": {
+    "group": "bigg-boss-20-top-5-finalists.jpg",
+    "yung": "bigg-boss-20-finalist-yung-dsa.jpg",
+    "qazi": "bigg-boss-20-finalist-qazi-touqeer.jpg",
+    "scout": "bigg-boss-20-finalist-scoutop.jpg",
+    "arishfa": "bigg-boss-20-finalist-arishfa-khan.jpg",
+    "gullu": "bigg-boss-20-finalist-gullu.jpg"
+  },
+  "crops": {
+    "yung": [
+      0.22,
+      0.1,
+      1.0,
+      1.0
+    ]
+  },
+  "people": {
+    "yung": "Yung DSA",
+    "qazi": "Qazi Touqeer",
+    "scout": "ScoutOP",
+    "arishfa": "Arishfa Khan",
+    "gullu": "Gullu"
+  },
+  "beats": [
+    {
+      "chapter": "Finale tonight",
+      "section": "BIGG BOSS 20 · GRAND FINALE",
+      "text": "Fifteen weeks. Five finalists. One trophy. Tonight, Salman Khan names the winner of Bigg Boss 20.",
+      "say": "Fifteen weeks. Five finalists. One trophy. Tonight, Salman Khan names the winner of Bigg Boss twenty.",
+      "visual": {
+        "type": "title",
+        "headline": "WHO WINS BIGG BOSS 20?",
+        "faces": [
+          "yung",
+          "qazi",
+          "scout",
+          "arishfa",
+          "gullu"
+        ]
+      }
+    },
+    {
+      "section": "BIGG BOSS 20 · GRAND FINALE",
+      "text": "The grand finale starts at 9 p.m. IST on JioHotstar and Colors. The winner is reported to take home 50 lakh rupees with the trophy.",
+      "say": "The grand finale starts at nine p.m. India time on Jio Hotstar and Colors. The winner is reported to take home fifty lakh rupees, with the trophy.",
+      "visual": {
+        "type": "stat",
+        "kicker": "TONIGHT · 9 PM IST",
+        "big": "₹50 LAKH",
+        "label": "Reported prize, plus the trophy",
+        "faces": [
+          "yung",
+          "qazi",
+          "scout",
+          "arishfa",
+          "gullu"
+        ]
+      }
+    },
+    {
+      "chapter": "Meet the Top 5",
+      "section": "THE TOP 5",
+      "text": "Kanika Mann left on December 12, and Amrapali Dubey was reported out on December 15. That set the final five.",
+      "say": "Kanika Mann left on December twelfth, and Amrapali Dubey was reported out on December fifteenth. That set the final five.",
+      "visual": {
+        "type": "list",
+        "people": [
+          "yung",
+          "qazi",
+          "scout",
+          "arishfa",
+          "gullu"
+        ],
+        "labels": [
+          "Rapper",
+          "Singer",
+          "Esports star",
+          "Creator",
+          "Roadies vet"
+        ],
+        "numbered": false
+      }
+    },
+    {
+      "section": "THE TOP 5",
+      "text": "Qazi Touqeer won the Ticket to Finale on December 11, and became the very first confirmed finalist.",
+      "say": "Kaazi Toh-keer won the Ticket to Finale on December eleventh, and became the very first confirmed finalist.",
+      "visual": {
+        "type": "card",
+        "person": "qazi",
+        "kicker": "FIRST FINALIST",
+        "big": "QAZI TOUQEER",
+        "bullets": [
+          "Singer",
+          "Won the Ticket to Finale, Dec 11",
+          "Dances in a black tux tonight"
+        ]
+      }
+    },
+    {
+      "section": "THE TOP 5",
+      "text": "ScoutOP was nominated every single week from Week 10 as a punishment, and survived every public vote.",
+      "say": "Scout O P was nominated every single week from week ten, as a punishment. And he survived every public vote.",
+      "visual": {
+        "type": "card",
+        "person": "scout",
+        "kicker": "THE SURVIVOR",
+        "big": "SCOUTOP",
+        "bullets": [
+          "Esports player and creator",
+          "Nominated every week from Week 10",
+          "Survived them all"
+        ]
+      }
+    },
+    {
+      "section": "THE TOP 5",
+      "text": "Yung DSA reached the final stage of the Ticket to Finale race, and he's the runaway leader in our reader poll.",
+      "say": "Young D S A reached the final stage of the Ticket to Finale race. And he's the runaway leader in our reader poll.",
+      "visual": {
+        "type": "card",
+        "person": "yung",
+        "kicker": "READERS' FAVOURITE",
+        "big": "YUNG DSA",
+        "bullets": [
+          "Rapper and creator",
+          "Final stage of the Ticket to Finale",
+          "No. 1 in our reader poll"
+        ]
+      }
+    },
+    {
+      "section": "THE TOP 5",
+      "text": "And Gullu, the Roadies and Splitsvilla veteran, survived the mid-week vote alongside Arishfa Khan, the only woman in the final five.",
+      "say": "And Gullu, the Roadies and Splitsvilla veteran, survived the mid-week vote, alongside Arishfa Khan, the only woman in the final five.",
+      "visual": {
+        "type": "duo",
+        "people": [
+          "gullu",
+          "arishfa"
+        ],
+        "kicker": "SURVIVED THE MID-WEEK VOTE",
+        "labels": [
+          "Roadies & Splitsvilla veteran",
+          "The only woman in the Top 5"
+        ]
+      }
+    },
+    {
+      "chapter": "What our readers say",
+      "section": "READERS' POLL",
+      "text": "So who do fans want? In our reader poll, Yung DSA leads with 43 percent, more than double Qazi on 21. ScoutOP has 13, Arishfa 12, and Gullu 11.",
+      "say": "So who do fans want? In our reader poll, Young D S A leads with forty-three percent. More than double Kaazi, on twenty-one. Scout O P has thirteen, Arishfa twelve, and Gullu eleven.",
+      "visual": {
+        "type": "stat",
+        "kicker": "READERS FUSION POLL · 299 VOTES",
+        "big": "YUNG DSA 43%",
+        "label": "Qazi 21% · ScoutOP 13% · Arishfa 12% · Gullu 11%",
+        "faces": [
+          "yung",
+          "qazi"
+        ]
+      }
+    },
+    {
+      "section": "READERS' POLL",
+      "text": "But remember, that's our fan poll, just for fun. The real result comes from the JioHotstar votes, and only Salman Khan knows it.",
+      "say": "But remember, that's our fan poll, just for fun. The real result comes from the Jio Hotstar votes. And only Salman Khan knows it.",
+      "visual": {
+        "type": "stat",
+        "kicker": "THE REAL VOTE",
+        "big": "CLOSED AT 10 AM",
+        "label": "Only the JioHotstar votes count",
+        "faces": [
+          "yung",
+          "qazi",
+          "scout",
+          "arishfa",
+          "gullu"
+        ]
+      }
+    },
+    {
+      "chapter": "Finale night",
+      "section": "FINALE NIGHT",
+      "text": "Expect a big night. Rohit Shetty and the Golmaal 5 cast, including Ajay Devgn, are reportedly dropping in, and the finalists face their earlier selves before the reveal.",
+      "say": "Expect a big night. Rohit Shetty and the Golmaal five cast, including Ajay Devgn, are reportedly dropping in. And the finalists face their earlier selves, before the reveal.",
+      "visual": {
+        "type": "title",
+        "headline": "GOLMAAL 5 GUESTS · OLD SELVES · THE REVEAL",
+        "sub": "Reported guests: Rohit Shetty, Ajay Devgn & the Golmaal 5 cast",
+        "faces": [
+          "yung",
+          "qazi",
+          "scout",
+          "arishfa",
+          "gullu"
+        ]
+      }
+    },
+    {
+      "chapter": "Who's your winner?",
+      "section": "YOUR PICK?",
+      "text": "So, who lifts the Bigg Boss 20 trophy tonight? Comment your winner below, subscribe so you don't miss the result, and follow our live updates all night at Readers Fusion dot com.",
+      "say": "So, who lifts the Bigg Boss twenty trophy tonight? Comment your winner below. Subscribe so you don't miss the result. And follow our live updates all night, at Readers Fusion dot com.",
+      "visual": {
+        "type": "title",
+        "headline": "WHO'S YOUR WINNER?",
+        "sub": "Comment below · Live updates at readersfusion.com",
+        "faces": [
+          "yung",
+          "qazi",
+          "scout",
+          "arishfa",
+          "gullu"
+        ]
+      }
+    }
+  ],
+  "thumbnail": {
+    "main": "yung",
+    "others": [
+      "qazi",
+      "scout"
+    ],
+    "lines": [
+      "WHO WINS",
+      "BIGG BOSS 20?"
+    ],
+    "tag": "FINALE TONIGHT"
+  },
+  "youtube": {
+    "title": "Bigg Boss 20 Winner: Who Wins Tonight? Top 5 Finalists, Prize & Our Readers' Pick",
+    "description": "Who will win Bigg Boss 20? The grand finale is tonight, Sunday, December 20, at 9 p.m. IST on JioHotstar and Colors, and Salman Khan names the winner at the end of the night. Meet the Top 5 (Yung DSA, Qazi Touqeer, ScoutOP, Arishfa Khan and Gullu), how each one reached the finale, the reported ₹50 lakh prize, and who our readers want to win.\n\nLive updates all night, and the winner the moment it's confirmed: https://www.readersfusion.com/entertainment/bigg-boss-20-finale-live-updates-who-won/\n\nOfficial finale promos (JioHotstar Reality and Colors TV):\nhttps://www.youtube.com/watch?v=7PQlXB1ecK0\nhttps://www.youtube.com/watch?v=IzoyeMbTuYA\nhttps://www.youtube.com/watch?v=enZvzal2UAM\nhttps://www.youtube.com/watch?v=o1AYkfrDkUM\nhttps://www.youtube.com/watch?v=tc2oaIN4Iz0",
+    "footer": "Who's your Bigg Boss 20 winner? Comment below.\n\nOur reader poll is unofficial and does not count in the show. Prize amount as reported; not officially confirmed by the makers.\nPhotos via ReadersFusion. Music: FreePD (public domain). Not affiliated with Colors TV, JioHotstar or Bigg Boss.\n\n#BiggBoss20 #BB20 #BiggBossFinale #SalmanKhan",
+    "tags": [
+      "Bigg Boss 20 winner",
+      "Bigg Boss 20",
+      "Bigg Boss 20 finale",
+      "BB20 winner",
+      "who will win Bigg Boss 20",
+      "Bigg Boss 20 grand finale",
+      "Yung DSA",
+      "Qazi Touqeer",
+      "ScoutOP",
+      "Arishfa Khan",
+      "Gullu",
+      "Salman Khan",
+      "JioHotstar",
+      "Colors TV",
+      "Bigg Boss finale",
+      "ReadersFusion"
+    ]
+  }
+}

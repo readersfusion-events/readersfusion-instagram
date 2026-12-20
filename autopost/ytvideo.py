@@ -37,13 +37,18 @@ class Imgs:
 
     def get(self, key):
         if key not in self.cache:
-            self.cache[key] = load_image(self.spec["img_base"] + self.spec["images"][key]).convert("RGB")
+            im = load_image(self.spec["img_base"] + self.spec["images"][key]).convert("RGB")
+            crop = self.spec.get("crops", {}).get(key)
+            if crop:  # e.g. cut a watermark off the edge
+                l, t, r, b = crop
+                im = im.crop((int(l * im.width), int(t * im.height), int(r * im.width), int(b * im.height)))
+            self.cache[key] = im
         return self.cache[key]
 
     def face(self, key):
         """Cast posters: the portrait is the top ~55%, the name/age band below is cut off."""
         im = self.get(key)
-        return im.crop((0, 0, im.width, int(im.height * 0.535)))
+        return im.crop((0, 0, im.width, int(im.height * self.spec.get("face_crop", 0.535))))
 
 
 def _blur_bg(img, darken=175):
@@ -171,9 +176,10 @@ def frame(spec, I, beat):
             d.rounded_rectangle([x - 8, y - 8, x + cw + 8, y + ch + 8], 30, fill=TORCH if i == 1 else (70, 70, 76))
             c.alpha_composite(_round(I.face(p), (cw, ch), 24), (x, y))
             d = ImageDraw.Draw(c)
-            d.ellipse([x + 14, y + 14, x + 84, y + 84], fill=TORCH, outline=WHITE, width=4)
-            nf = font(42)
-            d.text((x + 49 - d.textlength(str(i), font=nf) / 2, y + 22), str(i), font=nf, fill=WHITE)
+            if v.get("numbered", True):
+                d.ellipse([x + 14, y + 14, x + 84, y + 84], fill=TORCH, outline=WHITE, width=4)
+                nf = font(42)
+                d.text((x + 49 - d.textlength(str(i), font=nf) / 2, y + 22), str(i), font=nf, fill=WHITE)
             nm = names.get(p, p.title())
             d.text((x + cw / 2 - d.textlength(nm, font=font(40)) / 2, y + ch + 30), nm, font=font(40), fill=WHITE)
             d.text((x + cw / 2 - d.textlength(lab.upper(), font=font(26)) / 2, y + ch + 84), lab.upper(),
@@ -250,7 +256,7 @@ def thumbnail(spec, I, path):
     d = ImageDraw.Draw(c)
     l1, l2 = th.get("lines", ["WHO WINS", "SURVIVOR 51?"])
     for txt, y, col, size in ((l1, 110, WHITE, 150), (l2, 270, GOLD, 150)):
-        f = _fit(d, txt, 980, size, 80)
+        f = _fit(d, txt, 920, size, 80)
         d.text((100, y), txt, font=f, fill=col, stroke_width=8, stroke_fill=BG)
     tag = th.get("tag", "OUR PICK")
     tf = font(64)
