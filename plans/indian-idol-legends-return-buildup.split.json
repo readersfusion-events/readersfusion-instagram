@@ -1,0 +1,49 @@
+{
+  "people": [
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/10/indian-idol-legends-return-jodi-tanishk-myscmme-card.jpg",
+      "crop": [
+        0.0,
+        0.37,
+        1.0,
+        0.93
+      ],
+      "focus": 0.3,
+      "story_focus": 0.3,
+      "name": "Tanishk & Myscmme",
+      "label": "#1 · 47.8%"
+    },
+    {
+      "url": "https://www.readersfusion.com/wp-content/uploads/2026/10/indian-idol-legends-return-jodi-ashish-sayli-card.jpg",
+      "crop": [
+        0.06,
+        0.335,
+        1.0,
+        0.93
+      ],
+      "focus": 0.0,
+      "story_focus": 0.0,
+      "name": "Ashish & Sayli",
+      "label": "#2 · 26.9%"
+    }
+  ],
+  "kicker": "Indian Idol Legends Return · Voting tonight",
+  "hook": "The billboard says Salman & Danish. Our readers say something else.",
+  "story_hook": "Our readers have picked a jodi. Do you agree?",
+  "footer": "Vote in our fan poll · link in bio",
+  "story_cta": "Vote in our fan poll",
+  "caption": "🎤 Indian Idol Legends Return: the judges' billboard and our readers DON'T agree 👀\n\nOn the billboard after Episode 18, Salman & Danish lead with 324, and Tanishk & Myscmme are LAST on 304.\n\nBut in our fan poll? It's a completely different story:\n\n🥇 Tanishk & Myscmme: 47.8%\n🥈 Ashish & Sayli: 26.9%\n🥉 Salman & Danish: 11.2%\n4️⃣ Anshika & Rishi: 6.8%\n5️⃣ Manraj & Manasi: 4.8%\n6️⃣ Devender & Mayuri: 2.4%\n\nAlmost HALF of 836 votes went to the jodi in last place on the billboard 😳\n\n🗳️ Vote in our fan poll and see if your jodi can catch up: link in bio\n📲 And don't miss the REAL vote: it opens ONE time only, TONIGHT from 8 PM to midnight IST in the SonyLIV app.\n\nWho are you backing? Comment your jodi 👇\n\n(Our poll is unofficial and just for fun. It doesn't count in the show.)",
+  "hashtags": [
+    "IndianIdol",
+    "IndianIdolLegendsReturn",
+    "TanishkShukla",
+    "MyscmmeBosu",
+    "AshishKulkarni",
+    "SayliKamble",
+    "SalmanAli",
+    "MohdDanish",
+    "SonyLIV",
+    "SonyTV",
+    "readersfusion"
+  ]
+}

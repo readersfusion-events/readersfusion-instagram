@@ -34,14 +34,16 @@ def _labelled(canvas, img, box, name, label, focus=0.35):
     x0, y0, x1, y1 = box
     w, h = x1 - x0, y1 - y0
     tile = cover(img, (w, h), focus).convert("RGBA")
-    tile.alpha_composite(gradient((w, h), 0, 235, 0.5))
+    tile.alpha_composite(gradient((w, h), 0, 235, 0.5, top_fade=170))
     canvas.alpha_composite(tile, (x0, y0))
     d = ImageDraw.Draw(canvas)
     lf = font(34)
     lw, lh = pill_size(label, lf, pad=(22, 12))
     pill(d, (x0 + 28, y1 - 34 - lh), label, lf, PRIMARY, LIGHT, pad=(22, 12))
     nf = font(58)
-    d.text((x0 + 28, y1 - 34 - lh - 78), name, font=nf, fill=LIGHT)
+    while d.textlength(name, font=nf) > w - 56 and nf.size > 30:  # long names shrink to fit the tile
+        nf = font(nf.size - 2)
+    d.text((x0 + 28, y1 - 34 - lh - 20 - nf.size), name, font=nf, fill=LIGHT)
 
 
 def render_post(spec, path):
