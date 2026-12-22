@@ -95,8 +95,8 @@ def render_landscape(spec, path, size=(1200, 630)):
     for i, p in enumerate(photos):
         canvas.paste(cover(_photo(p), (cw, ph), p.get("focus", 0.25)), (px0 + i * (cw + gap), 0))
     # fade the strip into the text panel
-    fade = Image.linear_gradient("L").rotate(90).resize((90, ph))
-    canvas.paste(Image.new("RGBA", (90, ph), DARK + (255,)), (px0, 0), fade.point(lambda v: int(v * 0.85)))
+    fade = Image.linear_gradient("L").rotate(90).resize((36, ph))
+    canvas.paste(Image.new("RGBA", (36, ph), DARK + (255,)), (px0, 0), fade.point(lambda v: int(v * 0.8)))
     brand_mark(canvas, (40, 34), 26)
     d = ImageDraw.Draw(canvas)
     x, y = 40, 96
